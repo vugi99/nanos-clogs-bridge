@@ -77,6 +77,22 @@ function ClogsBridge.SetSetting(name, value)
         Console.Warn("clogs: setting 'BaseDirectory' expects a string")
         return false
     end
+    if name == "MinLogType" and value ~= nil and type(value) ~= "string" then
+        Console.Warn("clogs: setting 'MinLogType' expects a string or nil")
+        return false
+    end
+    if name == "LogTypes" and value ~= nil and type(value) ~= "table" then
+        Console.Warn("clogs: setting 'LogTypes' expects a list of strings or nil")
+        return false
+    end
+    if name == "LogTypes" and value then
+        for _, log_type in ipairs(value) do
+            if type(log_type) ~= "string" then
+                Console.Warn("clogs: setting 'LogTypes' expects a list of strings")
+                return false
+            end
+        end
+    end
     if name == "StoreMode" and value ~= "async" and value ~= "sync" then
         Console.Warn("clogs: setting 'StoreMode' expects \"async\" or \"sync\"")
         return false

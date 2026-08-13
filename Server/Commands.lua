@@ -18,6 +18,22 @@ local function ParseBool(value)
 end
 
 ---🟦 Server
+---Parses a comma-separated LogTypes value into a list.
+---@param value string
+---@return string[]|nil types Parsed list, or nil when empty
+local function ParseLogTypes(value)
+    local types = {}
+    for token in string.gmatch(value, "[^,]+") do
+        local trimmed = string.gsub(token, "%s", "")
+        if trimmed ~= "" then
+            table.insert(types, trimmed)
+        end
+    end
+    if #types == 0 then return nil end
+    return types
+end
+
+---🟦 Server
 ---Handles the set subcommand with single-token values.
 ---@param setting string|nil
 ---@param value string|nil
@@ -31,6 +47,12 @@ local function HandleSet(setting, value)
         parsed_value = ParseBool(value)
         if parsed_value == nil then
             Console.Warn(string.format("clogs set %s: expected true or false", setting))
+            return
+        end
+    elseif setting == "LogTypes" then
+        parsed_value = ParseLogTypes(value)
+        if parsed_value == nil then
+            Console.Warn(string.format("clogs set %s: expected a comma-separated list", setting))
             return
         end
     end
