@@ -1,0 +1,107 @@
+-- Shared/Config.lua
+-- Settings model and accessors for the ClogsBridge package.
+
+---🟨 Shared
+---Runtime settings for the bridge.
+---@class ClogsBridgeSettings
+---@field Enabled boolean Master switch (default true)
+---@field PrintToConsole boolean Print received logs to server console (default true)
+---@field StoreToFile boolean Write received logs to per-client files (default true)
+---@field BaseDirectory string Root directory for log files (default "clogs")
+---@field MinLogType string|nil Minimum log type forwarded; resolved on the client when nil (default nil)
+---@field LogTypes string[]|nil Explicit set of log types to forward; overrides MinLogType when set (default nil)
+local ClogsBridgeSettings = {}
+
+---🟨 Shared
+---Builds the default settings table.
+---@return ClogsBridgeSettings settings
+function ClogsBridge.BuildDefaultSettings()
+    return {
+        Enabled = true,
+        PrintToConsole = true,
+        StoreToFile = true,
+        BaseDirectory = "clogs",
+        MinLogType = nil,
+        LogTypes = nil,
+    }
+end
+
+local settings = ClogsBridge.BuildDefaultSettings()
+
+---🟨 Shared
+---Returns whether a setting is a boolean-toggle setting.
+---@param name string Setting name
+---@return boolean is_boolean
+local function IsBooleanSetting(name)
+    return name == "Enabled" or name == "PrintToConsole" or name == "StoreToFile"
+end
+
+---🟨 Shared
+---Overrides a single setting by name. Rejects unknown names and invalid types.
+---@param name string Setting name (e.g. "Enabled", "MinLogType", "BaseDirectory")
+---@param value any New value
+---@return boolean success
+function ClogsBridge.SetSetting(name, value)
+    if settings[name] == nil then
+        Console.Warn(string.format("clogs: unknown setting '%s'", name))
+        return false
+    end
+    if IsBooleanSetting(name) and type(value) ~= "boolean" then
+        Console.Warn(string.format("clogs: setting '%s' expects a boolean", name))
+        return false
+    end
+    if name == "BaseDirectory" and type(value) ~= "string" then
+        Console.Warn("clogs: setting 'BaseDirectory' expects a string")
+        return false
+    end
+    settings[name] = value
+    return true
+end
+
+---🟨 Shared
+---Bulk-set multiple settings. Returns which keys failed validation.
+---@param partial table<string, any> Partial settings table
+---@return table result { success = boolean, rejected = string[] }
+function ClogsBridge.SetSettings(partial)
+    local rejected = {}
+    for name, value in pairs(partial) do
+        if not ClogsBridge.SetSetting(name, value) then
+            table.insert(rejected, name)
+        end
+    end
+    return { success = (#rejected == 0), rejected = rejected }
+end
+
+---🟨 Shared
+---Returns a shallow copy of the current settings table.
+---@return ClogsBridgeSettings settings
+function ClogsBridge.GetSettings()
+    local copy = {}
+    for key, value in pairs(settings) do
+        copy[key] = value
+    end
+    return copy
+end
+
+---🟨 Shared
+---Reads a single setting by name.
+---@param name string Setting name
+---@return any value
+function ClogsBridge.GetSetting(name)
+    return settings[name]
+end
+
+---🟨 Shared
+---Shortcut to enable or disable the whole bridge.
+---@param enabled boolean
+---@return boolean success
+function ClogsBridge.SetEnabled(enabled)
+    return ClogsBridge.SetSetting("Enabled", enabled)
+end
+
+---🟨 Shared
+---Returns whether the bridge is currently enabled.
+---@return boolean enabled
+function ClogsBridge.IsEnabled()
+    return settings.Enabled == true
+end

@@ -1,0 +1,35 @@
+-- Tests/Server/ConfigTests.lua
+-- Server-side collider tests for the ClogsBridge settings model.
+
+Collider.describe("ClogsBridge Config", function()
+    Collider.it("returns default settings", function()
+        local s = ClogsBridge.GetSettings()
+        Collider.expect(s.Enabled).to.equal(true)
+        Collider.expect(s.PrintToConsole).to.equal(true)
+        Collider.expect(s.StoreToFile).to.equal(true)
+        Collider.expect(s.BaseDirectory).to.equal("clogs")
+        Collider.expect(s.MinLogType).to.equal(nil)
+        Collider.expect(s.LogTypes).to.equal(nil)
+    end)
+
+    Collider.it("set/get and boolean false handling", function()
+        Collider.expect(ClogsBridge.SetSetting("Enabled", false)).to.equal(true)
+        Collider.expect(ClogsBridge.IsEnabled()).to.equal(false)
+        Collider.expect(ClogsBridge.GetSetting("Enabled")).to.equal(false)
+        Collider.expect(ClogsBridge.SetSetting("Enabled", true)).to.equal(true)
+    end)
+
+    Collider.it("rejects unknown and mistyped settings", function()
+        Collider.expect(ClogsBridge.SetSetting("UnknownSetting", 1)).to.equal(false)
+        Collider.expect(ClogsBridge.SetSetting("Enabled", "yes")).to.equal(false)
+        Collider.expect(ClogsBridge.SetSetting("BaseDirectory", 42)).to.equal(false)
+        Collider.expect(ClogsBridge.IsEnabled()).to.equal(true)
+    end)
+
+    Collider.it("bulk setter reports rejected keys", function()
+        local result = ClogsBridge.SetSettings({ Enabled = true, Bogus = 1 })
+        Collider.expect(result.success).to.equal(false)
+        Collider.expect(result.rejected).to.have("Bogus")
+        Collider.expect(ClogsBridge.IsEnabled()).to.equal(true)
+    end)
+end)

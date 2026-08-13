@@ -1,0 +1,2 @@
+-- Client entry point.
+-- Placeholder: wired in task 002 (log capture & forwarding).
