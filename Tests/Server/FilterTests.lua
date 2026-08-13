@@ -44,4 +44,11 @@ Collider.describe("ClogsBridge LogType filtering", function()
         s.MinLogType = nil
         Collider.expect(ClogsBridge.ShouldForward(LogType.Verbose, s, nil)).to.equal(true)
     end)
+
+    Collider.it("LogTypeFromLevel maps levels", function()
+        Collider.expect(ClogsBridge.LogTypeFromLevel(1)).to.equal("Display")
+        Collider.expect(ClogsBridge.LogTypeFromLevel(2)).to.equal("Debug")
+        Collider.expect(ClogsBridge.LogTypeFromLevel(3)).to.equal("Verbose")
+        Collider.expect(ClogsBridge.LogTypeFromLevel(9)).to.equal(nil)
+    end)
 end)

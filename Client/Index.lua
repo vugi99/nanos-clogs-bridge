@@ -1,2 +1,5 @@
--- Client entry point.
--- Placeholder: wired in task 002 (log capture & forwarding).
+-- Client/Index.lua
+-- Client entry point: starts log capture and forwarding.
+
+Package.Require("Client/Capture.lua")
+ClogsBridge.StartCapture()
