@@ -172,7 +172,12 @@ Example: `[1723545600] [1723545598] [Error] 1 76561198000000000 Alex: Something 
 
 ## Questions for the Implementer
 1. Multiplier format: `(x5)` suffix acceptable, or should the count be a separate field (e.g. `... text [x5]`)?
+A: Prefix
 2. When stacking, should `ClientTime` reflect the first or last occurrence? (First proposed.)
+A: First
 3. Should the flush interval be a single global timer, or should `FlushIntervalMs` changes trigger an automatic timer restart?
+A: `FlushIntervalMs` changes trigger an automatic timer restart
 4. Should `FlushBuffer` be callable manually (exposed in the public API, e.g. `ClogsBridge.Flush()`), or internal-only?
+A: Yes
 5. When `BufferEnabled` is toggled off at runtime, should any pending buffer be flushed before switching to immediate mode?
+A: Yes

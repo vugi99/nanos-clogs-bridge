@@ -125,7 +125,12 @@ end
 
 ## Questions for the Implementer
 1. Fixed-window (resets each second) vs. sliding window / token bucket — which algorithm is preferred? (Fixed window proposed for simplicity.)
+A: Fixed window
 2. Default `MaxLogsPerSecond`: is 100 per player reasonable, or should it be lower/higher?
+A: Okay
 3. Should a global cap default to disabled (`nil`) as proposed, or set to a concrete value?
+A: disabled by default
 4. Dropped logs: silently drop with a throttled summary, or also persist a count in the session file? (Summary-only proposed.)
+A: Summary-only
 5. Should the rate limit be applied before or after server-side filtering (`ServerShouldAccept`)? (Before, proposed, to reduce work.)
+A: Before
