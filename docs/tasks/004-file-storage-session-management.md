@@ -26,19 +26,22 @@ function ClogsBridge.GetSessionId() end
 - Session id format: a stable timestamp, e.g. `os.date("%Y%m%d-%H%M%S")` (fallback to `Server.GetTime()` if `os.date` is unavailable). A package reload or server restart generates a new id (module-local, reset on reload).
 - Session folder path: `<BaseDirectory>/<session_id>` created with `File.CreateDirectory(path)`.
 
-#### Per-Client File Handles
+#### Per-Client File Writes (no persistent handles)
+> [!NOTE]
+> Per task 004 Q5 answer, file handles are **never cached or kept open across writes**: AI agents/external tools must be able to read the log files live during execution. Every write opens the file in append mode, writes, flushes, and closes it immediately.
+
 ```lua
 ---🟦 Server
----Returns (opening if needed) the append-mode file handle for a player in the current session.
----@param identity table Player identity (must contain SteamID)
----@return File|nil file
-function ClogsBridge.GetPlayerLogFile(identity) end
+---Builds the per-client log file path for a player in the current session.
+---@param identity table Player identity (must contain SteamID and Name)
+---@return string path
+function ClogsBridge.GetLogFilePath(identity) end
 ```
 
-- Cache open handles in a module-local map keyed by sanitized SteamID.
-- Path: `<BaseDirectory>/<session_id>/<sanitized_steam_id>.log`, opened with `File(path)`; verify with `IsGood()`/`IsBad()`.
-- Append semantics: seek to end before writing (`file:Seek(file:Size())`), or keep the handle and write sequentially.
-- Sanitize the SteamID before path construction (strip `/`, `\`, `..`; see `docs/rules.md`).
+- Path: `<BaseDirectory>/<session_id>/<sanitized_steam_id>_<sanitized_name>.log` (name included in the file name per Q2 answer).
+- Open with `File(path)`; verify with `IsGood()`/`IsBad()`.
+- Append semantics: seek to end before writing (`file:Seek(file:Size())`).
+- Sanitize the SteamID and player name before path construction (strip `/`, `\`, `..`; see `docs/rules.md`).
 
 #### Writing & Formatting
 ```lua
@@ -56,32 +59,31 @@ function ClogsBridge.StoreLog(identity, entry) end
 #### Lifecycle
 ```lua
 ---🟦 Server
----Closes and removes the file handle for a player.
----@param player Player
-function ClogsBridge.ClosePlayerLog(player) end
+---Flushes pending async writes and stops the flush timer (called on unload).
+function ClogsBridge.ShutdownStorage() end
 ```
 
-- `Player.Subscribe("Destroy", ClogsBridge.ClosePlayerLog)`.
-- On package reload/unload, close all open handles (iterate a collected list; do not modify the map during iteration).
+- No `Player.Subscribe("Destroy", ...)` subscription is needed: since handles are never kept open, there is nothing to close per player (per Q5 answer).
+- On package reload/unload, flush all pending async writes and stop the flush timer (`ClogsBridge.ShutdownStorage`, registered via `Package.Subscribe("Unload", ...)`).
 - Always call `file:Close()` explicitly to release Nanos World File handles.
 
 ### 2. Server Integration
 `Server/Index.lua` must call `ClogsBridge.InitSession()` on load and register the `Destroy` subscription. `ClogsBridge.StoreLog` is invoked from `HandleRemoteLog` only when `GetSetting("StoreToFile")` is true.
 
 ### 3. Co-located Tests
-- `Tests/Server/StorageTests.lua`: session id generation (non-empty, distinct across `InitSession` calls simulating reload), sanitized SteamID path construction, handle caching keyed by SteamID, and `FormatLogLine`/`StoreLog` output correctness using a temporary `BaseDirectory` (clean up files after).
+- `Tests/Server/StorageTests.lua`: session id generation (non-empty, distinct across `InitSession` calls simulating reload), sanitized SteamID path construction, sync/async `StoreLog` output correctness, and `FormatLogLine`/`StoreLog` correctness using a temporary `BaseDirectory` (clean up files after).
 - Verify `File.CreateDirectory` returns true for a fresh directory and that files are created under the expected path.
 
 ## Acceptance Criteria
 - [ ] `InitSession` creates `<BaseDirectory>/<session_id>` and sets `GetSessionId()`.
 - [ ] A new `InitSession` call (simulating reload) produces a distinct session id and folder.
-- [ ] `GetPlayerLogFile` returns the same cached handle for repeated calls with the same SteamID.
+- [ ] No persistent per-client handles are cached: every write opens/appends/flushes/closes the file so external tools can read live files (per Q5 answer).
 - [ ] SteamID is sanitized (`/`, `\`, `..` removed) before building the file path.
 - [ ] `StoreLog` appends a correctly formatted line ending with `\n` (matching `PrintLog` format).
 - [ ] `file:Write` is followed by `file:Flush()`; handles are closed via `file:Close()`.
-- [ ] `Player.Subscribe("Destroy", ...)` closes and removes the player's handle.
-- [ ] All open handles are closed on package unload without mutating the map during iteration.
-- [ ] Writing to a temporary `BaseDirectory` creates files under `clogs-temp/<session>/<steamid>.log`.
+- [ ] No `Player.Subscribe("Destroy", ...)` subscription is required because handles are never kept open (per Q5 answer); pending writes are flushed on unload.
+- [ ] Pending async writes are flushed and the flush timer stopped on package unload without mutating any map during iteration.
+- [ ] Writing to a temporary `BaseDirectory` creates files under `clogs-temp/<session>/<steamid>_<name>.log`.
 - [ ] Server-side collider `StorageTests` pass (including cleanup of temp files).
 
 ## Guidance

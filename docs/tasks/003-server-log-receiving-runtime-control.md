@@ -67,14 +67,16 @@ function ClogsBridge.ServerShouldAccept(entry) end
 function ClogsBridge.PrintLog(identity, entry) end
 ```
 
-Format each line using `string.format`:
+Format each line using `string.format` (game-style format chosen in task 002 Q5 answer):
 
 ```
-[<server_time>] [<client_time>] [<type>] <id> <steam_id> <name>: <text>
+<time> <type> [<name> <id> <steam_id>] <text> (x<count>)
 ```
 
-Example: `[1723545600] [1723545598] [Error] 1 76561198000000000 Alex: Something broke`
+Example: `2026-08-13 21:06:52  Error  [Alex 1 76561198000000000] Something broke`
 
+- `<time>` is the client timestamp (`entry.ClientTime`) rendered as `YYYY-MM-DD HH:MM:SS`; `Server.GetTime()` is used as fallback when the client timestamp is missing.
+- A ` (xN)` multiplier suffix is appended when `entry.Count > 1` (stacking lands in task 006).
 - Do NOT prefix output with `[ClogsBridge]` (see `docs/rules.md`).
 - Use `Console.Log`, `Console.Warn`, or `Console.Error` based on the entry type severity (e.g. Error/ScriptingError/Fatal → `Console.Error`; Warning/ScriptingWarn → `Console.Warn`; else `Console.Log`).
 
@@ -113,7 +115,7 @@ function ClogsBridge.OnClogsCommand(...) end
 - [ ] `HandleRemoteLog` drops non-table entries or entries with non-string `Text`/`Type`.
 - [ ] Identity is always derived from the remote `player`, never from the payload.
 - [ ] `ServerShouldAccept` respects `Enabled`, `MinLogType` and `LogTypes` server-side.
-- [ ] `PrintLog` produces the documented line format including server time, client time, type, id, steam id, and name.
+- [ ] `PrintLog` produces the game-style line format including client time, type, id, steam id, and name (format chosen in task 002 Q&A; server time used as fallback).
 - [ ] Printing is skipped when `PrintToConsole` is false; storage is skipped when `StoreToFile` is false.
 - [ ] Error/Fatal type entries print via `Console.Error`; Warning type via `Console.Warn`.
 - [ ] `clogs start` sets `Enabled=true`; `clogs stop` sets `Enabled=false`.
