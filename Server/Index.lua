@@ -85,7 +85,9 @@ end
 function ClogsBridge.HandleRemoteLog(player, entry)
     if type(entry) ~= "table"
         or type(entry.Text) ~= "string"
-        or type(entry.Type) ~= "string" then
+        or type(entry.Type) ~= "string"
+        or (entry.ClientTime ~= nil and type(entry.ClientTime) ~= "number")
+        or (entry.Count ~= nil and type(entry.Count) ~= "number") then
         local now = Server.GetTime()
         if now - last_malformed_warn_ms >= 1000 then
             last_malformed_warn_ms = now
