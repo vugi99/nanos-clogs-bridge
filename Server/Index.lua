@@ -3,6 +3,8 @@
 -- filtering, prints to console and stores to file.
 
 Package.Require("Server/Commands.lua")
+Package.Require("Server/Storage.lua")
+ClogsBridge.InitSession()
 
 ---🟦 Server
 ---Timestamp of the last throttled malformed-entry warning (ms).
@@ -77,14 +79,6 @@ function ClogsBridge.PrintLog(identity, entry)
 end
 
 ---🟦 Server
----Stub for file storage; implemented in task 004.
----@param identity table Player identity
----@param entry ClogsLogEntry Forwarded entry
-function ClogsBridge.StoreLog(identity, entry)
-    -- Implemented in task 004 (Server/Storage.lua)
-end
-
----🟦 Server
 ---Handles a log entry submitted by a client.
 ---@param player Player The sending player
 ---@param entry ClogsLogEntry Forwarded entry
@@ -114,3 +108,7 @@ function ClogsBridge.HandleRemoteLog(player, entry)
 end
 
 Events.SubscribeRemote("ClogsBridge:SubmitLog", ClogsBridge.HandleRemoteLog)
+
+Package.Subscribe("Unload", function()
+    ClogsBridge.ShutdownStorage()
+end)

@@ -10,6 +10,7 @@
 ---@field BaseDirectory string Root directory for log files (default "clogs")
 ---@field MinLogType string|nil Minimum log type forwarded; resolved on the client when nil (default nil)
 ---@field LogTypes string[]|nil Explicit set of log types to forward; overrides MinLogType when set (default nil)
+---@field StoreMode string Storage mode: "sync" writes immediately, "async" batches on a flush timer (default "async")
 local ClogsBridgeSettings = {}
 
 ---🟨 Shared
@@ -17,7 +18,7 @@ local ClogsBridgeSettings = {}
 ---@type string[]
 local KNOWN_SETTINGS = {
     "Enabled", "PrintToConsole", "StoreToFile", "BaseDirectory",
-    "MinLogType", "LogTypes",
+    "MinLogType", "LogTypes", "StoreMode",
 }
 
 ---🟨 Shared
@@ -44,6 +45,7 @@ function ClogsBridge.BuildDefaultSettings()
         BaseDirectory = "clogs",
         MinLogType = nil,
         LogTypes = nil,
+        StoreMode = "async",
     }
 end
 
@@ -73,6 +75,10 @@ function ClogsBridge.SetSetting(name, value)
     end
     if name == "BaseDirectory" and type(value) ~= "string" then
         Console.Warn("clogs: setting 'BaseDirectory' expects a string")
+        return false
+    end
+    if name == "StoreMode" and value ~= "async" and value ~= "sync" then
+        Console.Warn("clogs: setting 'StoreMode' expects \"async\" or \"sync\"")
         return false
     end
     settings[name] = value
