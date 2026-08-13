@@ -104,7 +104,12 @@ function ClogsBridge.ClosePlayerLog(player) end
 
 ## Questions for the Implementer
 1. Session id format: `os.date("%Y%m%d-%H%M%S")` acceptable, or should it include the port/instance for multi-server hosts?
+Add the port too.
 2. Should each log file also include a one-line header on first open (e.g. session id + player name)?
+In the name of the file + header.
 3. Should `StoreLog` be synchronous per line, or buffer lines and flush on a timer (crash-safety vs. performance)?
+Config setting to select between synchronous and async. Do async StoreLog by default.
 4. Should we cap file size / rotate per session size limits, or leave unlimited for now?
+Leave unlimited for now
 5. Is it acceptable to keep a file handle per connected client for the whole session, or should handles be opened/closed per write?
+Not acceptable as AI agents/external tools may read those during execution.

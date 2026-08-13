@@ -191,7 +191,15 @@ Package.Export("ClogsBridge", ClogsBridge)
 
 ## Questions for the Implementer
 1. Should `ShouldForward` fail-open (`return true`) or fail-closed (`return false`) when no min-type can be resolved? (Spec proposes fail-open; confirm.)
+A: fail-open
 2. Is the proposed severity ordering (Verbose lowest, Fatal highest) acceptable, or should `Display`/`Scripting` be ordered differently for the default client-console filter?
+A: Ordering is incorrect, some types are at the same level (like Error and ScriptingError)
+Log levels in Config.toml: (1) normal, (2) debug or (3) verbose possible
+Ordering to do: 
+`Verbose` < `Debug` < `Display` < `Scripting` < `Chat` < `WebUI` < `Success` < `Warning`, `ScriptingWarn` < `Error`, `ScriptingError` < `Fatal`
 3. Should `SetSetting` silently ignore type mismatches or also log a warning?
+log a warning
 4. Do we need a `SetSettings(partial_table)` bulk setter in addition to `SetSetting`, or is per-key enough for now?
+bulk setter to so an external package can do everything in 1 call
 5. Should `GetSettings()` return a deep or shallow copy? (Shallow proposed; nested `LogTypes` list may need cloning.)
+shallow copy

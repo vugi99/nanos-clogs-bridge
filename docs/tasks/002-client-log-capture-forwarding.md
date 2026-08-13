@@ -138,7 +138,13 @@ Since collider does not yet run client-side tests, move the pure decision logic 
 
 ## Questions for the Implementer
 1. How should the `Client.GetLogLevel()` integer map to canonical types? (Provide/confirm the exact level→type mapping table.)
+A: No, Config.toml says: (1) normal, (2) debug or (3) verbose should be easy enough to map.
 2. Should duplicate `StartCapture` calls be idempotent (single subscription) or allow re-subscription? (Idempotent proposed.)
+A: allow a single subscription, store the capturing state to prevent multiple subs, warning on re sub
 3. Should we batch/buffer rapid logs (rate-limit) on the client, or forward each entry immediately for now? (Spec defers rate limiting; confirm.)
+A: we forward immediately for now, write a new task for buffering. (We should never drop logs), maybe stack the exact same ones and show a multiplier in the logs using buffer.
 4. Should the re-entrancy guard be a counter (nested logging) instead of a boolean flag?
+boolean flag seems okay for me
 5. Is `Client.GetTime()` the desired client timestamp, or should we also capture a monotonic tick for ordering?
+Client.GetTime() is precise enough for timestamp, write the time in logs using the game format: 2026-08-13 21:06:52  SCRIPT  [api-benchmark] Benchmarking Console.Log...
+

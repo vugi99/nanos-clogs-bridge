@@ -59,7 +59,12 @@ Using `nanos-middleware` with a real server + client:
 
 ## Questions for the Implementer
 1. Does the installed collider version already support client-side test execution, or must this task wait for a collider update? (Idea states "not supported by collider yet".)
+Wait for a collider update
 2. Should E2E verification be automated via a script or performed manually via `nanos-middleware` and documented?
+collider doesn't support spawning clients from the server but should be doable in the future.
 3. Is a synthetic client-log trigger (`client_lua_run`) sufficient, or do we need a dedicated test client spawner?
+No we'll run actual lua files tests on the client.
 4. Should we assert exact console line formatting in E2E, or only presence of identity fields?
+No exact console line check.
 5. Any additional hardening targets (e.g. server-side per-player rate limit) to fold into this task?
+No, next tasks.

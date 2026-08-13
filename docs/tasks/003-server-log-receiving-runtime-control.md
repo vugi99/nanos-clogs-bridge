@@ -141,7 +141,12 @@ function ClogsBridge.OnClogsCommand(...) end
 
 ## Questions for the Implementer
 1. Should `PrintLog` route through a pure `FormatLogLine` helper for testability, or is direct `Console.*` output acceptable with manual verification?
+add helper for testability.
 2. Should malformed entries be silently dropped or produce a throttled `Console.Warn`?
+produce a throttled `Console.Warn`
 3. Should the command value parser accept quoted strings (spaces in `BaseDirectory`) or only single tokens?
+No, the Console.RegisterCommand of nanos world doesn't handle that well, single strings, no spaces allowed.
 4. Should `clogs status` also display the current session id and file output directory?
+Yes
 5. Should we rate-limit the number of forwarded logs processed per second on the server (in addition to client-side, deferred in task 002)?
+Write a new task for rate limiting the processing serverside.
