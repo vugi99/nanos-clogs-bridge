@@ -4,10 +4,10 @@
 
 | Task | Title | Status | Priority |
 |------|-------|--------|----------|
-| [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Reviewed | High |
-| [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Reviewed | High |
-| [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Reviewed | High |
-| [004](004-file-storage-session-management.md) | File Storage & Session Management | Reviewed | Medium |
+| [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Done | High |
+| [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Done | High |
+| [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Done | High |
+| [004](004-file-storage-session-management.md) | File Storage & Session Management | Done | Medium |
 | [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Pending | Medium |
 | [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Pending | Medium |
 | [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Pending | Medium |
