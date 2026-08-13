@@ -12,6 +12,16 @@ local is_capturing = false
 local is_subscribed = false
 
 ---🟧 Client
+---Cached client log level used by ResolveDefaultMinType.
+---@type integer|nil
+local cached_level = nil
+
+---🟧 Client
+---Cached resolved minimum type for the cached level.
+---@type string|nil
+local cached_min_type = nil
+
+---🟧 Client
 ---Returns whether the bridge is currently emitting its own log output.
 ---@return boolean capturing
 function ClogsBridge.IsCapturing()
@@ -35,10 +45,16 @@ local function BridgeWarn(message)
 end
 
 ---🟧 Client
----Maps the client console log level to the nearest canonical min type.
+---Maps the client console log level to the nearest canonical min type (cached per level).
 ---@return string|nil min_type Canonical name, or nil if the level is unresolvable
 function ClogsBridge.ResolveDefaultMinType()
-    return ClogsBridge.LogTypeFromLevel(Client.GetLogLevel())
+    local level = Client.GetLogLevel()
+    if level == cached_level then
+        return cached_min_type
+    end
+    cached_level = level
+    cached_min_type = ClogsBridge.LogTypeFromLevel(level)
+    return cached_min_type
 end
 
 ---🟧 Client

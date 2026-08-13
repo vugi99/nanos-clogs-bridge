@@ -62,12 +62,23 @@ local function HandleSet(setting, value)
 end
 
 ---🟦 Server
+---Serializes the LogTypes setting for display.
+---@param log_types string[]|nil LogTypes value
+---@return string text
+local function FormatLogTypes(log_types)
+    if type(log_types) == "table" then
+        return table.concat(log_types, ",")
+    end
+    return tostring(log_types)
+end
+
+---🟦 Server
 ---Handles the status subcommand.
 local function HandleStatus()
     local s = ClogsBridge.GetSettings()
     Console.Log(string.format("Enabled=%s PrintToConsole=%s StoreToFile=%s BaseDirectory=%s MinLogType=%s LogTypes=%s",
         tostring(s.Enabled), tostring(s.PrintToConsole), tostring(s.StoreToFile),
-        tostring(s.BaseDirectory), tostring(s.MinLogType), tostring(s.LogTypes)))
+        tostring(s.BaseDirectory), tostring(s.MinLogType), FormatLogTypes(s.LogTypes)))
     local session_id = ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
     Console.Log(string.format("Session=%s OutputDir=%s/%s",
         session_id, s.BaseDirectory, session_id))

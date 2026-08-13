@@ -103,9 +103,13 @@ end
 
 ---🟨 Shared
 ---Bulk-set multiple settings. Returns which keys failed validation.
----@param partial table<string, any> Partial settings table
+---@param partial table<string, any>|nil Partial settings table
 ---@return table result { success = boolean, rejected = string[] }
 function ClogsBridge.SetSettings(partial)
+    if type(partial) ~= "table" then
+        Console.Warn("clogs: SetSettings expects a table")
+        return { success = false, rejected = {} }
+    end
     local rejected = {}
     for name, value in pairs(partial) do
         if not ClogsBridge.SetSetting(name, value) then
