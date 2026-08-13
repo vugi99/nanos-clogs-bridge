@@ -13,6 +13,27 @@
 local ClogsBridgeSettings = {}
 
 ---🟨 Shared
+---Known setting names (used to accept nil values for optional settings).
+---@type string[]
+local KNOWN_SETTINGS = {
+    "Enabled", "PrintToConsole", "StoreToFile", "BaseDirectory",
+    "MinLogType", "LogTypes",
+}
+
+---🟨 Shared
+---Returns whether a setting name is known.
+---@param name string
+---@return boolean known
+local function IsKnownSetting(name)
+    for _, known_name in ipairs(KNOWN_SETTINGS) do
+        if known_name == name then
+            return true
+        end
+    end
+    return false
+end
+
+---🟨 Shared
 ---Builds the default settings table.
 ---@return ClogsBridgeSettings settings
 function ClogsBridge.BuildDefaultSettings()
@@ -42,7 +63,7 @@ end
 ---@param value any New value
 ---@return boolean success
 function ClogsBridge.SetSetting(name, value)
-    if settings[name] == nil then
+    if not IsKnownSetting(name) then
         Console.Warn(string.format("clogs: unknown setting '%s'", name))
         return false
     end

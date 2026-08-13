@@ -1,0 +1,76 @@
+-- Server/Commands.lua
+-- clogs console command family for ClogsBridge.
+
+---🟦 Server
+---Prints command usage help.
+local function PrintHelp()
+    Console.Log("clogs <start|stop|set <setting> <value>|status>")
+end
+
+---🟦 Server
+---Parses a boolean token.
+---@param value string
+---@return boolean|nil parsed
+local function ParseBool(value)
+    if value == "true" then return true end
+    if value == "false" then return false end
+    return nil
+end
+
+---🟦 Server
+---Handles the set subcommand with single-token values.
+---@param setting string|nil
+---@param value string|nil
+local function HandleSet(setting, value)
+    if not setting or not value then
+        Console.Warn("usage: clogs set <setting> <value>")
+        return
+    end
+    local parsed_value = value
+    if setting == "Enabled" or setting == "PrintToConsole" or setting == "StoreToFile" then
+        parsed_value = ParseBool(value)
+        if parsed_value == nil then
+            Console.Warn(string.format("clogs set %s: expected true or false", setting))
+            return
+        end
+    end
+    if ClogsBridge.SetSetting(setting, parsed_value) then
+        Console.Log(string.format("clogs: set %s = %s", setting, tostring(parsed_value)))
+    end
+end
+
+---🟦 Server
+---Handles the status subcommand.
+local function HandleStatus()
+    local s = ClogsBridge.GetSettings()
+    Console.Log(string.format("Enabled=%s PrintToConsole=%s StoreToFile=%s BaseDirectory=%s MinLogType=%s LogTypes=%s",
+        tostring(s.Enabled), tostring(s.PrintToConsole), tostring(s.StoreToFile),
+        tostring(s.BaseDirectory), tostring(s.MinLogType), tostring(s.LogTypes)))
+    local session_id = ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
+    Console.Log(string.format("Session=%s OutputDir=%s/%s",
+        session_id, s.BaseDirectory, session_id))
+end
+
+---🟦 Server
+---Handles the clogs command and dispatches subcommands.
+---@param ... string Raw arguments (first arg is subcommand)
+function ClogsBridge.OnClogsCommand(...)
+    local args = { ... }
+    local sub = args[1]
+    if sub == "start" then
+        ClogsBridge.SetEnabled(true)
+        Console.Log("clogs: bridge started")
+    elseif sub == "stop" then
+        ClogsBridge.SetEnabled(false)
+        Console.Log("clogs: bridge stopped")
+    elseif sub == "set" then
+        HandleSet(args[2], args[3])
+    elseif sub == "status" then
+        HandleStatus()
+    else
+        PrintHelp()
+    end
+end
+
+Console.RegisterCommand("clogs", ClogsBridge.OnClogsCommand,
+    "clogs bridge control", { "start", "stop", "set <setting> <value>", "status" })
