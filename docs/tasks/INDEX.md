@@ -1,0 +1,46 @@
+# clogs-bridge Development Tasks
+
+## Task Index
+
+| Task | Title | Status | Priority |
+|------|-------|--------|----------|
+| [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Pending | High |
+| [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Pending | High |
+| [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Pending | High |
+| [004](004-file-storage-session-management.md) | File Storage & Session Management | Pending | Medium |
+| [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Pending | Medium |
+
+## Development Order
+
+### Phase 1: Foundation
+1. 001 - Package Foundation & Shared Config
+
+### Phase 2: Features
+2. 002 - Client Log Capture & Forwarding
+3. 003 - Server Log Receiving & Runtime Control
+4. 004 - File Storage & Session Management
+
+### Phase 3: Quality
+5. 005 - Client-Side Tests & End-to-End Hardening
+
+## Dependencies
+
+```
+001 (Foundation)
+├── 002 (Client Capture & Forwarding)
+├── 003 (Server Receiving & Runtime Control)
+└── 004 (File Storage & Session Management)
+        │
+        └── 005 (Client-Side Tests & End-to-End Hardening)  [depends on 002, 003, 004]
+```
+
+## Estimated Effort
+
+| Task | Estimated Hours |
+|------|-----------------|
+| 001 | 2-4 |
+| 002 | 3-5 |
+| 003 | 4-6 |
+| 004 | 3-5 |
+| 005 | 3-5 |
+| **Total** | **15-25** |
