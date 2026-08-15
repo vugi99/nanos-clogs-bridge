@@ -7,6 +7,17 @@
 local is_capturing = false
 
 ---🟧 Client
+---Text of the bridge-originated message whose LogEntry is awaited to release
+---the re-entrancy guard (nil when the guard is not held for a message).
+---@type string|nil
+local pending_message = nil
+
+---🟧 Client
+---Id of the guard backstop timer, nil when none is scheduled.
+---@type integer|nil
+local guard_timer_id = nil
+
+---🟧 Client
 ---Whether the LogEntry subscription is already active (single subscription guard).
 ---@type boolean
 local is_subscribed = false
@@ -36,16 +47,33 @@ function ClogsBridge.SetCapturing(capturing)
 end
 
 ---🟧 Client
+---Schedules the guard backstop: if the awaited LogEntry never arrives (e.g. the
+---console output was suppressed), the guard still releases. The window is
+---generous because LogEntry delivery can be delayed while the client processes
+---a long synchronous block (e.g. a test session); in normal operation the
+---matching entry releases the guard almost immediately.
+local function ScheduleGuardBackstop()
+    if guard_timer_id then
+        Timer.ClearTimeout(guard_timer_id)
+    end
+    guard_timer_id = Timer.SetTimeout(function()
+        guard_timer_id = nil
+        is_capturing = false
+        pending_message = nil
+    end, 2000)
+end
+
+---🟧 Client
 ---Emits a bridge warning while suppressing self-capture. The LogEntry event is
----delivered asynchronously (next tick), so the guard stays set until a short
----timer clears it — a synchronous clear would let the warning be re-captured.
+---delivered asynchronously (next tick) and can be delayed under client load, so
+---the guard is released exactly when the awaited message arrives in
+---HandleLogEntry, with a timer backstop as a safety net.
 ---@param message string
 local function BridgeWarn(message)
     is_capturing = true
+    pending_message = message
     Console.Warn(message)
-    Timer.SetTimeout(function()
-        is_capturing = false
-    end, 100)
+    ScheduleGuardBackstop()
 end
 
 ---🟧 Client
@@ -79,7 +107,24 @@ end
 ---@param text string Log message
 ---@param log_type LogType Engine log type
 function ClogsBridge.HandleLogEntry(text, log_type)
-    if is_capturing then return end
+    if is_capturing then
+        -- Release the guard exactly when the awaited bridge message arrives;
+        -- any other entry emitted while capturing is dropped (no re-capture).
+        -- The LogEntry text carries the engine's console prefix, so the raw
+        -- message matches as a substring.
+        if pending_message and text:find(pending_message, 1, true) then
+            pending_message = nil
+            is_capturing = false
+        end
+        return
+    end
+    -- Guard not held (or already released), but a delayed LogEntry for a
+    -- bridge message is still dropped by text match - this survives delivery
+    -- delays longer than the guard window.
+    if pending_message and text:find(pending_message, 1, true) then
+        pending_message = nil
+        return
+    end
 
     local settings = ClogsBridge.GetSettings()
     local min_type = ClogsBridge.ResolveDefaultMinType()
