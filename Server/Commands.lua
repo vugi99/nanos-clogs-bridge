@@ -51,7 +51,8 @@ local function HandleSet(setting, value)
             Console.Warn(string.format("clogs set %s: expected true or false", setting))
             return
         end
-    elseif setting == "MaxLogsPerSecond" or setting == "GlobalMaxLogsPerSecond" then
+    elseif setting == "MaxLogsPerSecond" or setting == "GlobalMaxLogsPerSecond"
+        or setting == "FlushIntervalMs" or setting == "BufferMaxEntries" then
         if setting == "GlobalMaxLogsPerSecond" and value == "nil" then
             parsed_value = nil
         else
