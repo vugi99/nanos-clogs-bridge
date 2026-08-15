@@ -18,18 +18,19 @@ Add a server-only "dev mode" setting that makes server-side rate-limit activity 
    - Add to `IsBooleanSetting`.
    - It is NOT a client-consumed setting (do not add to `CLIENT_SETTINGS`).
 2. When `RateLimitReport` is `true`, `ClogsBridge.RateLimitAllow` must emit a per-window report to the console at the end of each rate window (for any player that had at least one dropped log, and — when `GlobalMaxLogsPerSecond` is set — for the global cap). The report should include, minimally:
-   - player name/SteamID (or `global` for the global cap),
+   - player identity label: `Name (SteamID, ID: <id>)` — SteamID and player ID are required because offline dev clients share the same name and SteamID (or `global` for the global cap),
    - logs processed (`Count`) and dropped (`Dropped`) in that window.
    Format example (no `[ClogsBridge]`/`[clogs-bridge]` prefix per package rules):
    `Rate limit window: <player> processed=<count> dropped=<dropped>.`
-3. When `RateLimitReport` is `false`, preserve the current throttled-warning behavior exactly (do not add report spam).
+   The existing throttled warning (`Rate limit exceeded for ...`) is updated to use the same identity label (SteamID + player ID) so the two lines can be correlated per player.
+3. When `RateLimitReport` is `false`, preserve the current throttled-warning behavior (single warning per player per window; no report lines). Note: the warning's identity label still gains the player ID (see requirement 2) — this is unconditional and not gated by `RateLimitReport`.
 4. The report must respect the existing injected-clock test seam (`ClogsBridge.RateLimitSetClock`) so the behavior is deterministically testable without real timers.
 5. Update `HandleStatus` (`Server/Commands.lua`) to print the new setting with a `[server-only]` suffix.
 
 ### Files
 - `Shared/Config.lua` — register the `RateLimitReport` setting.
 - `Server/RateLimit.lua` — report per-window drop summaries when enabled.
-- `Server/Commands.lua` — surface the setting in `clogs status`.
+- `Server/Commands.lua` — parse `RateLimitReport` as a boolean in `clogs set` and surface the setting in `clogs status`.
 - `Server/Tests/RateLimitTests.lua` — new tests for the report output.
 - `Server/Tests/ConfigTests.lua` — new test for the setting registration/default.
 - `README.md` — document the new setting in the rate-limit table.
@@ -92,3 +93,5 @@ A: Dropped > 0
 A: RateLimitReport
 4. Should `RateLimitReport` be persisted via `[custom_settings]` like other server-only settings? (Recommend: yes, it flows through `ApplyCustomSettings` automatically since it is a known setting.)
 A: yes
+5. Player identity in the report (and in the rate-limit warning)? Dev setups run multiple **offline** clients that share the same name and SteamID, so `Name (SteamID)` is ambiguous. Recommend tagging with SteamID AND player ID.
+A: tag the players with their steamid and player ID — format `Name (SteamID, ID: <id>)`, applied to both the report scope and the existing rate-limit warning.

@@ -14,3 +14,4 @@
 | [008-plan](008-fix-client-log-capture-subscription-plan.md) | [008](../tasks/008-fix-client-log-capture-subscription.md) | Implemented | High |
 | [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Implemented | Medium |
 | [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Implemented | Medium |
+| [011-plan](011-rate-limit-report-dev-mode-plan.md) | [011](../tasks/011-rate-limit-report-dev-mode.md) | Pending | Medium |

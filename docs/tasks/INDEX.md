@@ -14,7 +14,7 @@
 | [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
 | [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Implemented | Medium |
 | [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Implemented | Medium |
-| [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Pending | Medium |
+| [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Planned | Medium |
 
 ## Development Order
 
