@@ -12,6 +12,8 @@
 | [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Implemented | Medium |
 | [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Implemented | Medium |
 | [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
+| [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Pending | Medium |
+| [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Pending | Medium |
 
 ## Development Order
 
@@ -33,6 +35,10 @@
 ### Phase 5: Quality
 8. 005 - Client-Side Tests & End-to-End Hardening
 
+### Phase 6: Follow-ups (from session report 2026-08-15)
+9. 009 - Server → Client Settings Sync
+10. 010 - Regression Tests for Storage Guarded-Open and Re-entrancy Guard
+
 ## Dependencies
 
 ```
@@ -45,6 +51,10 @@
         ├── 006 (Client Log Buffering & Stacking)   [depends on 002, 003, 004]
         ├── 007 (Server-Side Rate Limiting)         [depends on 003]
         └── 005 (Client-Side Tests & End-to-End Hardening)  [depends on 002, 003, 004, 006, 007]
+
+009 (Server → Client Settings Sync)   [depends on 001 (shared config), 002, 003]
+
+010 (Regression Tests: Storage Guarded-Open & Re-entrancy Guard)  [depends on 005, 006, 007]
 ```
 
 ## Estimated Effort
@@ -59,4 +69,6 @@
 | 006 | 3-5 |
 | 007 | 2-4 |
 | 005 | 3-5 |
-| **Total** | **21-36** |
+| 009 | 2-4 |
+| 010 | 2-3 |
+| **Total** | **25-43** |
