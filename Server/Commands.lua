@@ -45,7 +45,7 @@ local function HandleSet(setting, value)
     local parsed_value = value
     if setting == "Enabled" or setting == "PrintToConsole" or setting == "StoreToFile"
         or setting == "BufferEnabled" or setting == "StackIdentical"
-        or setting == "RateLimitEnabled" then
+        or setting == "RateLimitEnabled" or setting == "RateLimitReport" then
         parsed_value = ParseBool(value)
         if parsed_value == nil then
             Console.Warn(string.format("clogs set %s: expected true or false", setting))
@@ -98,9 +98,9 @@ local function HandleStatus()
     Console.Log(string.format("BufferEnabled=%s FlushIntervalMs=%s StackIdentical=%s BufferMaxEntries=%s",
         tostring(s.BufferEnabled), tostring(s.FlushIntervalMs), tostring(s.StackIdentical),
         tostring(s.BufferMaxEntries)))
-    Console.Log(string.format("RateLimitEnabled=%s [server-only] MaxLogsPerSecond=%s [server-only] GlobalMaxLogsPerSecond=%s [server-only]",
+    Console.Log(string.format("RateLimitEnabled=%s [server-only] MaxLogsPerSecond=%s [server-only] GlobalMaxLogsPerSecond=%s [server-only] RateLimitReport=%s [server-only]",
         tostring(s.RateLimitEnabled), tostring(s.MaxLogsPerSecond),
-        tostring(s.GlobalMaxLogsPerSecond)))
+        tostring(s.GlobalMaxLogsPerSecond), tostring(s.RateLimitReport)))
     local session_id = ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
     Console.Log(string.format("Session=%s OutputDir=%s/%s",
         session_id, s.BaseDirectory, session_id))

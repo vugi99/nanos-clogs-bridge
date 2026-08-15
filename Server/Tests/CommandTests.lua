@@ -35,6 +35,19 @@ local function CaptureCallRemote(fn)
     return captured
 end
 
+---Runs fn with Console.Log captured; restores it in all paths.
+---@param fn fun()
+---@return string[] lines Captured log messages
+local function CaptureLogs(fn)
+    local lines = {}
+    local saved_log = Console.Log
+    Console.Log = function(msg) table.insert(lines, tostring(msg)) end
+    local ok, err = pcall(fn)
+    Console.Log = saved_log
+    if not ok then error(err, 2) end
+    return lines
+end
+
 ---Returns the first captured SyncSetting broadcast payload for a setting name.
 ---@param captured table[] Captured Events.BroadcastRemote calls
 ---@param name string Setting name
@@ -136,6 +149,36 @@ Collider.describe("ClogsBridge commands", function()
 
     Collider.it("set without value prints usage without crashing", function()
         ClogsBridge.OnClogsCommand("set", "Enabled")
+    end)
+
+    Collider.it("set parses the RateLimitReport boolean and rejects non-booleans", function()
+        ClogsBridge.OnClogsCommand("set", "RateLimitReport", "true")
+        Collider.expect(ClogsBridge.GetSetting("RateLimitReport")).to.equal(true)
+        ClogsBridge.OnClogsCommand("set", "RateLimitReport", "banana")
+        Collider.expect(ClogsBridge.GetSetting("RateLimitReport")).to.equal(true)
+        ClogsBridge.OnClogsCommand("set", "RateLimitReport", "false")
+        Collider.expect(ClogsBridge.GetSetting("RateLimitReport")).to.equal(false)
+    end)
+
+    Collider.it("status reports RateLimitReport as a server-only setting", function()
+        local lines = CaptureLogs(function()
+            ClogsBridge.OnClogsCommand("status")
+        end)
+        local found = false
+        for _, line in ipairs(lines) do
+            if string.match(line, "RateLimitReport=false %[server%-only%]") then
+                found = true
+            end
+        end
+        Collider.expect(found).to.equal(true)
+    end)
+
+    Collider.it("set does not broadcast the server-only RateLimitReport setting", function()
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "RateLimitReport", "true")
+            ClogsBridge.OnClogsCommand("set", "RateLimitReport", "false")
+        end)
+        Collider.expect(FindSyncSetting(captured, "RateLimitReport")).to_not.exist()
     end)
 
     Collider.it("status prints settings without crashing", function()

@@ -56,12 +56,31 @@ function ClogsBridge.RateLimitResetState()
 end
 
 ---🟦 Server
+---Builds a disambiguating identity label for a player (name + SteamID + player ID).
+---@param player Player
+---@return string label
+local function PlayerLabel(player)
+    return string.format("%s (%s, ID: %d)", player:GetName(), player:GetSteamID(), player:GetID())
+end
+
+---🟦 Server
 ---Emits the throttled warning text (no guard; callers enforce once-per-window).
 ---@param player Player
 ---@param state ClogsRateState
 local function EmitWarning(player, state)
-    Console.Warn(string.format("Rate limit exceeded for %s (%s): %d logs dropped this second.",
-        player:GetName(), player:GetSteamID(), state.Dropped))
+    Console.Warn(string.format("Rate limit exceeded for %s: %d logs dropped this second.",
+        PlayerLabel(player), state.Dropped))
+end
+
+---🟦 Server
+---Emits a per-window rate-limit report line (opt-in dev mode).
+---@param scope string Player identity label or "global"
+---@param state ClogsRateState Window state
+local function ReportWindow(scope, state)
+    if ClogsBridge.GetSetting("RateLimitReport") ~= true then return end
+    if not state or state.Dropped == 0 then return end
+    Console.Log(string.format("Rate limit window: %s processed=%d dropped=%d.",
+        scope, state.Count, state.Dropped))
 end
 
 ---🟦 Server
@@ -78,9 +97,11 @@ end
 ---Emits the window's drop summary when it dropped logs and has not warned yet.
 ---@param player Player
 ---@param state ClogsRateState|nil Window state, nil for fresh states
-local function SummarizeWindow(player, state)
+---@param scope string Player identity label or "global"
+local function SummarizeWindow(player, state, scope)
     if state and state.Dropped > 0 then
         ClogsBridge.RateLimitWarn(player, state)
+        ReportWindow(scope, state)
     end
 end
 
@@ -92,7 +113,8 @@ end
 ---Warned flag is only reserved here (not in the drop path).
 ---@param player Player
 ---@param state ClogsRateState Current window state
-local function ScheduleSummary(player, state)
+---@param scope string Player identity label or "global"
+local function ScheduleSummary(player, state, scope)
     if now_fn then return end
     if summary_timer_id then return end
     if state.Warned then return end
@@ -101,6 +123,7 @@ local function ScheduleSummary(player, state)
         summary_timer_id = nil
         if player:IsValid() then
             EmitWarning(player, state)
+            ReportWindow(scope, state)
         end
     end, 1000)
 end
@@ -119,7 +142,7 @@ function ClogsBridge.RateLimitAllow(player)
 
     local state = rate_states[player]
     if not state or now - state.WindowStart >= 1000 then
-        SummarizeWindow(player, state)
+        SummarizeWindow(player, state, PlayerLabel(player))
         state = { WindowStart = now, Count = 0, Dropped = 0, Warned = false }
         rate_states[player] = state
     end
@@ -127,12 +150,12 @@ function ClogsBridge.RateLimitAllow(player)
     local global_max = ClogsBridge.GetSetting("GlobalMaxLogsPerSecond")
     if global_max then
         if not global_state or now - global_state.WindowStart >= 1000 then
-            SummarizeWindow(player, global_state)
+            SummarizeWindow(player, global_state, "global")
             global_state = { WindowStart = now, Count = 0, Dropped = 0, Warned = false }
         end
         if global_state.Count >= global_max then
             global_state.Dropped = global_state.Dropped + 1
-            ScheduleSummary(player, global_state)
+            ScheduleSummary(player, global_state, "global")
             return false
         end
         global_state.Count = global_state.Count + 1
@@ -141,7 +164,7 @@ function ClogsBridge.RateLimitAllow(player)
     local max = ClogsBridge.GetSetting("MaxLogsPerSecond")
     if state.Count >= max then
         state.Dropped = state.Dropped + 1
-        ScheduleSummary(player, state)
+        ScheduleSummary(player, state, PlayerLabel(player))
         return false
     end
     state.Count = state.Count + 1

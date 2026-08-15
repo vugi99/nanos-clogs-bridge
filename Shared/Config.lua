@@ -18,6 +18,7 @@
 ---@field RateLimitEnabled boolean Enable server-side processing rate limit (default true)
 ---@field MaxLogsPerSecond integer Max processed logs per player per second (default 100)
 ---@field GlobalMaxLogsPerSecond integer|nil Optional global cap across all players (default nil = disabled)
+---@field RateLimitReport boolean Emit per-window rate-limit drop reports to the console (default false)
 local ClogsBridgeSettings = {}
 
 ---🟨 Shared
@@ -28,6 +29,7 @@ local KNOWN_SETTINGS = {
     "MinLogType", "LogTypes", "StoreMode",
     "BufferEnabled", "FlushIntervalMs", "StackIdentical", "BufferMaxEntries",
     "RateLimitEnabled", "MaxLogsPerSecond", "GlobalMaxLogsPerSecond",
+    "RateLimitReport",
 }
 
 ---🟨 Shared
@@ -62,6 +64,7 @@ function ClogsBridge.BuildDefaultSettings()
         RateLimitEnabled = true,
         MaxLogsPerSecond = 100,
         GlobalMaxLogsPerSecond = nil,
+        RateLimitReport = false,
     }
 end
 
@@ -95,7 +98,7 @@ local settings = ClogsBridge.BuildDefaultSettings()
 local function IsBooleanSetting(name)
     return name == "Enabled" or name == "PrintToConsole" or name == "StoreToFile"
         or name == "BufferEnabled" or name == "StackIdentical"
-        or name == "RateLimitEnabled"
+        or name == "RateLimitEnabled" or name == "RateLimitReport"
 end
 
 ---🟨 Shared
