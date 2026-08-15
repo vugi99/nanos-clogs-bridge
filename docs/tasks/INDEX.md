@@ -14,6 +14,7 @@
 | [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
 | [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Implemented | Medium |
 | [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Implemented | Medium |
+| [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Pending | Medium |
 
 ## Development Order
 
@@ -39,6 +40,9 @@
 9. 009 - Server → Client Settings Sync
 10. 010 - Regression Tests for Storage Guarded-Open and Re-entrancy Guard
 
+### Phase 7: Observability (from session report 2026-08-15)
+11. 011 - Dev Mode That Reports Rate-Limit Drops in the Console (depends on 007 — build on the rate-limit state)
+
 ## Dependencies
 
 ```
@@ -55,6 +59,8 @@
 009 (Server → Client Settings Sync)   [depends on 001 (shared config), 002, 003]
 
 010 (Regression Tests: Storage Guarded-Open & Re-entrancy Guard)  [depends on 005, 006, 007]
+
+011 (Rate-Limit Report Dev Mode)  [depends on 007 — reads RateLimitEnabled/MaxLogsPerSecond state; adds RateLimitReport setting]
 ```
 
 ## Estimated Effort
@@ -71,4 +77,5 @@
 | 005 | 3-5 |
 | 009 | 2-4 |
 | 010 | 2-3 |
+| 011 | 2-3 |
 | **Total** | **25-43** |
