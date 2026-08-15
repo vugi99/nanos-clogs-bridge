@@ -30,6 +30,36 @@ end
 ClogsBridge.ApplyCustomSettings()
 
 ---🟦 Server
+---Replicates a client-consumed setting change to all connected clients.
+---@param setting string Setting name (caller filters via IsClientSetting)
+---@param value any New value
+function ClogsBridge.SyncSettingToClients(setting, value)
+    Events.BroadcastRemote("ClogsBridge:SyncSetting", Reliability.Reliable, {
+        name = setting, value = value,
+    })
+end
+
+---🟦 Server
+---Replays the current client-consumed settings snapshot to a single player.
+---Nil-valued settings are omitted (the client default is nil anyway).
+---@param player Player The player that just joined
+function ClogsBridge.SyncSettingsToPlayer(player)
+    local snapshot = {}
+    for name in pairs(ClogsBridge.GetSettings()) do
+        if ClogsBridge.IsClientSetting(name) then
+            snapshot[name] = ClogsBridge.GetSetting(name)
+        end
+    end
+    Events.CallRemote("ClogsBridge:SyncSetting", player, Reliability.Reliable, {
+        settings = snapshot,
+    })
+end
+
+Player.Subscribe("Ready", function(player)
+    ClogsBridge.SyncSettingsToPlayer(player)
+end)
+
+---🟦 Server
 ---Timestamp of the last throttled malformed-entry warning (ms).
 ---@type integer
 local last_malformed_warn_ms = 0

@@ -70,6 +70,9 @@ local function HandleSet(setting, value)
     end
     if ClogsBridge.SetSetting(setting, parsed_value) then
         Console.Log(string.format("clogs: set %s = %s", setting, tostring(parsed_value)))
+        if ClogsBridge.IsClientSetting(setting) then
+            ClogsBridge.SyncSettingToClients(setting, parsed_value)
+        end
     end
 end
 
@@ -88,18 +91,19 @@ end
 ---Handles the status subcommand.
 local function HandleStatus()
     local s = ClogsBridge.GetSettings()
-    Console.Log(string.format("Enabled=%s PrintToConsole=%s StoreToFile=%s BaseDirectory=%s MinLogType=%s LogTypes=%s",
+    Console.Log(string.format("Enabled=%s PrintToConsole=%s [server-only] StoreToFile=%s [server-only] BaseDirectory=%s [server-only] MinLogType=%s LogTypes=%s",
         tostring(s.Enabled), tostring(s.PrintToConsole), tostring(s.StoreToFile),
         tostring(s.BaseDirectory), tostring(s.MinLogType), FormatLogTypes(s.LogTypes)))
     Console.Log(string.format("BufferEnabled=%s FlushIntervalMs=%s StackIdentical=%s BufferMaxEntries=%s",
         tostring(s.BufferEnabled), tostring(s.FlushIntervalMs), tostring(s.StackIdentical),
         tostring(s.BufferMaxEntries)))
-    Console.Log(string.format("RateLimitEnabled=%s MaxLogsPerSecond=%s GlobalMaxLogsPerSecond=%s",
+    Console.Log(string.format("RateLimitEnabled=%s [server-only] MaxLogsPerSecond=%s [server-only] GlobalMaxLogsPerSecond=%s [server-only]",
         tostring(s.RateLimitEnabled), tostring(s.MaxLogsPerSecond),
         tostring(s.GlobalMaxLogsPerSecond)))
     local session_id = ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
     Console.Log(string.format("Session=%s OutputDir=%s/%s",
         session_id, s.BaseDirectory, session_id))
+    Console.Log("Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.")
 end
 
 ---🟦 Server
@@ -110,9 +114,11 @@ function ClogsBridge.OnClogsCommand(...)
     local sub = args[1]
     if sub == "start" then
         ClogsBridge.SetEnabled(true)
+        ClogsBridge.SyncSettingToClients("Enabled", true)
         Console.Log("clogs: bridge started")
     elseif sub == "stop" then
         ClogsBridge.SetEnabled(false)
+        ClogsBridge.SyncSettingToClients("Enabled", false)
         Console.Log("clogs: bridge stopped")
     elseif sub == "set" then
         HandleSet(args[2], args[3])

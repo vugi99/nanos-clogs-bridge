@@ -1,19 +1,90 @@
 -- Tests/Server/CommandTests.lua
 -- Server-side collider tests for the clogs console command family.
+-- Tests that issue commands for client-consumed settings wrap the calls in
+-- CaptureBroadcast so live broadcasts never leak into connected clients
+-- (which would otherwise pollute the client-side suites running after this
+-- file in the same collider session).
+
+---Runs fn with Events.BroadcastRemote captured; restores it in all paths.
+---@param fn fun(captured: table[]) Callback receiving the captured calls
+---@return table[] captured List of { ... } vararg captures
+local function CaptureBroadcast(fn)
+    local captured = {}
+    local original = Events.BroadcastRemote
+    Events.BroadcastRemote = function(...)
+        table.insert(captured, { n = select("#", ...), ... })
+    end
+    local ok, err = pcall(fn, captured)
+    Events.BroadcastRemote = original
+    if not ok then error(err, 2) end
+    return captured
+end
+
+---Runs fn with Events.CallRemote captured; restores it in all paths.
+---@param fn fun(captured: table[]) Callback receiving the captured calls
+---@return table[] captured List of { ... } vararg captures
+local function CaptureCallRemote(fn)
+    local captured = {}
+    local original = Events.CallRemote
+    Events.CallRemote = function(...)
+        table.insert(captured, { n = select("#", ...), ... })
+    end
+    local ok, err = pcall(fn, captured)
+    Events.CallRemote = original
+    if not ok then error(err, 2) end
+    return captured
+end
+
+---Returns the first captured SyncSetting broadcast payload for a setting name.
+---@param captured table[] Captured Events.BroadcastRemote calls
+---@param name string Setting name
+---@return table|nil payload { name = string, value = any }
+local function FindSyncSetting(captured, name)
+    for _, call in ipairs(captured) do
+        if call[1] == "ClogsBridge:SyncSetting" and type(call[3]) == "table"
+            and call[3].name == name then
+            return call[3]
+        end
+    end
+    return nil
+end
+
+---Returns the first captured SyncSetting snapshot payload sent to a single player.
+---@param captured table[] Captured Events.CallRemote calls
+---@return table|nil settings Snapshot table { name = value, ... }
+local function FindSyncSnapshot(captured)
+    for _, call in ipairs(captured) do
+        if call[1] == "ClogsBridge:SyncSetting" and type(call[4]) == "table"
+            and type(call[4].settings) == "table" then
+            return call[4].settings
+        end
+    end
+    return nil
+end
 
 Collider.describe("ClogsBridge commands", function()
     Collider.it("start and stop toggle Enabled", function()
-        ClogsBridge.OnClogsCommand("stop")
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("stop")
+        end)
         Collider.expect(ClogsBridge.IsEnabled()).to.equal(false)
-        ClogsBridge.OnClogsCommand("start")
+        CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("start")
+        end)
         Collider.expect(ClogsBridge.IsEnabled()).to.equal(true)
+        Collider.expect(FindSyncSetting(captured, "Enabled")).to.exist()
     end)
 
     Collider.it("set parses booleans", function()
-        ClogsBridge.OnClogsCommand("set", "Enabled", "false")
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "Enabled", "false")
+        end)
         Collider.expect(ClogsBridge.IsEnabled()).to.equal(false)
-        ClogsBridge.OnClogsCommand("set", "Enabled", "true")
+        CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "Enabled", "true")
+        end)
         Collider.expect(ClogsBridge.IsEnabled()).to.equal(true)
+        Collider.expect(FindSyncSetting(captured, "Enabled")).to.exist()
     end)
 
     Collider.it("set applies string settings", function()
@@ -23,7 +94,9 @@ Collider.describe("ClogsBridge commands", function()
     end)
 
     Collider.it("set parses comma-separated LogTypes", function()
-        ClogsBridge.OnClogsCommand("set", "LogTypes", "Error,Warning")
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "LogTypes", "Error,Warning")
+        end)
         local log_types = ClogsBridge.GetSetting("LogTypes")
         Collider.expect(#log_types).to.equal(2)
         Collider.expect(log_types[1]).to.equal("Error")
@@ -31,6 +104,7 @@ Collider.describe("ClogsBridge commands", function()
         Collider.expect(ClogsBridge.ServerShouldAccept({ Type = "Error" })).to.equal(true)
         Collider.expect(ClogsBridge.ServerShouldAccept({ Type = "Chat" })).to.equal(false)
         ClogsBridge.SetSetting("LogTypes", nil)
+        Collider.expect(FindSyncSetting(captured, "LogTypes")).to.exist()
     end)
 
     Collider.it("set parses numeric rate-limit settings", function()
@@ -74,5 +148,44 @@ Collider.describe("ClogsBridge commands", function()
 
     Collider.it("unknown subcommand prints help without crashing", function()
         ClogsBridge.OnClogsCommand("frobnicate")
+    end)
+
+    Collider.it("set broadcasts a client-consumed setting", function()
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "StackIdentical", "false")
+            ClogsBridge.OnClogsCommand("set", "StackIdentical", "true")
+        end)
+        local payload = FindSyncSetting(captured, "StackIdentical")
+        Collider.expect(payload).to.exist()
+        Collider.expect(payload.value).to.equal(false)
+    end)
+
+    Collider.it("set does not broadcast server-only settings", function()
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "RateLimitEnabled", "false")
+            ClogsBridge.OnClogsCommand("set", "RateLimitEnabled", "true")
+        end)
+        Collider.expect(FindSyncSetting(captured, "RateLimitEnabled")).to_not.exist()
+    end)
+
+    Collider.it("set with an invalid value does not broadcast", function()
+        local captured = CaptureBroadcast(function()
+            ClogsBridge.OnClogsCommand("set", "Enabled", "maybe")
+        end)
+        Collider.expect(FindSyncSetting(captured, "Enabled")).to_not.exist()
+    end)
+
+    Collider.it("SyncSettingsToPlayer replays the client-consumed snapshot", function()
+        local player = { GetID = function() return 1 end }
+        local captured = CaptureCallRemote(function()
+            ClogsBridge.SyncSettingsToPlayer(player)
+        end)
+        local snapshot = FindSyncSnapshot(captured)
+        Collider.expect(snapshot).to.exist()
+        Collider.expect(snapshot.Enabled).to.equal(true)
+        Collider.expect(snapshot.StackIdentical).to.equal(true)
+        Collider.expect(snapshot.BufferEnabled).to.equal(true)
+        Collider.expect(snapshot.RateLimitEnabled).to.equal(nil)
+        Collider.expect(snapshot.PrintToConsole).to.equal(nil)
     end)
 end)

@@ -65,6 +65,27 @@ function ClogsBridge.BuildDefaultSettings()
     }
 end
 
+---🟨 Shared
+---Client-consumed settings replicated to clients on `clogs set` and on join.
+---@type string[]
+local CLIENT_SETTINGS = {
+    "Enabled", "MinLogType", "LogTypes",
+    "BufferEnabled", "FlushIntervalMs", "StackIdentical", "BufferMaxEntries",
+}
+
+---🟨 Shared
+---Returns whether a setting is consumed on the client and must be synced to it.
+---@param name string Setting name
+---@return boolean is_client_setting
+function ClogsBridge.IsClientSetting(name)
+    for _, client_name in ipairs(CLIENT_SETTINGS) do
+        if client_name == name then
+            return true
+        end
+    end
+    return false
+end
+
 local settings = ClogsBridge.BuildDefaultSettings()
 
 ---🟨 Shared
