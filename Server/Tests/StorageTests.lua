@@ -11,6 +11,10 @@ end
 local function CleanupTempBase()
     ClogsBridge.ShutdownStorage()
     ClogsBridge.SetSetting("BaseDirectory", "clogs")
+    -- Re-init a fresh real session so live traffic (connected clients forwarding
+    -- during the test run) keeps a valid folder; the temp session id would
+    -- otherwise be stale after its folder is removed below.
+    ClogsBridge.InitSession()
     if not File.Exists("clogs-temp") then return end
 
     local files = File.GetFiles("clogs-temp", ".log", -1) or {}

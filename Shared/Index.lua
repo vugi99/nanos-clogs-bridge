@@ -8,5 +8,6 @@ ClogsBridge = {}
 
 Package.Require("Shared/Config.lua")
 Package.Require("Shared/LogType.lua")
+Package.Require("Shared/Buffer.lua")
 
 Package.Export("ClogsBridge", ClogsBridge)

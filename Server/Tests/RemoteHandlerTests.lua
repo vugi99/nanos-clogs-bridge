@@ -25,6 +25,18 @@ Collider.describe("ClogsBridge remote handler", function()
         Collider.expect(ClogsBridge.FormatLogLine(identity, entry)).to.match("%(x5%)")
     end)
 
+    Collider.it("omits multiplier when Count is nil (backward compatible)", function()
+        local identity = { ID = 1, SteamID = "s", Name = "n" }
+        local entry = { Text = "old", Type = "Display", ClientTime = 1 }
+        Collider.expect(ClogsBridge.FormatLogLine(identity, entry)).to_not.match("%(x")
+    end)
+
+    Collider.it("omits multiplier when Count is 1", function()
+        local identity = { ID = 1, SteamID = "s", Name = "n" }
+        local entry = { Text = "old", Type = "Display", ClientTime = 1, Count = 1 }
+        Collider.expect(ClogsBridge.FormatLogLine(identity, entry)).to_not.match("%(x")
+    end)
+
     Collider.it("ServerShouldAccept respects settings", function()
         ClogsBridge.SetSetting("MinLogType", "Error")
         Collider.expect(ClogsBridge.ServerShouldAccept({ Type = "Error" })).to.equal(true)

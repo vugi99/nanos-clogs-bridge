@@ -11,6 +11,10 @@
 ---@field MinLogType string|nil Minimum log type forwarded; resolved on the client when nil (default nil)
 ---@field LogTypes string[]|nil Explicit set of log types to forward; overrides MinLogType when set (default nil)
 ---@field StoreMode string Storage mode: "sync" writes immediately, "async" batches on a flush timer (default "async")
+---@field BufferEnabled boolean Buffer logs before forwarding (default true)
+---@field FlushIntervalMs integer Periodic flush interval in ms (default 250)
+---@field StackIdentical boolean Stack consecutive identical logs with a multiplier (default true)
+---@field BufferMaxEntries integer Force a flush when the buffer reaches this size; never drop (default 256)
 local ClogsBridgeSettings = {}
 
 ---🟨 Shared
@@ -19,6 +23,7 @@ local ClogsBridgeSettings = {}
 local KNOWN_SETTINGS = {
     "Enabled", "PrintToConsole", "StoreToFile", "BaseDirectory",
     "MinLogType", "LogTypes", "StoreMode",
+    "BufferEnabled", "FlushIntervalMs", "StackIdentical", "BufferMaxEntries",
 }
 
 ---🟨 Shared
@@ -46,6 +51,10 @@ function ClogsBridge.BuildDefaultSettings()
         MinLogType = nil,
         LogTypes = nil,
         StoreMode = "async",
+        BufferEnabled = true,
+        FlushIntervalMs = 250,
+        StackIdentical = true,
+        BufferMaxEntries = 256,
     }
 end
 
@@ -57,6 +66,7 @@ local settings = ClogsBridge.BuildDefaultSettings()
 ---@return boolean is_boolean
 local function IsBooleanSetting(name)
     return name == "Enabled" or name == "PrintToConsole" or name == "StoreToFile"
+        or name == "BufferEnabled" or name == "StackIdentical"
 end
 
 ---🟨 Shared
@@ -97,7 +107,18 @@ function ClogsBridge.SetSetting(name, value)
         Console.Warn("clogs: setting 'StoreMode' expects \"async\" or \"sync\"")
         return false
     end
+    if (name == "FlushIntervalMs" or name == "BufferMaxEntries")
+        and (type(value) ~= "number" or value < 1 or math.floor(value) ~= value) then
+        Console.Warn(string.format("clogs: setting '%s' expects a positive integer", name))
+        return false
+    end
     settings[name] = value
+    if name == "FlushIntervalMs" and ClogsBridge.RestartFlushTimer then
+        ClogsBridge.RestartFlushTimer()
+    end
+    if name == "BufferEnabled" and ClogsBridge.OnBufferEnabledChanged then
+        ClogsBridge.OnBufferEnabledChanged(value)
+    end
     return true
 end
 

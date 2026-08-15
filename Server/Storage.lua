@@ -87,13 +87,28 @@ local function WriteHeaderIfNew(file, identity)
 end
 
 ---🟦 Server
+---Opens a file for append without raising. The File constructor raises when
+---the parent directory does not exist (e.g. a session folder that was removed
+---while pending writes were queued); a nil handle is treated like IsGood() ==
+---false by the callers.
+---@param path string File path
+---@return File|nil file Open handle, or nil when the path cannot be opened
+local function OpenAppend(path)
+    local ok, file = pcall(File, path, false)
+    if not ok or not file:IsGood() then
+        return nil
+    end
+    return file
+end
+
+---🟦 Server
 ---Appends a single formatted line to a file (open/append/flush/close).
 ---@param path string File path
 ---@param identity table Player identity
 ---@param line string Formatted log line
 local function AppendLine(path, identity, line)
-    local file = File(path, false)
-    if not file:IsGood() then
+    local file = OpenAppend(path)
+    if not file then
         Console.Warn(string.format("clogs: failed to open %s", path))
         return
     end
@@ -117,8 +132,8 @@ function ClogsBridge.FlushWriteQueue()
     write_queue = {}
 
     for path, group in pairs(by_path) do
-        local file = File(path, false)
-        if file:IsGood() then
+        local file = OpenAppend(path)
+        if file then
             WriteHeaderIfNew(file, group.identity)
             file:Seek(file:Size())
             for _, line in ipairs(group.lines) do

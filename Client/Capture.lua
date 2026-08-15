@@ -92,7 +92,11 @@ function ClogsBridge.HandleLogEntry(text, log_type)
         Count = 1,
     }
 
-    Events.CallRemote("ClogsBridge:SubmitLog", Reliability.Reliable, entry)
+    if settings.BufferEnabled then
+        ClogsBridge.BufferLog(entry)
+    else
+        Events.CallRemote("ClogsBridge:SubmitLog", Reliability.Reliable, entry)
+    end
 end
 
 ---🟧 Client
@@ -100,6 +104,7 @@ end
 ---double-subscription across `package reload all` (module locals reset, so
 ---StartCapture re-subscribes on the next load).
 Package.Subscribe("Unload", function()
+    ClogsBridge.StopFlushTimer()
     if is_subscribed then
         Console.Unsubscribe("LogEntry", ClogsBridge.HandleLogEntry)
         is_subscribed = false
