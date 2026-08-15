@@ -10,15 +10,18 @@ Collider.describe("ClogsBridge re-entrancy guard", function()
     Collider.it("does not capture the bridge's own warning output", function()
         -- Duplicate StartCapture -> BridgeWarn; the guard is held synchronously
         -- so any entry delivered within the guard window (including the
-        -- warning's own LogEntry, delivered next tick) is dropped.
-        ClogsBridge.StartCapture()
-        Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
-        local captured = Helpers.WithCapturedCallRemote(function(cap)
-            ClogsBridge.HandleLogEntry("CLOGS_OTHER_WHILE_GUARDED", LogType.Scripting)
-            ClogsBridge.FlushBuffer()
+        -- warning's own LogEntry, delivered next tick) is dropped. Console.Warn
+        -- is captured so the real LogEntry never fires into the live session.
+        Helpers.WithCapturedWarns(function()
+            ClogsBridge.StartCapture()
+            Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
+            local captured = Helpers.WithCapturedCallRemote(function(cap)
+                ClogsBridge.HandleLogEntry("CLOGS_OTHER_WHILE_GUARDED", LogType.Scripting)
+                ClogsBridge.FlushBuffer()
+            end)
+            Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
+            Collider.expect(Helpers.FindCaptured(captured, "CLOGS_OTHER_WHILE_GUARDED")).to_not.exist()
         end)
-        Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
-        Collider.expect(Helpers.FindCaptured(captured, "CLOGS_OTHER_WHILE_GUARDED")).to_not.exist()
     end)
 
     Collider.it("does not forward logs emitted while the guard is held", function()
@@ -39,50 +42,57 @@ Collider.describe("ClogsBridge re-entrancy guard", function()
 
     Collider.it("guard releases exactly when the awaited message arrives", function()
         -- Duplicate StartCapture -> BridgeWarn: the guard is held with the
-        -- awaited message text recorded as pending_message.
-        ClogsBridge.StartCapture()
-        Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
-        local captured = Helpers.WithCapturedCallRemote(function(cap)
-            ClogsBridge.HandleLogEntry(
-                "clogs: capture already started; ignoring duplicate StartCapture.",
-                LogType.ScriptingWarn)
+        -- awaited message text recorded as pending_message. Console.Warn is
+        -- captured so the real LogEntry never fires into the live session.
+        Helpers.WithCapturedWarns(function()
+            ClogsBridge.StartCapture()
+            Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
+            local captured = Helpers.WithCapturedCallRemote(function(cap)
+                ClogsBridge.HandleLogEntry(
+                    "clogs: capture already started; ignoring duplicate StartCapture.",
+                    LogType.ScriptingWarn)
+            end)
+            -- The awaited warning itself releases the guard and is not forwarded.
+            Collider.expect(ClogsBridge.IsCapturing()).to.equal(false)
+            Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
         end)
-        -- The awaited warning itself releases the guard and is not forwarded.
-        Collider.expect(ClogsBridge.IsCapturing()).to.equal(false)
-        Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
         ClogsBridge.SetCapturing(false)
     end)
 
     Collider.it("guard stays held on an unrelated message", function()
-        ClogsBridge.StartCapture()
-        Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
-        local captured = Helpers.WithCapturedCallRemote(function(cap)
-            ClogsBridge.HandleLogEntry("CLOGS_UNRELATED_WHILE_GUARDED", LogType.Scripting)
-            ClogsBridge.FlushBuffer()
+        Helpers.WithCapturedWarns(function()
+            ClogsBridge.StartCapture()
+            Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
+            local captured = Helpers.WithCapturedCallRemote(function(cap)
+                ClogsBridge.HandleLogEntry("CLOGS_UNRELATED_WHILE_GUARDED", LogType.Scripting)
+                ClogsBridge.FlushBuffer()
+            end)
+            Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
+            Collider.expect(Helpers.FindCaptured(captured, "CLOGS_UNRELATED_WHILE_GUARDED")).to_not.exist()
+            -- Cleanup: release the guard and consume the pending_message so later
+            -- tests (and live capture) start from a clean state.
+            ClogsBridge.SetCapturing(false)
+            ClogsBridge.HandleLogEntry(
+                "clogs: capture already started; ignoring duplicate StartCapture.",
+                LogType.ScriptingWarn)
         end)
-        Collider.expect(ClogsBridge.IsCapturing()).to.equal(true)
-        Collider.expect(Helpers.FindCaptured(captured, "CLOGS_UNRELATED_WHILE_GUARDED")).to_not.exist()
-        -- Cleanup: release the guard and consume the pending_message so later
-        -- tests (and live capture) start from a clean state.
-        ClogsBridge.SetCapturing(false)
-        ClogsBridge.HandleLogEntry(
-            "clogs: capture already started; ignoring duplicate StartCapture.",
-            LogType.ScriptingWarn)
     end)
 
     Collider.it("delayed matching entry is dropped after the guard was force-cleared", function()
         -- pending_message survives the guard window: even after the guard is
         -- force-cleared, a late matching LogEntry is still dropped by text
         -- match instead of being forwarded.
-        ClogsBridge.StartCapture()
-        ClogsBridge.SetCapturing(false)
-        local captured = Helpers.WithCapturedCallRemote(function(cap)
-            ClogsBridge.HandleLogEntry(
-                "clogs: capture already started; ignoring duplicate StartCapture.",
-                LogType.ScriptingWarn)
-            ClogsBridge.FlushBuffer()
+        Helpers.WithCapturedWarns(function()
+            ClogsBridge.StartCapture()
+            ClogsBridge.SetCapturing(false)
+            local captured = Helpers.WithCapturedCallRemote(function(cap)
+                ClogsBridge.HandleLogEntry(
+                    "clogs: capture already started; ignoring duplicate StartCapture.",
+                    LogType.ScriptingWarn)
+                ClogsBridge.FlushBuffer()
+            end)
+            Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
         end)
-        Collider.expect(Helpers.FindCaptured(captured, "capture already started")).to_not.exist()
         ClogsBridge.SetCapturing(false)
     end)
 end)

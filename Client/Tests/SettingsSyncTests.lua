@@ -4,6 +4,8 @@
 -- server-only name filtering. All assertions are synchronous and the mutated
 -- settings are restored after each test.
 
+local Helpers = Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua")
+
 ---Restores the settings mutated by the sync tests to their defaults.
 local function RestoreState()
     ClogsBridge.SetSetting("StackIdentical", true)
@@ -42,8 +44,12 @@ Collider.describe("ClogsBridge settings sync", function()
     end)
 
     Collider.it("unknown setting name via sync does not crash", function()
-        ClogsBridge.HandleSyncSetting({ name = "Bogus", value = true })
-        ClogsBridge.HandleSyncSetting({ settings = { Bogus = 1 } })
+        -- The validation warning is captured so its LogEntry never fires into
+        -- the live session file after the test.
+        Helpers.WithCapturedWarns(function()
+            ClogsBridge.HandleSyncSetting({ name = "Bogus", value = true })
+            ClogsBridge.HandleSyncSetting({ settings = { Bogus = 1 } })
+        end)
     end)
 
     Collider.it("server-only names in a snapshot are not applied", function()

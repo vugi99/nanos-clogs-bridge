@@ -50,8 +50,25 @@ local function CountCaptured(captured, marker)
     return count
 end
 
+---Runs fn with Console.Warn patched to capture instead of reaching the engine.
+---Bridge-originated warnings (e.g. duplicate StartCapture) would otherwise fire
+---a real LogEntry asynchronously after the test ends, leaking into the live
+---session file; capturing keeps the tests hermetic. Restored in all paths.
+---@param fn fun(lines: string[]) Callback receiving the captured warnings
+---@return string[] lines Captured warning messages
+local function WithCapturedWarns(fn)
+    local lines = {}
+    local original = Console.Warn
+    Console.Warn = function(msg) table.insert(lines, tostring(msg)) end
+    local ok, err = pcall(fn, lines)
+    Console.Warn = original
+    if not ok then error(err, 2) end
+    return lines
+end
+
 return {
     WithCapturedCallRemote = WithCapturedCallRemote,
     FindCaptured = FindCaptured,
     CountCaptured = CountCaptured,
+    WithCapturedWarns = WithCapturedWarns,
 }
