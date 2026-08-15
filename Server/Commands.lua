@@ -43,11 +43,23 @@ local function HandleSet(setting, value)
         return
     end
     local parsed_value = value
-    if setting == "Enabled" or setting == "PrintToConsole" or setting == "StoreToFile" then
+    if setting == "Enabled" or setting == "PrintToConsole" or setting == "StoreToFile"
+        or setting == "BufferEnabled" or setting == "StackIdentical"
+        or setting == "RateLimitEnabled" then
         parsed_value = ParseBool(value)
         if parsed_value == nil then
             Console.Warn(string.format("clogs set %s: expected true or false", setting))
             return
+        end
+    elseif setting == "MaxLogsPerSecond" or setting == "GlobalMaxLogsPerSecond" then
+        if setting == "GlobalMaxLogsPerSecond" and value == "nil" then
+            parsed_value = nil
+        else
+            parsed_value = tonumber(value)
+            if parsed_value == nil then
+                Console.Warn(string.format("clogs set %s: expected a number", setting))
+                return
+            end
         end
     elseif setting == "LogTypes" then
         parsed_value = ParseLogTypes(value)
@@ -79,6 +91,12 @@ local function HandleStatus()
     Console.Log(string.format("Enabled=%s PrintToConsole=%s StoreToFile=%s BaseDirectory=%s MinLogType=%s LogTypes=%s",
         tostring(s.Enabled), tostring(s.PrintToConsole), tostring(s.StoreToFile),
         tostring(s.BaseDirectory), tostring(s.MinLogType), FormatLogTypes(s.LogTypes)))
+    Console.Log(string.format("BufferEnabled=%s FlushIntervalMs=%s StackIdentical=%s BufferMaxEntries=%s",
+        tostring(s.BufferEnabled), tostring(s.FlushIntervalMs), tostring(s.StackIdentical),
+        tostring(s.BufferMaxEntries)))
+    Console.Log(string.format("RateLimitEnabled=%s MaxLogsPerSecond=%s GlobalMaxLogsPerSecond=%s",
+        tostring(s.RateLimitEnabled), tostring(s.MaxLogsPerSecond),
+        tostring(s.GlobalMaxLogsPerSecond)))
     local session_id = ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
     Console.Log(string.format("Session=%s OutputDir=%s/%s",
         session_id, s.BaseDirectory, session_id))

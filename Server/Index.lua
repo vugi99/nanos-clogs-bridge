@@ -3,6 +3,7 @@
 -- filtering, prints to console and stores to file.
 
 Package.Require("Server/Commands.lua")
+Package.Require("Server/RateLimit.lua")
 Package.Require("Server/Storage.lua")
 ClogsBridge.InitSession()
 
@@ -96,6 +97,10 @@ function ClogsBridge.HandleRemoteLog(player, entry)
         return
     end
 
+    -- Rate limit first (right after payload validation): dropped logs skip
+    -- identity derivation, filtering, printing and storage entirely.
+    if not ClogsBridge.RateLimitAllow(player) then return end
+
     local identity = ClogsBridge.GetPlayerIdentity(player)
 
     if not ClogsBridge.ServerShouldAccept(entry) then return end
@@ -103,7 +108,6 @@ function ClogsBridge.HandleRemoteLog(player, entry)
     if ClogsBridge.GetSetting("PrintToConsole") == true then
         ClogsBridge.PrintLog(identity, entry)
     end
-
     if ClogsBridge.GetSetting("StoreToFile") == true then
         ClogsBridge.StoreLog(identity, entry)
     end
