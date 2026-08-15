@@ -25,9 +25,10 @@ local global_state = nil
 local now_fn = nil
 
 ---🟦 Server
----Id of the pending window-summary timer, nil when none is scheduled.
----@type integer|nil
-local summary_timer_id = nil
+---Pending summary timers keyed by their window state (one per window, so
+---concurrent flooders each get their own summary).
+---@type table<ClogsRateState, integer>
+local summary_timers = {}
 
 ---🟦 Server
 ---Resolves the current time in milliseconds.
@@ -45,14 +46,17 @@ function ClogsBridge.RateLimitSetClock(fn)
 end
 
 ---🟦 Server
----Test seam: clears all rate-limit state and any pending summary timer.
+---Test seam: clears all rate-limit state, pending summary timers and the
+---injected clock, so a test run can never leave the live limiter on a frozen
+---clock or with orphaned timers.
 function ClogsBridge.RateLimitResetState()
-    if summary_timer_id then
-        Timer.ClearTimeout(summary_timer_id)
-        summary_timer_id = nil
+    for _, timer_id in pairs(summary_timers) do
+        Timer.ClearTimeout(timer_id)
     end
+    summary_timers = {}
     rate_states = {}
     global_state = nil
+    now_fn = nil
 end
 
 ---🟦 Server
@@ -108,19 +112,20 @@ end
 ---🟦 Server
 ---Schedules a summary for the window that just started dropping logs. The
 ---timer fires about a window later, so even a one-shot flood that ends without
----further entries still emits its single summary. Under an injected clock
----(tests) no timer is used: the roll path emits the summary instead, so the
----Warned flag is only reserved here (not in the drop path).
+---further entries still emits its single summary. Timers are keyed per window
+---state, so concurrent flooders each get their own summary. Under an injected
+---clock (tests) no timer is used: the roll path emits the summary instead, so
+---the Warned flag is only reserved here (not in the drop path).
 ---@param player Player
 ---@param state ClogsRateState Current window state
 ---@param scope string Player identity label or "global"
 local function ScheduleSummary(player, state, scope)
     if now_fn then return end
-    if summary_timer_id then return end
+    if summary_timers[state] then return end
     if state.Warned then return end
     state.Warned = true
-    summary_timer_id = Timer.SetTimeout(function()
-        summary_timer_id = nil
+    summary_timers[state] = Timer.SetTimeout(function()
+        summary_timers[state] = nil
         if player:IsValid() then
             EmitWarning(player, state)
             ReportWindow(scope, state)

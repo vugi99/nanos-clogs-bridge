@@ -6,8 +6,8 @@
 local now_ms = 1000000
 
 local function ResetLimiter()
-    ClogsBridge.RateLimitSetClock(function() return now_ms end)
     ClogsBridge.RateLimitResetState()
+    ClogsBridge.RateLimitSetClock(function() return now_ms end)
     ClogsBridge.SetSetting("RateLimitEnabled", true)
     ClogsBridge.SetSetting("MaxLogsPerSecond", 100)
     ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", nil)
