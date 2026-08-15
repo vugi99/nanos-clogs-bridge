@@ -12,8 +12,8 @@
 | [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Implemented | Medium |
 | [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Implemented | Medium |
 | [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
-| [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Pending | Medium |
-| [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Pending | Medium |
+| [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Planned | Medium |
+| [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Planned | Medium |
 
 ## Development Order
 
