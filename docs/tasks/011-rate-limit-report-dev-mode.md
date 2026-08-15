@@ -85,6 +85,10 @@ end
 
 ## Questions for the Implementer
 1. Report granularity: per-window-per-player summary (recommended) vs. an immediate line on each dropped log (noisier)? The latter defeats the purpose of a rate limiter.
+A: recommended
 2. Should the report fire only when `Dropped > 0`, or also report fully-processed windows for observability? (Recommend: only when `Dropped > 0` to keep it quiet.)
+A: Dropped > 0
 3. Setting name: `RateLimitReport` (recommended) vs. `DevMode` (broader, could later cover other diagnostics)? Recommend a narrowly-scoped name.
+A: RateLimitReport
 4. Should `RateLimitReport` be persisted via `[custom_settings]` like other server-only settings? (Recommend: yes, it flows through `ApplyCustomSettings` automatically since it is a known setting.)
+A: yes
