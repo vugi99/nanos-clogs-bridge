@@ -11,7 +11,7 @@
 | [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Pending | Medium |
 | [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Pending | Medium |
 | [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Pending | Medium |
-| [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Planned | High |
+| [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
 
 ## Development Order
 
