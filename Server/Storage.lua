@@ -64,12 +64,15 @@ function ClogsBridge.GetOutputDir()
 end
 
 ---🟦 Server
----Builds the per-client log file path (steam id + name in the file name).
+---Builds the per-client log file path (steam id + player id + name in the file name).
+---The player id token disambiguates concurrent clients sharing the same account
+---(same SteamID + name, e.g. a server started with --offline can host two clients
+---of one account), so each client writes to its own file.
 ---@param identity table Player identity (must contain SteamID and Name)
 ---@return string path
 function ClogsBridge.GetLogFilePath(identity)
-    local file_name = string.format("%s_%s.log",
-        Sanitize(identity.SteamID), Sanitize(identity.Name))
+    local file_name = string.format("%s_%d_%s.log",
+        Sanitize(identity.SteamID), identity.ID, Sanitize(identity.Name))
     return string.format("%s/%s", ClogsBridge.GetOutputDir(), file_name)
 end
 
@@ -79,8 +82,8 @@ end
 ---@param identity table Player identity
 local function WriteHeaderIfNew(file, identity)
     if file:Size() > 0 then return end
-    file:Write(string.format("# clogs-bridge session=%s player=%s steamid=%s\n",
-        session_id, identity.Name, identity.SteamID))
+    file:Write(string.format("# clogs-bridge session=%s player=%s id=%d steamid=%s\n",
+        session_id, identity.Name, identity.ID, identity.SteamID))
 end
 
 ---🟦 Server

@@ -48,14 +48,24 @@ Collider.describe("ClogsBridge storage", function()
         CleanupTempBase()
     end)
 
-    Collider.it("builds a sanitized file path", function()
+    Collider.it("builds a sanitized file path with player id token", function()
         SetupTempBase()
-        local identity = { SteamID = "76561198000000000", Name = "A/../lex" }
+        local identity = { ID = 7, SteamID = "76561198000000000", Name = "A/../lex" }
         local path = ClogsBridge.GetLogFilePath(identity)
         Collider.expect(path).to.match("clogs%-temp/")
-        Collider.expect(path).to.match("76561198000000000_A___lex%.log")
+        Collider.expect(path).to.match("76561198000000000_7_A___lex%.log")
         Collider.expect(path).to_not.match("/A/")
         Collider.expect(path).to_not.match("%.%.")
+        CleanupTempBase()
+    end)
+
+    Collider.it("distinct player ids produce distinct file paths", function()
+        SetupTempBase()
+        local identity_one = { ID = 1, SteamID = "s", Name = "n" }
+        local identity_two = { ID = 2, SteamID = "s", Name = "n" }
+        local path_one = ClogsBridge.GetLogFilePath(identity_one)
+        local path_two = ClogsBridge.GetLogFilePath(identity_two)
+        Collider.expect(path_one).to_not.equal(path_two)
         CleanupTempBase()
     end)
 

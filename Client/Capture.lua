@@ -36,12 +36,16 @@ function ClogsBridge.SetCapturing(capturing)
 end
 
 ---🟧 Client
----Emits a bridge warning while suppressing self-capture.
+---Emits a bridge warning while suppressing self-capture. The LogEntry event is
+---delivered asynchronously (next tick), so the guard stays set until a short
+---timer clears it — a synchronous clear would let the warning be re-captured.
 ---@param message string
 local function BridgeWarn(message)
     is_capturing = true
     Console.Warn(message)
-    is_capturing = false
+    Timer.SetTimeout(function()
+        is_capturing = false
+    end, 100)
 end
 
 ---🟧 Client
