@@ -1,7 +1,9 @@
 -- Client/Tests/TestHelpers.lua
 -- Shared helpers for clogs-bridge client-side tests: a captured test double
 -- for Events.CallRemote and marker-based lookups. Loaded via
--- Package.Require("TestHelpers.lua") (resolves relative to this file's path).
+-- Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua") (test files run
+-- in the collider sandbox, where the "current package" for require resolution
+-- is collider). All helpers are synchronous - no engine-tick waits.
 
 ---Runs fn with Events.CallRemote patched to capture every call into a table.
 ---The original is always restored (pcall pattern), even on assertion failure.
@@ -20,7 +22,7 @@ local function WithCapturedCallRemote(fn)
 end
 
 ---Returns the first captured SubmitLog entry whose Text contains marker.
----@param captured table[] Captured Calls.Remote calls
+---@param captured table[] Captured Events.CallRemote calls
 ---@param marker string Unique text marker
 ---@return ClogsLogEntry|nil entry
 local function FindCaptured(captured, marker)
@@ -34,7 +36,7 @@ local function FindCaptured(captured, marker)
 end
 
 ---Counts captured SubmitLog calls whose Text contains marker.
----@param captured table[] Captured Calls.Remote calls
+---@param captured table[] Captured Events.CallRemote calls
 ---@param marker string Unique text marker
 ---@return integer count
 local function CountCaptured(captured, marker)

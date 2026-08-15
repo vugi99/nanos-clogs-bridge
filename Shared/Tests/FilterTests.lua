@@ -1,5 +1,6 @@
--- Tests/Server/FilterTests.lua
--- Server-side collider tests for LogType severity mapping and ShouldForward filtering.
+-- Shared/Tests/FilterTests.lua
+-- Pure LogType severity mapping and ShouldForward filtering tests
+-- (run on both server and client).
 
 Collider.describe("ClogsBridge LogType filtering", function()
     Collider.it("maps names and severities", function()
