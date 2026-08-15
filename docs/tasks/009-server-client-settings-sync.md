@@ -84,6 +84,10 @@ end)
 ## Questions for the Implementer
 
 1. Should the sync be a `BroadcastRemote` on every `clogs set`, or should `SetSetting` itself (shared) always broadcast when called from a context that has server authority? Recommend: keep broadcast in the server command layer (`HandleSet`) to avoid client→server loops and to keep `SetSetting` a pure local mutator.
+A: Recommendation
 2. What should a client do for a setting name it does not recognize or a value that fails validation? Recommend: rely on `SetSetting`'s existing validation (it warns and returns false), and silently ignore malformed sync payloads.
+A: Recommendation
 3. Should late-joining clients receive the current settings snapshot (e.g. on `ClogsBridge:SyncSetting` replay at connect), or is documenting "late joiners use defaults" acceptable? Recommend: document defaults for the first iteration; replay can be a follow-up.
+A: SyncSetting on this task for late joiners. CallRemote to the player that just joined. (use Ready or Player Spawn event)
 4. Is `Enabled` considered client-consumed (it gates both sides) and therefore synced? Recommend: yes — syncing `Enabled` keeps the master switch consistent.
+A: yes

@@ -66,5 +66,8 @@ end
 ## Questions for the Implementer
 
 1. How should the "deleted session folder" be simulated safely inside a test without disturbing live clients? Recommend: set `BaseDirectory` to a fresh temp dir (`clogs-temp-<suffix>`), init a session, then `pcall(File.Remove, dir)` on the temp folder only (never the real `clogs/` folder), and restore via `CleanupTempBase`-style teardown.
+A: Cleanup after running.
 2. Is a test seam needed to inject the message-level guard release (rather than relying on a real async LogEntry)? Recommend: drive `HandleLogEntry` directly with a crafted text string — no new seams needed, matching the existing synchronous style.
+A: Recommendation
 3. Should the storage warn assertion count warnings, or just assert "at least one warn was emitted"? Recommend: assert membership/occurrence, not an exact count.
+A: Recommendation
