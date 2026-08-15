@@ -1,6 +1,7 @@
 -- Shared/Collider.lua
 -- Collider test configuration manifest for clogs-bridge.
 return {
-    Server = { "Tests/Server/*.lua" },
+    Server = { "Server/Tests/*.lua" },
     Client = { "Client/Tests/*.lua" },
+    Shared = { "Shared/Tests/*.lua" },
 }
