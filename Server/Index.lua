@@ -8,6 +8,28 @@ Package.Require("Server/Storage.lua")
 ClogsBridge.InitSession()
 
 ---🟦 Server
+---Applies persisted overrides from the server's [custom_settings] section.
+---A 'clogs' table key may carry any known setting, e.g.:
+---   [custom_settings]
+---   clogs = { MaxLogsPerSecond = 10000, GlobalMaxLogsPerSecond = 50000 }
+---Values are validated through ClogsBridge.SetSettings; rejected keys are
+---reported once at startup. Pass an explicit table in tests.
+---@param custom_settings? table Server.GetCustomSettings() result (test seam)
+function ClogsBridge.ApplyCustomSettings(custom_settings)
+    local settings = custom_settings
+    if not settings and Server and Server.GetCustomSettings then
+        settings = Server.GetCustomSettings()
+    end
+    if not settings or type(settings.clogs) ~= "table" then return end
+    local result = ClogsBridge.SetSettings(settings.clogs)
+    if not result.success then
+        Console.Warn("clogs: ignored invalid custom settings for: " .. table.concat(result.rejected, ", "))
+    end
+end
+
+ClogsBridge.ApplyCustomSettings()
+
+---🟦 Server
 ---Timestamp of the last throttled malformed-entry warning (ms).
 ---@type integer
 local last_malformed_warn_ms = 0
