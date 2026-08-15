@@ -58,14 +58,16 @@ function ClogsBridge.ResolveDefaultMinType()
 end
 
 ---🟧 Client
----Subscribes to the LogEntry event (idempotent: warns and no-ops on re-subscribe).
+---Subscribes to the LogEntry event on the Console static class (idempotent:
+---warns and no-ops on re-subscribe). Class events use `<Class>.Subscribe`,
+---`Events.Subscribe` would only listen for custom events triggered by Events.Call.
 function ClogsBridge.StartCapture()
     if is_subscribed then
         BridgeWarn("clogs: capture already started; ignoring duplicate StartCapture.")
         return
     end
     is_subscribed = true
-    Events.Subscribe("LogEntry", ClogsBridge.HandleLogEntry)
+    Console.Subscribe("LogEntry", ClogsBridge.HandleLogEntry)
 end
 
 ---🟧 Client
@@ -88,3 +90,14 @@ function ClogsBridge.HandleLogEntry(text, log_type)
 
     Events.CallRemote("ClogsBridge:SubmitLog", Reliability.Reliable, entry)
 end
+
+---🟧 Client
+---Unsubscribes the LogEntry listener on package unload to prevent
+---double-subscription across `package reload all` (module locals reset, so
+---StartCapture re-subscribes on the next load).
+Package.Subscribe("Unload", function()
+    if is_subscribed then
+        Console.Unsubscribe("LogEntry", ClogsBridge.HandleLogEntry)
+        is_subscribed = false
+    end
+end)
