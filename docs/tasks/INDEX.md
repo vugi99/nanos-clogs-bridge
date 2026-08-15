@@ -8,9 +8,9 @@
 | [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Done | High |
 | [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Done | High |
 | [004](004-file-storage-session-management.md) | File Storage & Session Management | Done | Medium |
-| [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Pending | Medium |
-| [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Pending | Medium |
-| [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Pending | Medium |
+| [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Planned | Medium |
+| [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Planned | Medium |
+| [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Planned | Medium |
 | [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Implemented | High |
 
 ## Development Order
