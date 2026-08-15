@@ -13,7 +13,7 @@
 | A2 | `Events.CallRemote(event_name, player, reliability, ...)` sends a remote event from the server to a **single** player | **VERIFIED** | `nanos-docs-ai/official/api/StaticClasses/Events.json` (authority: server, parameter `player`) |
 | A3 | `Events.SubscribeRemote(event_name, callback)` can be registered on the **client** to receive server→client events | **VERIFIED** | `Events.json` (SubscribeRemote authority: both); standard server→client pattern per `nanos-agent-tools/AGENTS.md` §Server vs Client Boundaries |
 | A4 | Remote events are not self-delivered (server broadcast does not need a local apply — `HandleSet` already applied the value locally) | **VERIFIED** | `nanos-docs-ai/verified_engine_behaviors.md` §3 (line 113) |
-| A5 | `Player.Subscribe("Ready", callback)` fires when a connecting client has finished loading, with the `Player` as first argument | **UNVERIFIED** | `Player.json` documents the `Ready` event; the `Player.Subscribe("<Event>", fn)` pattern is proven in `Server/RateLimit.lua:153` (`Player.Subscribe("Destroy", ...)`). The **timing** (client ready to receive remote events immediately) is unverified — confirm with a live spike (`clogs set` with a freshly joined client) or the E2E step |
+| A5 | `Player.Subscribe("Ready", callback)` fires when a connecting client has finished loading, with the `Player` as first argument | **VERIFIED** | Live spike 2026-08-15: server-side `Player.Subscribe("Ready", ...)` incremented a probe counter exactly once when a second client joined (offline mode, two local clients). `Player.Ready` fires after the client loaded the map and all entities (Player.json), so client-side `SubscribeRemote` handlers are live before the replay. Full late-joiner proof: `clogs set StackIdentical false` with no client connected, then a fresh client joined and `client_lua_run GetSetting("StackIdentical")` echoed `false` (Ready replay applied) |
 | A6 | `Reliability.Reliable` is a valid enum for `BroadcastRemote`/`CallRemote` | **VERIFIED** | `Events.json` (default parameter value of both) |
 
 ## Questions and Recommendations
@@ -263,5 +263,12 @@
 
 ## Next Steps
 - [x] Answer questions above (I1: sync on start/stop; I2: single snapshot event)
-- [ ] Approve implementation plan
-- [ ] Begin implementation via `code-task` (run the A5 Ready spike before building on it)
+- [x] Approve implementation plan
+- [x] Begin implementation via `code-task` (run the A5 Ready spike before building on it)
+
+## Implementation Notes (2026-08-15)
+
+- **A5 verified live** (see the assumption register): the Ready replay was proven end-to-end with the late-joiner E2E test.
+- **CommandTests broadcast isolation**: the new `CaptureBroadcast`/`CaptureCallRemote` helpers wrap every `OnClogsCommand` call that touches a client-consumed setting. Without this, server tests live-broadcast settings (e.g. `LogTypes = {Error, Warning}`) into connected clients whose suites run later in the same session — the direct-API restores never broadcast, leaving clients polluted and breaking `FilterTests`/`CaptureTests`/`ReentrancyTests` (10 errors observed live). This is now covered by design.
+- **`clogs set` numeric parse fix**: `HandleSet` did not parse `FlushIntervalMs`/`BufferMaxEntries` as numbers (values fell through as strings and failed `SetSetting` validation), so the flush-interval sync AC could not be met. Added both to the `tonumber` branch (`fix(task-009)` commit).
+- **Full-suite results**: 128 passes / 0 errors with 2 clients, 95 passes / 0 errors and 100 passes / 0 errors with 1 client (before/after task 010 additions), `collider ptest collider` 221 passes / 0 errors.

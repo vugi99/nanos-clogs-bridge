@@ -12,5 +12,5 @@
 | [006-plan](006-client-log-buffering-stacking-plan.md) | [006](../tasks/006-client-log-buffering-stacking.md) | Implemented | Medium |
 | [007-plan](007-server-rate-limiting-plan.md) | [007](../tasks/007-server-rate-limiting.md) | Implemented | Medium |
 | [008-plan](008-fix-client-log-capture-subscription-plan.md) | [008](../tasks/008-fix-client-log-capture-subscription.md) | Implemented | High |
-| [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Pending | Medium |
-| [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Pending | Medium |
+| [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Implemented | Medium |
+| [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Implemented | Medium |

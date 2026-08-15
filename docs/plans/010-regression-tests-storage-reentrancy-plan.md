@@ -223,5 +223,10 @@
 
 ## Next Steps
 - [x] Answer questions above (I1: temp-dir + cleanup; I2: direct drive, no seams; I3: membership assertions)
-- [ ] Approve implementation plan
-- [ ] Begin implementation via `code-task`
+- [x] Approve implementation plan
+- [x] Begin implementation via `code-task`
+
+## Implementation Notes (2026-08-15)
+
+- All three re-entrancy cases and both storage cases pass as written. The sync-mode case removes the written file before the session folder (A3: no non-empty dir removal); the async case removes the empty folder.
+- Full-suite results: 100 passes / 0 errors with 1 client (Server 64, Client 36 — 2 new storage + 3 new reentrancy cases); 64 passes / 0 errors with no client (identical server suite, proving no live-interleaving dependence). `collider ptest collider` stays at 0 errors.
