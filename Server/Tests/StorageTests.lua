@@ -35,6 +35,30 @@ local function CleanupTempBase()
     pcall(File.Remove, "clogs-temp")
 end
 
+---Runs fn with Console.Warn captured; restores it in all paths.
+---@param fn fun()
+---@return string[] lines Captured warning messages
+local function CaptureWarns(fn)
+    local lines = {}
+    local saved_warn = Console.Warn
+    Console.Warn = function(msg) table.insert(lines, tostring(msg)) end
+    local ok, err = pcall(fn)
+    Console.Warn = saved_warn
+    if not ok then error(err, 2) end
+    return lines
+end
+
+---Returns the first captured line containing pattern (membership assertion).
+---@param lines string[] Captured warning messages
+---@param pattern string Plain-text substring
+---@return string|nil line
+local function FindLine(lines, pattern)
+    for _, line in ipairs(lines) do
+        if line:find(pattern, 1, true) then return line end
+    end
+    return nil
+end
+
 Collider.describe("ClogsBridge storage", function()
     Collider.it("session id contains a timestamp and port", function()
         SetupTempBase()
@@ -104,6 +128,43 @@ Collider.describe("ClogsBridge storage", function()
         file:Close()
         Collider.expect(content).to.match("queued")
         Collider.expect(content).to.match("queued2")
+        CleanupTempBase()
+    end)
+
+    Collider.it("sync StoreLog tolerates a removed session folder", function()
+        SetupTempBase()
+        ClogsBridge.SetSetting("StoreMode", "sync")
+        local identity = { ID = 1, SteamID = "s3", Name = "n" }
+        ClogsBridge.StoreLog(identity, { Text = "pre", Type = "Display", ClientTime = 1, Count = 1 })
+
+        -- Simulate the removed clogs/ folder: delete the written file, then the
+        -- (now empty) session folder. Never touches the real clogs/ folder.
+        pcall(File.Remove, ClogsBridge.GetLogFilePath(identity))
+        pcall(File.Remove, string.format("clogs-temp/%s", ClogsBridge.GetSessionId()))
+
+        -- The File constructor raises when the parent directory is missing;
+        -- OpenAppend guards it. Occurrence, not exact count: the guarded-open
+        -- path warns instead of crashing.
+        local lines = CaptureWarns(function()
+            ClogsBridge.StoreLog(identity, { Text = "post", Type = "Display", ClientTime = 2, Count = 1 })
+        end)
+        Collider.expect(FindLine(lines, "failed to open")).to.exist()
+        CleanupTempBase()
+    end)
+
+    Collider.it("async flush tolerates a removed session folder", function()
+        SetupTempBase()
+        ClogsBridge.SetSetting("StoreMode", "async")
+        local identity = { ID = 1, SteamID = "s4", Name = "n" }
+        ClogsBridge.StoreLog(identity, { Text = "queued", Type = "Display", ClientTime = 1, Count = 1 })
+
+        -- Nothing flushed yet, so the session folder is empty and removable.
+        pcall(File.Remove, string.format("clogs-temp/%s", ClogsBridge.GetSessionId()))
+
+        local lines = CaptureWarns(function()
+            ClogsBridge.FlushWriteQueue()
+        end)
+        Collider.expect(FindLine(lines, "failed to open")).to.exist()
         CleanupTempBase()
     end)
 
