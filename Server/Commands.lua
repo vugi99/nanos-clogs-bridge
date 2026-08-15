@@ -63,11 +63,17 @@ local function HandleSet(setting, value)
             end
         end
     elseif setting == "LogTypes" then
-        parsed_value = ParseLogTypes(value)
-        if parsed_value == nil then
-            Console.Warn(string.format("clogs set %s: expected a comma-separated list", setting))
-            return
+        if value == "nil" then
+            parsed_value = nil
+        else
+            parsed_value = ParseLogTypes(value)
+            if parsed_value == nil then
+                Console.Warn(string.format("clogs set %s: expected a comma-separated list", setting))
+                return
+            end
         end
+    elseif setting == "MinLogType" and value == "nil" then
+        parsed_value = nil
     end
     if ClogsBridge.SetSetting(setting, parsed_value) then
         Console.Log(string.format("clogs: set %s = %s", setting, tostring(parsed_value)))
