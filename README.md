@@ -17,7 +17,7 @@ Settings are split into two groups:
 | Scope | Settings |
 | :--- | :--- |
 | **Client-consumed** (synced) | `Enabled`, `MinLogType`, `LogTypes`, `BufferEnabled`, `FlushIntervalMs`, `StackIdentical`, `BufferMaxEntries` |
-| **Server-only** | `PrintToConsole`, `StoreToFile`, `BaseDirectory`, `StoreMode`, `RateLimitEnabled`, `MaxLogsPerSecond`, `GlobalMaxLogsPerSecond` |
+| **Server-only** | `PrintToConsole`, `StoreToFile`, `BaseDirectory`, `StoreMode`, `RateLimitEnabled`, `MaxLogsPerSecond`, `GlobalMaxLogsPerSecond`, `RateLimitReport` |
 
 `clogs set` (and `clogs start` / `clogs stop`) automatically replicates every
 client-consumed setting to all connected clients — no `client_lua_run
@@ -47,6 +47,7 @@ Any known setting may be overridden this way (e.g. `Enabled`, `MinLogType`,
 | `RateLimitEnabled` | `true` | Enable server-side processing rate limit |
 | `MaxLogsPerSecond` | `100` | Max processed logs per player per second |
 | `GlobalMaxLogsPerSecond` | `nil` (disabled) | Optional global cap across all players |
+| `RateLimitReport` | `false` | Emit per-window rate-limit drop reports to the console (dev mode) |
 
 Raised caps (e.g. `10000` / `50000`) are recommended when running noisy client
 test suites (such as `collider`), so forwarded client logs are not dropped.
