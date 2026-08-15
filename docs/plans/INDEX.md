@@ -8,10 +8,10 @@
 | [002-plan](002-client-log-capture-forwarding-plan.md) | [002](../tasks/002-client-log-capture-forwarding.md) | Done | High |
 | [003-plan](003-server-log-receiving-runtime-control-plan.md) | [003](../tasks/003-server-log-receiving-runtime-control.md) | Done | High |
 | [004-plan](004-file-storage-session-management-plan.md) | [004](../tasks/004-file-storage-session-management.md) | Done | Medium |
-| [005-plan](005-client-side-tests-end-to-end-hardening-plan.md) | [005](../tasks/005-client-side-tests-end-to-end-hardening.md) | Reviewed | Medium |
-| [006-plan](006-client-log-buffering-stacking-plan.md) | [006](../tasks/006-client-log-buffering-stacking.md) | Reviewed | Medium |
-| [007-plan](007-server-rate-limiting-plan.md) | [007](../tasks/007-server-rate-limiting.md) | Reviewed | Medium |
-| [008-plan](008-fix-client-log-capture-subscription-plan.md) | [008](../tasks/008-fix-client-log-capture-subscription.md) | Reviewed | High |
-| [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Reviewed | Medium |
-| [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Reviewed | Medium |
-| [011-plan](011-rate-limit-report-dev-mode-plan.md) | [011](../tasks/011-rate-limit-report-dev-mode.md) | Reviewed | Medium |
+| [005-plan](005-client-side-tests-end-to-end-hardening-plan.md) | [005](../tasks/005-client-side-tests-end-to-end-hardening.md) | Done | Medium |
+| [006-plan](006-client-log-buffering-stacking-plan.md) | [006](../tasks/006-client-log-buffering-stacking.md) | Done | Medium |
+| [007-plan](007-server-rate-limiting-plan.md) | [007](../tasks/007-server-rate-limiting.md) | Done | Medium |
+| [008-plan](008-fix-client-log-capture-subscription-plan.md) | [008](../tasks/008-fix-client-log-capture-subscription.md) | Done | High |
+| [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Done | Medium |
+| [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Done | Medium |
+| [011-plan](011-rate-limit-report-dev-mode-plan.md) | [011](../tasks/011-rate-limit-report-dev-mode.md) | Done | Medium |
