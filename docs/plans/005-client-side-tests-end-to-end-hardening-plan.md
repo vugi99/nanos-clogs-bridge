@@ -258,7 +258,15 @@
 ## Estimated Time
 - **Estimated Time**: 4–6 hours (migration 0.5h, filter tests 0.5h, capture tests 1–1.5h, reentrancy 0.5–1h, client run 0.5h, E2E 1–1.5h, regression 0.25h)
 
+## Implementation Notes & Deviations (2026-08-15, code-task)
+
+1. **Client tests are synchronous by design** (deviation from the plan's WaitUntil-based sketches): `Async.WaitUntil` only re-checks its condition when its own timeout timer fires and returns `false` once that timer elapsed even if the condition became true at that moment; worse, stale 50 ms poll timers poking `Async.PendingThread` after a nested session thread died raised `cannot resume dead coroutine` errors and stalled collider's outer session (`collider ptest collider` client phase timed out). All `Client/Tests/*.lua` tests drive `HandleLogEntry`/`BufferLog` synchronously; the two timer-dependent buffer behaviors (interval idempotency, stop-flush drain) are asserted behaviorally. The engine-time paths (LogEntry next-tick delivery, flush interval, stacking) are verified in the Step 6 E2E instead.
+2. **E2E found a real guard leak → fixed in `Client/Capture.lua`**: `BridgeWarn`'s 100 ms timer guard could expire before the warning's `LogEntry` was delivered under client load (the "capture already started" warning leaked into the server session file). `HandleLogEntry` now releases the guard by text match when the awaited message arrives, with a 2 s backstop timer; delayed delivery is dropped by message matching even after the guard released.
+3. **Step 6 E2E checklist results** (all green): round-trip + identity (correct ID/SteamID/Name), stop/start pause+resume, `MinLogType Error` filtering, reload → new session with old files intact (non-zero, closed), no feedback loop (50-log loop stays at 51 lines, no growth), client disconnect/rejoin → no nil crashes, no zero-byte files (new per-player file for the new ID), stacking `(x3)` on 3 identical rapid logs, rate-limit flood → single warning (`402 logs dropped this second`).
+4. **`Shared/Collider.lua`** gains `ClientTestTimeout = 60000` (defensive; the suite is fast).
+5. **collider's own suite with a client connected**: `collider ptest collider` now completes (122 passes, 0 errors — Server 60, Client 62) once the clogs-bridge client tests stopped yielding; `ClientEnumerationTests` external run of `clogs-bridge/Client/Tests` reports 0 errors.
+
 ## Next Steps
 - [x] Answer questions above (all answered by user)
-- [ ] Review and approve the plan
-- [ ] Begin implementation via `code-task` (after tasks 006/007)
+- [x] Review and approve the plan
+- [x] Begin implementation via `code-task` (after tasks 006/007)

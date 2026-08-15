@@ -322,7 +322,15 @@ Note: `Timer.SetInterval(callback, ms)` — callback first (A1). All `Timer`/`Ev
 ## Estimated Time
 - **Estimated Time**: 3–5 hours (config 0.5h, shared helper 0.5h, client buffer 1–1.5h, integration 0.5h, tests 1–1.5h, regression 0.5h)
 
+## Implementation Notes & Deviations (2026-08-15, code-task)
+
+1. **`Server/Storage.lua` hardening**: the `File(path, false)` constructor RAISES when the session folder is missing (deleted mid-session or by tests with a live client attached). Added `OpenAppend` (pcall-guarded open, treated as a failed open) in `AppendLine`/`FlushWriteQueue` — prevents the storage flush timer from hard-raising on a removed session directory. Found when StorageTests failed with a connected client forwarding live logs during the test run.
+2. **`StorageTests` cleanup**: `CleanupTempBase` now re-runs `InitSession()` after restoring `BaseDirectory` so live traffic keeps a valid real session folder (previously the live session id pointed at the deleted temp folder).
+3. **Client tests are synchronous by design**: `Async.WaitUntil` only re-checks its condition when its own timeout timer fires (and returns `false` once it elapsed even if the condition became true), and stale timer pokes can hit dead coroutines when client test files run nested inside other collider sessions (collider's `ClientEnumerationTests`). All `Client/Tests/*.lua` tests drive `HandleLogEntry`/`BufferLog` synchronously instead of waiting on engine ticks — deterministic and safe under nesting.
+4. **`TestHelpers.lua` require path**: test files run in the collider sandbox where the "current package" for `Package.Require` resolution is collider, so helpers are required with the package-qualified path `clogs-bridge/Client/Tests/TestHelpers.lua`.
+5. **Manifest `ClientTestTimeout = 60000`**: the client suite is timer-free (fast), but the timeout is raised defensively.
+
 ## Next Steps
 - [x] Answer questions above (all answered by user)
-- [ ] Review and approve the plan
-- [ ] Begin implementation via `code-task`
+- [x] Review and approve the plan
+- [x] Begin implementation via `code-task`

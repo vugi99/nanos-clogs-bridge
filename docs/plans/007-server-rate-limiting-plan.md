@@ -306,7 +306,14 @@ Tests (each restores settings + resets state in `Collider.after`/at end):
 ## Estimated Time
 - **Estimated Time**: 2–4 hours (config 0.5h, limiter 1–1.5h, integration 0.5h, tests 1h, regression 0.25h)
 
+## Implementation Notes & Deviations (2026-08-15, code-task)
+
+1. **Warning semantics — deferred per-window summary**: the task text says "at most one warning per player per window" and the plan's test expects the FINAL dropped total (`10 logs dropped this second`). A warning emitted on the first drop can only report a running count, so the summary is emitted **at window roll** (first allow call of the next window) reporting the previous window's total. In live mode a `Timer.SetTimeout(1000)` completion timer is scheduled on the first drop so a one-shot flood that ends without further entries still emits its single summary; under the injected test clock the timer is skipped and the roll path emits it.
+2. **`RateLimitSetClock` + summary timer interplay**: reserving `state.Warned = true` inside `ScheduleSummary` (not in the drop path) keeps the roll path working in test mode; the timer emits directly via `EmitWarning` since the reservation would otherwise block its own fire.
+3. **Live flood smoke verified**: 500 logs from the client → ~98 processed, 402 dropped, single warning `Rate limit exceeded for Voltaism (76561197972837186): 402 logs dropped this second.`
+4. **`clogs status`** now prints the buffering and rate-limit settings (small extension beyond the plan).
+
 ## Next Steps
 - [x] Answer questions above (all answered by user)
-- [ ] Review and approve the plan
-- [ ] Begin implementation via `code-task`
+- [x] Review and approve the plan
+- [x] Begin implementation via `code-task`
