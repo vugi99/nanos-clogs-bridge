@@ -9,8 +9,8 @@
 | # | Assumption | Status | Evidence |
 | :--- | :--- | :--- | :--- |
 | A1 | Class events are subscribed via `<Class>.Subscribe`; `Events.Subscribe` only listens for custom events | **VERIFIED** | `nanos-docs-ai/verified_engine_behaviors.md` §3 `[verified 2026-08-14 · Nanos 1.151.2]`, `official/api/StaticClasses/Console.json` (event `LogEntry`, authority `both`) |
-| A2 | Lua `Console.Log`/`Warn`/`Error` calls fire the `Console.LogEntry` event (not only engine-internal logs) | **UNVERIFIED** | Live spike required (Step 1) |
-| A3 | A `Console.Subscribe("LogEntry", cb)` subscription is auto-cleaned on client `package reload` | **UNVERIFIED** | Live spike required (Step 3) |
+| A2 | Lua `Console.Log`/`Warn`/`Error` calls fire the `Console.LogEntry` event (not only engine-internal logs) | **VERIFIED** | Live spike `[verified 2026-08-15 · Nanos 1.151.2]`: `Console.Log` → LogType `Scripting` (5), `Console.Warn` → `ScriptingWarn` (6), `Console.Error` → `ScriptingError` (7); event fires **asynchronously** (next tick); all types covered by `LOG_TYPE_NAMES` |
+| A3 | A `Console.Subscribe("LogEntry", cb)` subscription is auto-cleaned on client `package reload` | **VERIFIED-SAFE** | E2E `[verified 2026-08-15 · Nanos 1.151.2]`: after `package reload all` + `Console.Log` marker, exactly **one** line per event lands in the server file (explicit `Console.Unsubscribe` cleanup in Step 2 keeps it safe regardless of engine behavior) |
 
 ## Questions and Recommendations
 
@@ -46,6 +46,7 @@ A: Follow recommendation.
 **N1 — Two players with the same SteamID and name collide on the same output file — is per-session separation sufficient?** (task Q3)
 - *Recommendation*: **No change.** A SteamID identifies one player account; the same account cannot be connected twice simultaneously, and `GetLogFilePath` keys on `SteamID + Name` (both in the file name), so distinct accounts never collide. Per-session directories already isolate sessions. Document this as resolved.
 A: The same account CAN be connected twice using the server --offline parameter, and joining with 2 different clients on the same account, you can use the Player ID to make a unique key.
+- **RESOLVED (implemented in this task)**: live E2E with `--offline` + 2 same-account clients confirmed the collision — both wrote to `76561197972837186_Voltaism.log`. Implemented the A-resolution: `GetLogFilePath` now produces `<steamid>_<playerid>_<name>.log` (identity already carries the server-derived `ID`), verified live: `76561197972837186_1_Voltaism.log` / `76561197972837186_2_Voltaism.log`, each containing only its own client's lines.
 
 **N2 — Should capture forward the engine's own startup/connection log lines (potential flood at log level 2/3), or tighten filtering first?** (task Q4)
 - *Recommendation*: **Out of scope for this bug fix.** The bridge's filtering already respects `MinLogType` / `LogTypes` (both client-side `ShouldForward` and server-side `ServerShouldAccept`), so operators can tighten it today. Observe flood behavior during E2E and note it in the plan; folding in automatic flood mitigation belongs in task 007 (server rate limiting) / 006 (client buffering).
@@ -175,6 +176,14 @@ A: Recommendation
 
 ## Estimated Time
 - **Estimated Time**: 2–3 hours (spike 0.5–1h, fix 0.5h, E2E 1–1.5h)
+
+## Deviations & Findings (implemented 2026-08-15)
+
+1. **Re-entrancy guard is async-broken → fixed in `BridgeWarn` (Step 2 addition).** The `LogEntry` event is delivered on the next tick (A2 spike), so a synchronous `is_capturing = false` after `Console.Warn` let the bridge's own warning be re-captured and forwarded (verified: duplicate-StartCapture warning appeared in the session file). `BridgeWarn` now clears the flag via `Timer.SetTimeout(function() is_capturing = false end, 100)` (Nanos `SetTimeout` takes callback first — confirmed from `Timer.json`; the first attempt with `(ms, fn)` raised `Expected 'function', got 'number'`). Re-verified: warning emitted but NOT captured.
+2. **`GetLogFilePath` player-ID token (N1 resolution).** See N1 above. Server-side change outside the plan's original file list, per the recorded A-answer.
+3. **Collider `Shared/Collider.lua` manifest added.** The collider suite recently moved to manifest-based discovery (`collider ptest` silently skips packages without `Collider.lua`); clogs-bridge had none, so the regression suite could not run. Manifest points at `Tests/Server/*.lua`. Suite now runs: **38 passes, 0 errors** (includes the two updated/added storage path tests).
+4. **nanos-middleware `--client-ready` same-name fix.** With two same-account clients, `--client-ready --count 2` never satisfied because ready state was keyed by player name only. Fixed `scripts/signals.py` to count per-name with `(name, id)`-deduped increments and decrement on disconnect; added 5 unit tests (same-name ready count, partial/full disconnect, reload idempotency, connected list). Verified live against the 2-client offline server. Committed separately in the `nanos-middleware` repo (`8285bdd`).
+5. **Agent-tools quirk (unrelated, recorded only):** `ipairs(Player.GetPairs())` iterates nothing (engine returns a metatable proxy), so agent-tools' targeted `client_lua_run <id>` and `list_players` rows are broken. Multi-client markers were emitted via broadcast + per-player `GetID()` guard instead.
 
 ## Next Steps
 - [ ] Review and approve the plan
