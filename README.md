@@ -45,7 +45,7 @@ Any known setting may be overridden this way (e.g. `Enabled`, `MinLogType`,
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `RateLimitEnabled` | `true` | Enable server-side processing rate limit |
-| `MaxLogsPerSecond` | `100` | Max processed logs per player per second |
+| `MaxLogsPerSecond` | `200` | Max processed logs per player per second |
 | `GlobalMaxLogsPerSecond` | `nil` (disabled) | Optional global cap across all players |
 | `RateLimitReport` | `false` | Emit per-window rate-limit drop reports to the console (dev mode) |
 

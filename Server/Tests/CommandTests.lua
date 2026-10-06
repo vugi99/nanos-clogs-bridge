@@ -132,7 +132,7 @@ Collider.describe("ClogsBridge commands", function()
         ClogsBridge.OnClogsCommand("set", "RateLimitEnabled", "false")
         Collider.expect(ClogsBridge.GetSetting("RateLimitEnabled")).to.equal(false)
         ClogsBridge.OnClogsCommand("set", "RateLimitEnabled", "true")
-        ClogsBridge.OnClogsCommand("set", "MaxLogsPerSecond", "100")
+        ClogsBridge.OnClogsCommand("set", "MaxLogsPerSecond", "200")
     end)
 
     Collider.it("set rejects empty LogTypes without crashing", function()

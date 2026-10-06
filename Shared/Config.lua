@@ -16,7 +16,7 @@
 ---@field StackIdentical boolean Stack consecutive identical logs with a multiplier (default true)
 ---@field BufferMaxEntries integer Force a flush when the buffer reaches this size; never drop (default 256)
 ---@field RateLimitEnabled boolean Enable server-side processing rate limit (default true)
----@field MaxLogsPerSecond integer Max processed logs per player per second (default 100)
+---@field MaxLogsPerSecond integer Max processed logs per player per second (default 200)
 ---@field GlobalMaxLogsPerSecond integer|nil Optional global cap across all players (default nil = disabled)
 ---@field RateLimitReport boolean Emit per-window rate-limit drop reports to the console (default false)
 local ClogsBridgeSettings = {}
@@ -62,7 +62,7 @@ function ClogsBridge.BuildDefaultSettings()
         StackIdentical = true,
         BufferMaxEntries = 256,
         RateLimitEnabled = true,
-        MaxLogsPerSecond = 100,
+        MaxLogsPerSecond = 200,
         GlobalMaxLogsPerSecond = nil,
         RateLimitReport = false,
     }
