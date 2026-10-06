@@ -1,6 +1,6 @@
 # clogs-bridge Implementation Plans
 
-## Plan Index
+## Completed Plans
 
 | Plan | Task | Status | Priority |
 |------|------|--------|----------|
@@ -15,3 +15,16 @@
 | [009-plan](009-server-client-settings-sync-plan.md) | [009](../tasks/009-server-client-settings-sync.md) | Done | Medium |
 | [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Done | Medium |
 | [011-plan](011-rate-limit-report-dev-mode-plan.md) | [011](../tasks/011-rate-limit-report-dev-mode.md) | Done | Medium |
+
+## Plans Index
+
+| Plan | Task | Status | Risk | Estimated Time |
+| --- | --- | --- | --- | --- |
+| [012-plan](012-improve-test-maintainability-plan.md) | [012](../tasks/012-improve-test-maintainability.md) | Pending | Med | 3–5 hours |
+
+## Plan Status Legend
+- **Pending**: Plan drafted; implementation remains outstanding.
+- **WIP**: Implementation started; required behavior remains incomplete.
+- **Implemented**: Code implementation complete.
+- **Reviewed**: Required acceptance verification or findings remain unresolved.
+- **Done**: Implementation verified and owning findings resolved.

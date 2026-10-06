@@ -15,7 +15,7 @@
 | [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Done | Medium |
 | [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Done | Medium |
 | [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Done | Medium |
-| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Pending | Medium |
+| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Planned | Medium |
 
 ## Development Order
 
