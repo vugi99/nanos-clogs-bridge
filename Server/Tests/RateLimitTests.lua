@@ -47,6 +47,7 @@ end
 local function CaptureLogs(fn)
     local lines = {}
     local saved_log = Console.Log
+    ---@diagnostic disable-next-line: duplicate-set-field
     Console.Log = function(msg) table.insert(lines, tostring(msg)) end
     local ok, err = pcall(fn)
     Console.Log = saved_log

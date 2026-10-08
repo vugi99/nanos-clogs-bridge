@@ -6,8 +6,8 @@
 ---@class ClogsLogEntry
 ---@field Text string Log message
 ---@field Type string Canonical log type name
----@field ClientTime integer Client timestamp of the first occurrence
----@field Count integer Number of stacked identical logs (default 1)
+---@field ClientTime? integer Client timestamp of the first occurrence
+---@field Count? integer Number of stacked identical logs (default 1)
 local ClogsLogEntry = {}
 
 ---🟨 Shared

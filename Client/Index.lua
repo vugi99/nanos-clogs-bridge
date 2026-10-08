@@ -9,7 +9,7 @@ Package.Require("Client/Capture.lua")
 ---payload ({ name, value }) or a snapshot payload ({ settings = {...} }).
 ---Malformed payloads are ignored; validation lives in SetSetting. Never
 ---re-broadcasts (the server is the only broadcaster).
----@param payload table Payload table
+---@param payload any Payload table
 function ClogsBridge.HandleSyncSetting(payload)
     if type(payload) ~= "table" then return end
     if type(payload.settings) == "table" then

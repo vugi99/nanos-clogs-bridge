@@ -94,7 +94,7 @@ end
 ---@param path string File path
 ---@return File|nil file Open handle, or nil when the path cannot be opened
 local function OpenAppend(path)
-    local ok, file = pcall(File, path, false)
+    local ok, file = pcall(function() return File(path, false) end)
     if not ok or not file or not file:IsGood() then
         return nil
     end

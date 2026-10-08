@@ -21,7 +21,7 @@ local global_state = nil
 
 ---🟦 Server
 ---Injectable clock (ms). nil = use Server.GetTime().
----@type fun(): integer|nil
+---@type (fun(): integer)|nil
 local now_fn = nil
 
 ---🟦 Server
@@ -40,7 +40,7 @@ end
 
 ---🟦 Server
 ---Test seam: overrides the module clock.
----@param fn fun(): integer|nil
+---@param fn (fun(): integer)|nil
 function ClogsBridge.RateLimitSetClock(fn)
     now_fn = fn
 end

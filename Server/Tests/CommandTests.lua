@@ -11,6 +11,7 @@
 local function CaptureBroadcast(fn)
     local captured = {}
     local original = Events.BroadcastRemote
+    ---@diagnostic disable-next-line: duplicate-set-field
     Events.BroadcastRemote = function(...)
         table.insert(captured, { n = select("#", ...), ... })
     end
@@ -26,6 +27,7 @@ end
 local function CaptureCallRemote(fn)
     local captured = {}
     local original = Events.CallRemote
+    ---@diagnostic disable-next-line: duplicate-set-field
     Events.CallRemote = function(...)
         table.insert(captured, { n = select("#", ...), ... })
     end
@@ -41,6 +43,7 @@ end
 local function CaptureLogs(fn)
     local lines = {}
     local saved_log = Console.Log
+    ---@diagnostic disable-next-line: duplicate-set-field
     Console.Log = function(msg) table.insert(lines, tostring(msg)) end
     local ok, err = pcall(fn)
     Console.Log = saved_log
@@ -213,6 +216,7 @@ Collider.describe("ClogsBridge commands", function()
         end)
         local payload = FindSyncSetting(captured, "StackIdentical")
         Collider.expect(payload).to.exist()
+        assert(payload)
         Collider.expect(payload.value).to.equal(false)
     end)
 
@@ -237,6 +241,7 @@ Collider.describe("ClogsBridge commands", function()
         end)
         local snapshot = FindSyncSnapshot(captured)
         Collider.expect(snapshot).to.exist()
+        assert(snapshot)
         Collider.expect(snapshot.Enabled).to.equal(true)
         Collider.expect(snapshot.StackIdentical).to.equal(true)
         Collider.expect(snapshot.BufferEnabled).to.equal(true)

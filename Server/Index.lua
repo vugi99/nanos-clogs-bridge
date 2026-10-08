@@ -97,7 +97,7 @@ end
 
 ---🟦 Server
 ---Server-side acceptance filter (string-based).
----@param entry ClogsLogEntry Forwarded entry
+---@param entry ClogsLogEntry|{ Type: string } Forwarded entry
 ---@return boolean accept
 function ClogsBridge.ServerShouldAccept(entry)
     if ClogsBridge.GetSetting("Enabled") == false then return false end
@@ -134,7 +134,7 @@ end
 ---🟦 Server
 ---Handles a log entry submitted by a client.
 ---@param player Player The sending player
----@param entry ClogsLogEntry Forwarded entry
+---@param entry any Forwarded entry
 function ClogsBridge.HandleRemoteLog(player, entry)
     if type(entry) ~= "table"
         or type(entry.Text) ~= "string"

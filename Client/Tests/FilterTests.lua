@@ -16,6 +16,7 @@ Collider.describe("ClogsBridge live client filter", function()
         settings.MinLogType = nil
         settings.LogTypes = nil
         local resolved = ClogsBridge.ResolveDefaultMinType()
+        assert(resolved)
         -- Error (severity 9) is above any resolvable min -> always forwarded.
         Collider.expect(ClogsBridge.ShouldForward(LogType.Error, settings, resolved)).to.equal(true)
         -- Below-min assertion computed from live resolution (robust for any client log level).

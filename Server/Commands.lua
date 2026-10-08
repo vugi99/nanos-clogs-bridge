@@ -42,6 +42,7 @@ local function HandleSet(setting, value)
         Console.Warn("usage: clogs set <setting> <value>")
         return
     end
+    ---@type any
     local parsed_value = value
     if setting == "Enabled" or setting == "PrintToConsole" or setting == "StoreToFile"
         or setting == "BufferEnabled" or setting == "StackIdentical"
