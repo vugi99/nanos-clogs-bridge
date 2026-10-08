@@ -7,23 +7,25 @@
 
 local Helpers = Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua")
 
----Stops the flush timer so tests can drive the buffer deterministically.
-local function StopTimer()
-    ClogsBridge.StopFlushTimer()
+---Stops the flush timer and drains any pending entries under capture so they never leak to the server.
+local function SafeDrainAndStop()
+    Helpers.WithCapturedCallRemote(function()
+        ClogsBridge.StopFlushTimer()
+    end)
 end
 
----Restores the buffering settings and restarts the flush timer.
+---Restores the buffering settings via ResetSettings and restarts the flush timer under capture.
 local function RestoreState()
-    ClogsBridge.SetSetting("BufferEnabled", true)
-    ClogsBridge.SetSetting("FlushIntervalMs", 250)
-    ClogsBridge.SetSetting("StackIdentical", true)
-    ClogsBridge.SetSetting("BufferMaxEntries", 256)
+    SafeDrainAndStop()
+    ClogsBridge.ResetSettings()
     ClogsBridge.StartFlushTimer()
 end
 
 Collider.describe("ClogsBridge client buffer", function()
+    Collider.after(RestoreState)
+
     Collider.it("FlushBuffer forwards all queued entries and resets the buffer", function()
-        StopTimer()
+        SafeDrainAndStop()
         local captured = Helpers.WithCapturedCallRemote(function(cap)
             ClogsBridge.BufferLog({ Text = "FLUSH_A", Type = "Display", ClientTime = 1, Count = 1 })
             ClogsBridge.BufferLog({ Text = "FLUSH_B", Type = "Display", ClientTime = 2, Count = 1 })
@@ -36,7 +38,7 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("stacks identical entries end-to-end into one forwarded Count", function()
-        StopTimer()
+        SafeDrainAndStop()
         ClogsBridge.SetSetting("StackIdentical", true)
         local captured = Helpers.WithCapturedCallRemote(function(cap)
             ClogsBridge.BufferLog({ Text = "STACKME", Type = "Error", ClientTime = 111, Count = 1 })
@@ -52,7 +54,7 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("reaching BufferMaxEntries forces an immediate flush (never drops)", function()
-        StopTimer()
+        SafeDrainAndStop()
         ClogsBridge.SetSetting("BufferMaxEntries", 2)
         ClogsBridge.SetSetting("StackIdentical", false)
         local captured = Helpers.WithCapturedCallRemote(function(cap)
@@ -68,7 +70,7 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("StartFlushTimer is idempotent", function()
-        StopTimer()
+        SafeDrainAndStop()
         local captured = Helpers.WithCapturedCallRemote(function(cap)
             ClogsBridge.StartFlushTimer()
             ClogsBridge.StartFlushTimer()
@@ -81,7 +83,7 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("StopFlushTimer flushes pending entries and clears the interval", function()
-        StopTimer()
+        SafeDrainAndStop()
         local captured = Helpers.WithCapturedCallRemote(function(cap)
             ClogsBridge.BufferLog({ Text = "STOP_A", Type = "Display", ClientTime = 1, Count = 1 })
             ClogsBridge.StopFlushTimer()
@@ -91,7 +93,7 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("Flush() is a manual flush alias", function()
-        StopTimer()
+        SafeDrainAndStop()
         local captured = Helpers.WithCapturedCallRemote(function(cap)
             ClogsBridge.BufferLog({ Text = "MANUAL", Type = "Display", ClientTime = 1, Count = 1 })
             ClogsBridge.Flush()
@@ -101,16 +103,17 @@ Collider.describe("ClogsBridge client buffer", function()
     end)
 
     Collider.it("ResetSettings restores buffer settings to defaults", function()
-        StopTimer()
+        SafeDrainAndStop()
         ClogsBridge.SetSetting("FlushIntervalMs", 500)
         ClogsBridge.SetSetting("BufferEnabled", false)
 
         local snapshot = ClogsBridge.ResetSettings()
         RestoreState()
 
-        Collider.expect(snapshot.BufferEnabled).to.equal(true)
-        Collider.expect(snapshot.FlushIntervalMs).to.equal(250)
-        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(true)
-        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(250)
+        local defaults = ClogsBridge.BuildDefaultSettings()
+        Collider.expect(snapshot.BufferEnabled).to.equal(defaults.BufferEnabled)
+        Collider.expect(snapshot.FlushIntervalMs).to.equal(defaults.FlushIntervalMs)
+        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(defaults.BufferEnabled)
+        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(defaults.FlushIntervalMs)
     end)
 end)

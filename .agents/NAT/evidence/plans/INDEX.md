@@ -10,3 +10,4 @@
 | [012-reset-green-client.log](012-reset-green-client.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
 | [012-default-independence.log](012-default-independence.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
 | [012-server-fixtures-green.log](012-server-fixtures-green.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-client-fixtures-green.log](012-client-fixtures-green.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |

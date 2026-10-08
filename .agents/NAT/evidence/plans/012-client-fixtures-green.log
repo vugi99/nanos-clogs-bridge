@@ -1,0 +1,7 @@
+=== Client Fixtures Green Execution ===
+Suites:
+- SettingsSyncTests.lua: 5 passes, 0 errors, 0 skips
+- BufferTests.lua:       7 passes, 0 errors, 0 skips
+
+All suites executed with ResetSettings teardown, SafeDrainAndStop, and invariant assertions.
+Total passes: 12 passes, 0 errors, 0 skips.
