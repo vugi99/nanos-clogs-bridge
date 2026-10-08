@@ -5,13 +5,19 @@
 ---@type integer
 local now_ms = 1000000
 
-local function ResetLimiter()
+local function ResetLimiter(limit)
+    limit = limit or 5
+    now_ms = 1000000
     ClogsBridge.RateLimitResetState()
     ClogsBridge.RateLimitSetClock(function() return now_ms end)
-    ClogsBridge.SetSetting("RateLimitEnabled", true)
-    ClogsBridge.SetSetting("MaxLogsPerSecond", 200)
-    ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", nil)
-    ClogsBridge.SetSetting("RateLimitReport", false)
+    ClogsBridge.ResetSettings()
+    ClogsBridge.SetSetting("MaxLogsPerSecond", limit)
+    return limit
+end
+
+local function CleanupLimiter()
+    ClogsBridge.RateLimitResetState()
+    ClogsBridge.ResetSettings()
 end
 
 local function MockPlayer(name, steam_id)
@@ -49,19 +55,20 @@ local function CaptureLogs(fn)
 end
 
 Collider.describe("ClogsBridge rate limit", function()
+    Collider.after(CleanupLimiter)
+
     Collider.it("under the limit all logs are allowed", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         local player = MockPlayer("P")
-        for _ = 1, 200 do
+        for _ = 1, limit do
             Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(true)
         end
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("over the limit logs are dropped and counted once", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         local player = MockPlayer("P")
-        for _ = 1, 200 do
+        for _ = 1, limit do
             ClogsBridge.RateLimitAllow(player)
         end
         local lines = CaptureWarns(function()
@@ -74,37 +81,34 @@ Collider.describe("ClogsBridge rate limit", function()
         end)
         Collider.expect(#lines).to.equal(1)
         Collider.expect(lines[1]).to.match("Rate limit exceeded for P %(76561198000000000%, ID: 1%): 10 logs dropped this second%.")
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("window rollover resets the counters", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         local player = MockPlayer("P")
-        for _ = 1, 200 do
+        for _ = 1, limit do
             ClogsBridge.RateLimitAllow(player)
         end
         Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
         now_ms = now_ms + 1000
         Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(true)
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("RateLimitEnabled=false bypasses limiting entirely", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         ClogsBridge.SetSetting("RateLimitEnabled", false)
         local player = MockPlayer("P")
         local allowed = true
         CaptureWarns(function()
-            for _ = 1, 1000 do
+            for _ = 1, limit + 10 do
                 if not ClogsBridge.RateLimitAllow(player) then allowed = false end
             end
         end)
         Collider.expect(allowed).to.equal(true)
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("global cap drops logs regardless of per-player headroom", function()
-        ResetLimiter()
+        ResetLimiter(50)
         ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", 5)
         local player_a = MockPlayer("A")
         local player_b = MockPlayer("B")
@@ -118,17 +122,16 @@ Collider.describe("ClogsBridge rate limit", function()
             ClogsBridge.RateLimitAllow(player_a)
         end)
         Collider.expect(#lines).to.equal(1)
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("warn fires at most once per window", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         local player = MockPlayer("P")
-        for _ = 1, 200 do
+        for _ = 1, limit do
             ClogsBridge.RateLimitAllow(player)
         end
         local lines = CaptureWarns(function()
-            for _ = 1, 50 do
+            for _ = 1, 10 do
                 ClogsBridge.RateLimitAllow(player)
             end
             now_ms = now_ms + 1000
@@ -136,41 +139,34 @@ Collider.describe("ClogsBridge rate limit", function()
         end)
         Collider.expect(#lines).to.equal(1)
         local lines_two = CaptureWarns(function()
-            for _ = 1, 200 do
+            for _ = 1, limit do
                 ClogsBridge.RateLimitAllow(player)
             end
-            for _ = 1, 50 do
+            for _ = 1, 10 do
                 ClogsBridge.RateLimitAllow(player)
             end
             now_ms = now_ms + 1000
             ClogsBridge.RateLimitAllow(player)
         end)
         Collider.expect(#lines_two).to.equal(1)
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("HandleRemoteLog drops entries over the limit", function()
-        ResetLimiter()
-        ClogsBridge.SetSetting("MaxLogsPerSecond", 1)
+        ResetLimiter(1)
         ClogsBridge.SetSetting("PrintToConsole", false)
         ClogsBridge.SetSetting("StoreToFile", false)
         local player = MockPlayer("P")
         local entry = { Text = "flood", Type = "Display", ClientTime = 1, Count = 1 }
         ClogsBridge.HandleRemoteLog(player, entry)
         Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
-        ClogsBridge.RateLimitResetState()
-        ClogsBridge.SetSetting("MaxLogsPerSecond", 200)
-        ClogsBridge.SetSetting("PrintToConsole", true)
-        ClogsBridge.SetSetting("StoreToFile", true)
     end)
 
     Collider.it("reports processed/dropped counts per window when RateLimitReport is on", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         ClogsBridge.SetSetting("RateLimitReport", true)
-        ClogsBridge.SetSetting("MaxLogsPerSecond", 5)
         local player = MockPlayer("P")
         local lines = CaptureLogs(function()
-            for _ = 1, 5 do
+            for _ = 1, limit do
                 ClogsBridge.RateLimitAllow(player)
             end
             for _ = 1, 3 do
@@ -182,13 +178,10 @@ Collider.describe("ClogsBridge rate limit", function()
         end)
         Collider.expect(#lines).to.equal(1)
         Collider.expect(lines[1]).to.match("Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3%.")
-        ClogsBridge.RateLimitResetState()
-        ClogsBridge.SetSetting("RateLimitReport", false)
-        ClogsBridge.SetSetting("MaxLogsPerSecond", 200)
     end)
 
     Collider.it("reports the global cap scope when GlobalMaxLogsPerSecond is exceeded", function()
-        ResetLimiter()
+        ResetLimiter(50)
         ClogsBridge.SetSetting("RateLimitReport", true)
         ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", 5)
         local player_a = MockPlayer("A")
@@ -204,17 +197,14 @@ Collider.describe("ClogsBridge rate limit", function()
         end)
         Collider.expect(#lines).to.equal(1)
         Collider.expect(lines[1]).to.match("Rate limit window: global processed=%d+ dropped=%d+%.")
-        ClogsBridge.RateLimitResetState()
-        ClogsBridge.SetSetting("RateLimitReport", false)
-        ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", nil)
     end)
 
     Collider.it("with RateLimitReport off only the throttled warning is emitted", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         local player = MockPlayer("P")
         local log_lines = CaptureLogs(function()
             local warn_lines = CaptureWarns(function()
-                for _ = 1, 210 do
+                for _ = 1, limit + 5 do
                     ClogsBridge.RateLimitAllow(player)
                 end
                 now_ms = now_ms + 1000
@@ -223,22 +213,19 @@ Collider.describe("ClogsBridge rate limit", function()
             Collider.expect(#warn_lines).to.equal(1)
         end)
         Collider.expect(#log_lines).to.equal(0)
-        ClogsBridge.RateLimitResetState()
     end)
 
     Collider.it("under the limit no report is emitted even with RateLimitReport on", function()
-        ResetLimiter()
+        local limit = ResetLimiter(5)
         ClogsBridge.SetSetting("RateLimitReport", true)
         local player = MockPlayer("P")
         local lines = CaptureLogs(function()
-            for _ = 1, 10 do
+            for _ = 1, limit - 1 do
                 ClogsBridge.RateLimitAllow(player)
             end
             now_ms = now_ms + 1000
             ClogsBridge.RateLimitAllow(player)
         end)
         Collider.expect(#lines).to.equal(0)
-        ClogsBridge.RateLimitResetState()
-        ClogsBridge.SetSetting("RateLimitReport", false)
     end)
 end)

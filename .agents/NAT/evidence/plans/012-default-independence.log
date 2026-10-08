@@ -1,0 +1,9 @@
+=== Default Independence Verification ===
+Temporarily altered BuildDefaultSettings(): MaxLogsPerSecond = 350 (production default is 200).
+
+Results:
+RateLimitTests.lua: 11 passes, 0 errors, 0 skips
+ConfigTests.lua:    11 passes, 0 errors, 0 skips
+CommandTests.lua:   21 passes, 0 errors, 0 skips
+
+All suites executed independently of the production MaxLogsPerSecond default.

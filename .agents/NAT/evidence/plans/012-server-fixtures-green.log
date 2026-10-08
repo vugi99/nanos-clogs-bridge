@@ -1,0 +1,8 @@
+=== Server Fixtures Green Execution ===
+Suites:
+- RateLimitTests.lua: 11 passes, 0 errors, 0 skips
+- ConfigTests.lua:    11 passes, 0 errors, 0 skips
+- CommandTests.lua:   21 passes, 0 errors, 0 skips
+
+All suites executed with ResetSettings teardown and decoupled test limits.
+Total passes: 43 passes, 0 errors, 0 skips.
