@@ -195,6 +195,27 @@ function ClogsBridge.GetSettings()
 end
 
 ---🟨 Shared
+---Resets runtime settings back to their default values.
+---@return ClogsBridgeSettings settings
+function ClogsBridge.ResetSettings()
+    local old_buffer_enabled = settings.BufferEnabled
+    local old_flush_interval = settings.FlushIntervalMs
+
+    settings = ClogsBridge.BuildDefaultSettings()
+
+    local buffer_enabled_changed = (old_buffer_enabled ~= settings.BufferEnabled)
+    local flush_interval_changed = (old_flush_interval ~= settings.FlushIntervalMs)
+
+    if buffer_enabled_changed and ClogsBridge.OnBufferEnabledChanged then
+        ClogsBridge.OnBufferEnabledChanged(settings.BufferEnabled)
+    elseif flush_interval_changed and ClogsBridge.RestartFlushTimer then
+        ClogsBridge.RestartFlushTimer()
+    end
+
+    return ClogsBridge.GetSettings()
+end
+
+---🟨 Shared
 ---Reads a single setting by name.
 ---@param name string Setting name
 ---@return any value

@@ -1,0 +1,13 @@
+=== Command Output ('client_lua_run 1 Collider.RunTestFile("clogs-bridge/Client/Tests/BufferTests.lua")') ===
+Running test file: clogs-bridge/Client/Tests/BufferTests.lua
+ClogsBridge client buffer	
+	PASS FlushBuffer forwards all queued entries and resets the buffer	
+	PASS stacks identical entries end-to-end into one forwarded Count	
+	PASS reaching BufferMaxEntries forces an immediate flush (never drops)	
+	PASS StartFlushTimer is idempotent	
+	PASS StopFlushTimer flushes pending entries and clears the interval	
+	PASS Flush() is a manual flush alias	
+	PASS ResetSettings restores buffer settings to defaults	
+
+Execution Succeeded:
+ok=true, passes=7, errors=0

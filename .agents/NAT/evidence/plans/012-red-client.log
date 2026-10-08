@@ -1,0 +1,17 @@
+=== Command Output ('client_lua_run 1 Collider.RunTestFile("clogs-bridge/Client/Tests/BufferTests.lua")') ===
+Running test file: clogs-bridge/Client/Tests/BufferTests.lua
+ClogsBridge client buffer	
+	PASS FlushBuffer forwards all queued entries and resets the buffer	
+	PASS stacks identical entries end-to-end into one forwarded Count	
+	PASS reaching BufferMaxEntries forces an immediate flush (never drops)	
+	PASS StartFlushTimer is idempotent	
+	PASS StopFlushTimer flushes pending entries and clears the interval	
+	PASS Flush() is a manual flush alias	
+	FAIL ResetSettings restores buffer settings to defaults	
+		[string "clogs-bridge/Client/Tests/BufferTests.lua"]:108: attempt to call a nil value (field 'ResetSettings')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:39: in field 'ResetSettings'
+	[string "clogs-bridge/Client/Tests/BufferTests.lua"]:108: in function <[string "clogs-bridge/Client/Tests/BufferTests.lua"]:103>
+
+Execution Succeeded:
+ok=false, passes=6, errors=1

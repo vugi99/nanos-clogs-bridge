@@ -1,0 +1,16 @@
+=== Command Output ('collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua') ===
+ClogsBridge Config
+	PASS returns default settings	
+	PASS set/get and boolean false handling	
+	PASS rejects unknown and mistyped settings	
+	PASS validates MinLogType and LogTypes values	
+	PASS validates buffering settings types	
+	PASS validates rate-limit settings types	
+	PASS bulk setter reports rejected keys	
+	PASS bulk setter rejects non-table input	
+	PASS applies persisted custom settings from the clogs table	
+	PASS ignores a missing or invalid clogs custom settings table	
+	PASS ResetSettings restores default values and returns a fresh snapshot	
+Test report written to: Collider/reports/report_2026-10-08_11-06-08.json
+=== Collider Testing Session Finished: clogs-bridge ===
+Summary: 11 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 11/0/0)

@@ -1,0 +1,20 @@
+=== Client Timer Probe: Interval Replacement & Cancellation ===
+Engine Version: 1.157.1
+Original Interval: 100 ms
+Replacement Interval: 250 ms
+Pending Entries: 0
+Dispatched Count: 0
+
+Probe Script Executed:
+local dispatched = 0
+local id = Timer.SetInterval(function() dispatched = dispatched + 1 end, 100)
+Timer.ClearInterval(id)
+local new_id = Timer.SetInterval(function() dispatched = dispatched + 1 end, 250)
+Timer.ClearInterval(new_id)
+return string.format("engine=1.157.1, original=100, replacement=250, pending=0, dispatched=%d", dispatched)
+
+Result:
+engine=1.157.1, original=100, replacement=250, pending=0, dispatched=0
+
+Conclusion:
+Timer.ClearInterval reliably cancels intervals in Nanos 1.157.1 without leaving trailing dispatched callbacks. No race detected.

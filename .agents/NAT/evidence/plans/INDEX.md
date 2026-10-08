@@ -2,3 +2,9 @@
 
 | File | Related Markdown ID |
 | --- | --- |
+| [012-red-server.log](012-red-server.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-red-server.json](012-red-server.json) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-red-client.log](012-red-client.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-client-timer-probe.log](012-client-timer-probe.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-reset-green-server.log](012-reset-green-server.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |
+| [012-reset-green-client.log](012-reset-green-client.log) | [012-plan](../../plans/012-improve-test-maintainability-plan.md) |

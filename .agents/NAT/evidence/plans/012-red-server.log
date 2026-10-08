@@ -1,0 +1,10 @@
+=== Command Output ('collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua') ===
+FAIL ResetSettings restores default values and returns a fresh snapshot	
+	[string "clogs-bridge/Server/Tests/ConfigTests.lua"]:113: attempt to call a nil value (field 'ResetSettings')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:39: in field 'ResetSettings'
+	[string "clogs-bridge/Server/Tests/ConfigTests.lua"]:113: in function <[string "clogs-bridge/Server/Tests/ConfigTests.lua"]:105>
+
+Test report written to: Collider/reports/report_2026-10-08_11-02-51.json
+=== Collider Testing Session Finished: clogs-bridge ===
+Summary: 10 passes, 1 errors, 0 skips [Clients Connected: 1] (Server: 10/1/0)

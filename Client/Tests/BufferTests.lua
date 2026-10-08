@@ -99,4 +99,18 @@ Collider.describe("ClogsBridge client buffer", function()
         RestoreState()
         Collider.expect(Helpers.CountCaptured(captured, "MANUAL")).to.equal(1)
     end)
+
+    Collider.it("ResetSettings restores buffer settings to defaults", function()
+        StopTimer()
+        ClogsBridge.SetSetting("FlushIntervalMs", 500)
+        ClogsBridge.SetSetting("BufferEnabled", false)
+
+        local snapshot = ClogsBridge.ResetSettings()
+        RestoreState()
+
+        Collider.expect(snapshot.BufferEnabled).to.equal(true)
+        Collider.expect(snapshot.FlushIntervalMs).to.equal(250)
+        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(true)
+        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(250)
+    end)
 end)

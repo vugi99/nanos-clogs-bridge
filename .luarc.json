@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime": {
+    "version": "Lua 5.4",
+    "path": [
+      "?.lua",
+      "Shared/?.lua",
+      "Client/?.lua",
+      "Server/?.lua"
+    ],
+    "special": {
+      "Package.Require": "require"
+    }
+  },
+  "workspace": {
+    "checkThirdParty": false,
+    "ignoreDir": [
+      ".git",
+      ".vscode",
+      ".nanos-lint",
+      ".agents",
+      "node_modules",
+      "dist",
+      "bin",
+      "vendor",
+      "script",
+      "meta",
+      "locale",
+      "log"
+    ],
+    "library": []
+  },
+  "files": {
+    "exclude": [
+      ".nanos-lint/**",
+      "**/Fixtures/**",
+      "**/fixtures/**"
+    ]
+  },
+  "diagnostics": {
+    "enable": true,
+    "disable": [
+      "unused-local",
+      "unused-vararg"
+    ],
+    "neededFileStatus": {
+      "redefined-local": "Any"
+    },
+    "severity": {
+      "redefined-local": "Warning"
+    }
+  },
+  "nanos": {
+    "realms": {
+      "Server/**": "server",
+      "Client/**": "client",
+      "Shared/**": "shared"
+    },
+    "deps": [
+      "../collider"
+    ]
+  }
+}

@@ -101,4 +101,30 @@ Collider.describe("ClogsBridge Config", function()
         Collider.expect(ClogsBridge.GetSetting("MaxLogsPerSecond")).to.equal(10000)
         ClogsBridge.SetSetting("MaxLogsPerSecond", 200)
     end)
+
+    Collider.it("ResetSettings restores default values and returns a fresh snapshot", function()
+        ClogsBridge.SetSetting("Enabled", false)
+        ClogsBridge.SetSetting("MaxLogsPerSecond", 50)
+        ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", 100)
+        ClogsBridge.SetSetting("MinLogType", "Error")
+        ClogsBridge.SetSetting("LogTypes", { "Warning", "Error" })
+        ClogsBridge.SetSetting("RateLimitReport", true)
+
+        local snapshot = ClogsBridge.ResetSettings()
+        local defaults = ClogsBridge.BuildDefaultSettings()
+
+        for k, v in pairs(defaults) do
+            Collider.expect(snapshot[k]).to.equal(v)
+            Collider.expect(ClogsBridge.GetSetting(k)).to.equal(v)
+        end
+        Collider.expect(snapshot.GlobalMaxLogsPerSecond).to.equal(nil)
+        Collider.expect(snapshot.MinLogType).to.equal(nil)
+        Collider.expect(snapshot.LogTypes).to.equal(nil)
+        Collider.expect(ClogsBridge.GetSetting("GlobalMaxLogsPerSecond")).to.equal(nil)
+        Collider.expect(ClogsBridge.GetSetting("MinLogType")).to.equal(nil)
+        Collider.expect(ClogsBridge.GetSetting("LogTypes")).to.equal(nil)
+
+        snapshot.Enabled = false
+        Collider.expect(ClogsBridge.GetSetting("Enabled")).to.equal(true)
+    end)
 end)
