@@ -51,3 +51,19 @@ Any known setting may be overridden this way (e.g. `Enabled`, `MinLogType`,
 
 Raised caps (e.g. `10000` / `50000`) are recommended when running noisy client
 test suites (such as `collider`), so forwarded client logs are not dropped.
+
+### Settings Lifecycle & Reset API
+
+```lua
+---🟨 Shared
+---Resets runtime settings back to their default values.
+---@return ClogsBridgeSettings settings
+local snapshot = ClogsBridge.ResetSettings()
+```
+
+- **Local scope**: `ClogsBridge.ResetSettings()` resets in-memory settings within the calling realm (server or client). It does not broadcast to remote peers or reapply persisted `Config.toml` custom settings.
+- **Default restoration & optional clearing**: Atomically restores all settings to `ClogsBridge.BuildDefaultSettings()`, clearing previous overrides and resetting optional settings (`MinLogType`, `LogTypes`, `GlobalMaxLogsPerSecond`) to `nil`.
+- **Reactive side-effects**:
+  - Reconciles client buffer timer hooks: if `BufferEnabled` transitions, appropriate start/stop hooks are invoked; if `FlushIntervalMs` changes while the timer is active, the flush interval is restarted to match the default interval.
+  - Returns a fresh snapshot table (`ClogsBridgeSettings`) representing the restored state.
+

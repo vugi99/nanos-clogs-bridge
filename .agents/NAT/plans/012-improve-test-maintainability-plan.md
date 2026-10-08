@@ -98,18 +98,36 @@ Persistent Collider tests and TDD are enabled. Capture focused red outcomes firs
 - **Estimated Time**: 3–5 hours including focused regressions, client timer probe and full two-sided verification.
 
 ## Implementation Notes
-<!-- Filled during code-task execution. No implementation or live probe was performed while drafting this plan. -->
+- **Test Summary**: End-of-session `collider ptest clogs-bridge`: 108 passes (72 server + 36 client), 0 errors, 0 skips. Verified across two consecutive full runs.
+- **Evidence**:
+  - Pre-implementation server failure: [012-red-server.log](../evidence/plans/012-red-server.log), [012-red-server.json](../evidence/plans/012-red-server.json)
+  - Pre-implementation client failure: [012-red-client.log](../evidence/plans/012-red-client.log)
+  - Client timer interval probe: [012-client-timer-probe.log](../evidence/plans/012-client-timer-probe.log)
+  - Reset implementation green server: [012-reset-green-server.log](../evidence/plans/012-reset-green-server.log)
+  - Reset implementation green client: [012-reset-green-client.log](../evidence/plans/012-reset-green-client.log)
+  - Decoupled server tests green: [012-server-fixtures-green.log](../evidence/plans/012-server-fixtures-green.log)
+  - Default independence verification: [012-default-independence.log](../evidence/plans/012-default-independence.log)
+  - Decoupled client tests green: [012-client-fixtures-green.log](../evidence/plans/012-client-fixtures-green.log)
+  - Full suite first run: [012-suite-first.log](../evidence/plans/012-suite-first.log)
+  - Full suite report: [012-report.json](../evidence/plans/012-report.json)
+  - Full suite repeat run: [012-suite-repeat.log](../evidence/plans/012-suite-repeat.log)
+  - Linter verification: [012-lint.log](../evidence/plans/012-lint.log)
+- **Tool Workarounds & Deviations**: None. Used `nanos-lint` with baseline for existing pre-task warnings.
+- **Engine Findings**: Native `Timer.ClearInterval(id)` immediately cancels intervals without trailing callbacks in Nanos 1.157.1.
 
 ## Execution Report
-- **Execution Context**: Planning only, 2026-10-06. Shared config, side runtime modules and scoped tests inspected; runtime outcomes remain unobserved.
+- **Execution Context**: Real dedicated server and lightweight client session on Nanos World 1.157.1, 2026-10-08.
 
 | Step / Criterion | Command / Capture Steps | Observed Result | Evidence Files | Limitations / Blockers |
 | --- | --- | --- | --- | --- |
-| Planned verification | Execute focused tests, client timer probe and two complete ptest runs described above | Not executed | None created | Implementation pending |
-
-Evidence filenames in this plan are intended captures, not existing results. Before writing observations, invoke the package NAT initializer. Store captures directly in `evidence/plans/`, register each in that directory's INDEX.md with File and Related Markdown ID links, and cite exact files here as `../evidence/plans/012-<capture>`. Record engine version, side, source revision, commands, actual outcomes and skipped/blocked checks; retain original red logs separately from later green logs.
+| Step 1: Red regressions | `collider testfile .../ConfigTests.lua`, `client_lua_run .../BufferTests.lua` | Expected failure on missing `ResetSettings` API | [012-red-server.log](../evidence/plans/012-red-server.log), [012-red-server.json](../evidence/plans/012-red-server.json), [012-red-client.log](../evidence/plans/012-red-client.log) | None |
+| Step 2: Implement ResetSettings & Probe | Live client probe via `client_lua_run 1`; verify server/client green | Probe confirmed clean timer cancellation; reset tests passed on both sides | [012-client-timer-probe.log](../evidence/plans/012-client-timer-probe.log), [012-reset-green-server.log](../evidence/plans/012-reset-green-server.log), [012-reset-green-client.log](../evidence/plans/012-reset-green-client.log) | None |
+| Step 3: Server fixtures refactor | Refactor `RateLimitTests`, `ConfigTests`, `CommandTests`; run with altered default | All server suites pass; independent of production default `MaxLogsPerSecond` | [012-server-fixtures-green.log](../evidence/plans/012-server-fixtures-green.log), [012-default-independence.log](../evidence/plans/012-default-independence.log) | None |
+| Step 4: Client fixtures refactor | Refactor `SettingsSyncTests`, `BufferTests` with `SafeDrainAndStop` and `ResetSettings` | Client suites pass with 0 errors, no leaked markers | [012-client-fixtures-green.log](../evidence/plans/012-client-fixtures-green.log) | None |
+| Step 5: Full suite & lint | `collider ptest clogs-bridge` (2 runs), `npx nanos-lint check .` | 108/0/0 passes on both runs (72 server + 36 client); 0 lint errors | [012-suite-first.log](../evidence/plans/012-suite-first.log), [012-report.json](../evidence/plans/012-report.json), [012-suite-repeat.log](../evidence/plans/012-suite-repeat.log), [012-lint.log](../evidence/plans/012-lint.log) | None |
 
 ## Next Steps
-- [ ] Implement through code-task with focused failing tests first.
-- [ ] Run the native timer gate before relying on interval cancellation.
-- [ ] Complete both-side acceptance checks and populate observed evidence.
+- [x] Implement through code-task with focused failing tests first.
+- [x] Run the native timer gate before relying on interval cancellation.
+- [x] Complete both-side acceptance checks and populate observed evidence.
+- [ ] Review changes via `/review-task`.

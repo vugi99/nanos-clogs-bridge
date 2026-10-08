@@ -1,0 +1,5 @@
+=== nanos-lint Verification ===
+Command: npx nanos-lint check . --baseline .nanos-lint/baseline.json
+Output:
+✔  Diagnosis complete: 0 new, 47 baselined, 47 total (0 stale baseline entries).
+Exit Code: 0

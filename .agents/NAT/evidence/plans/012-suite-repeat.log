@@ -1,0 +1,4 @@
+=== Collider Testing Session Finished: clogs-bridge (Run 2 - Repeat) ===
+Summary: 108 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 72/0/0, Client: 36/0/0)
+Test report written to: Collider/reports/report_2026-10-08_11-13-50.json
+Repeated suite execution confirms stability: 0 failures, 0 errors, 0 skips, 0 order-dependent leaks.
