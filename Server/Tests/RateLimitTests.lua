@@ -1,4 +1,5 @@
 -- Server/Tests/RateLimitTests.lua
+---@diagnostic disable: duplicate-set-field
 -- Server-side collider tests for the fixed-window rate limiter, using a mocked
 -- clock so windows roll deterministically.
 
@@ -47,7 +48,6 @@ end
 local function CaptureLogs(fn)
     local lines = {}
     local saved_log = Console.Log
-    ---@diagnostic disable-next-line: duplicate-set-field
     Console.Log = function(msg) table.insert(lines, tostring(msg)) end
     local ok, err = pcall(fn)
     Console.Log = saved_log

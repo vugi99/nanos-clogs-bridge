@@ -1,4 +1,5 @@
 -- Client/Tests/TestHelpers.lua
+---@diagnostic disable: duplicate-set-field
 -- Shared helpers for clogs-bridge client-side tests: a captured test double
 -- for Events.CallRemote and marker-based lookups. Loaded via
 -- Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua") (test files run
@@ -12,7 +13,6 @@
 local function WithCapturedCallRemote(fn)
     local captured = {}
     local original = Events.CallRemote
-    ---@diagnostic disable-next-line: duplicate-set-field
     Events.CallRemote = function(...)
         table.insert(captured, { n = select("#", ...), ... })
     end
@@ -60,7 +60,6 @@ end
 local function WithCapturedWarns(fn)
     local lines = {}
     local original = Console.Warn
-    ---@diagnostic disable-next-line: duplicate-set-field
     Console.Warn = function(msg) table.insert(lines, tostring(msg)) end
     local ok, err = pcall(fn, lines)
     Console.Warn = original

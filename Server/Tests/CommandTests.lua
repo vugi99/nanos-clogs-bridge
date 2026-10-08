@@ -1,4 +1,5 @@
 -- Tests/Server/CommandTests.lua
+---@diagnostic disable: duplicate-set-field
 -- Server-side collider tests for the clogs console command family.
 -- Tests that issue commands for client-consumed settings wrap the calls in
 -- CaptureBroadcast so live broadcasts never leak into connected clients
@@ -11,7 +12,6 @@
 local function CaptureBroadcast(fn)
     local captured = {}
     local original = Events.BroadcastRemote
-    ---@diagnostic disable-next-line: duplicate-set-field
     Events.BroadcastRemote = function(...)
         table.insert(captured, { n = select("#", ...), ... })
     end
@@ -27,7 +27,6 @@ end
 local function CaptureCallRemote(fn)
     local captured = {}
     local original = Events.CallRemote
-    ---@diagnostic disable-next-line: duplicate-set-field
     Events.CallRemote = function(...)
         table.insert(captured, { n = select("#", ...), ... })
     end
@@ -43,7 +42,6 @@ end
 local function CaptureLogs(fn)
     local lines = {}
     local saved_log = Console.Log
-    ---@diagnostic disable-next-line: duplicate-set-field
     Console.Log = function(msg) table.insert(lines, tostring(msg)) end
     local ok, err = pcall(fn)
     Console.Log = saved_log
