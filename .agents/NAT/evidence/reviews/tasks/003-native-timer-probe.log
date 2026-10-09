@@ -1,0 +1,6 @@
+Client player 1; real native timers and captured marker dispatch; revision 5556a3e.
+Command: exec --file 003-native-timer-probe.lua client_lua_run 1
+2026-10-10 00:28:42  SCRIPT  [middleware] COMMAND_BEGIN da57801dc50aee9caa358b69744f4281 client_lua_run
+2026-10-10 00:28:43  SCRIPT  [middleware] ClientLuaResult da57801dc50aee9caa358b69744f4281 player=1 ok=true {"output":"TASK012_NATIVE_STARTED"}
+2026-10-10 00:28:43  SCRIPT  [middleware] COMMAND_END da57801dc50aee9caa358b69744f4281 {"clients":[{"ok":true,"output":"TASK012_NATIVE_STARTED","player":1}],"command":"client_lua_run","id":"da57801dc50aee9caa358b69744f4281","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 00:28:44  SCRIPT  [clogs-bridge] 2026-10-10 00:28:44  Scripting  [Voltaism 1 76561197972837186] 2026-10-10 00:28:44  SCRIPT  [clogs-bridge] TASK012_NATIVE_RESULT PASS ticks=5 registrations=2 first=1 second=1

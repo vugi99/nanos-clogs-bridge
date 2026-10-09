@@ -1,0 +1,66 @@
+# Task Review 003: Improve Test Maintainability and Settings Lifecycle
+
+- **Issues Left**: 3
+
+- **Issues Found**: 3
+
+- **Status**: Pending
+
+## Task Reference
+- **Task File**: [012-improve-test-maintainability.md](../../tasks/012-improve-test-maintainability.md)
+- **Task Number**: 012
+- **Created At**: 2026-10-09T22:30:27+00:00
+- **Review Date**: 2026-10-10
+
+## Summary
+
+**Overall Status**: PARTIAL
+**Acceptance Criteria**: 6/7 passed; standards compliance PARTIAL
+**Findings Breakdown**: Critical: 0, Major: 0, Minor: 2, NITs: 1
+
+The reset API and scoped fixture refactors work. Two independent full package runs each passed 110 tests (74 server/shared and 36 client/shared), with zero errors and skips and one ready real Windows client. Native interval replacement preserved both queued markers exactly once. No introduced runtime bug or security defect was identified. Regression coverage and historical verification claims need correction, and new helpers lack required annotations.
+
+Review context: package revision `5556a3e`, dedicated offline server 1.158.2, Unreal 5.7.4, existing workspace Config.toml, player 1. No production source edits were made. Review probes restored settings, mocks and timers. The owned client and server were stopped after verification.
+
+## Acceptance Criteria Results
+
+| Criterion | Status | Evidence | Notes |
+| --- | --- | --- | --- |
+| Happy path: reset to BuildDefaultSettings on server and client | PASS | `Shared/Config.lua:200-218`; [003-suite-first.json](../../evidence/reviews/tasks/003-suite-first.json); [003-reset-probe.lua](../../evidence/reviews/tasks/003-reset-probe.lua), [003-reset-probe.log](../../evidence/reviews/tasks/003-reset-probe.log); [003-native-timer-probe.lua](../../evidence/reviews/tasks/003-native-timer-probe.lua), [003-native-timer-probe.log](../../evidence/reviews/tasks/003-native-timer-probe.log) | Server regression passes. Client probe checks all settings, nil clearing, snapshot isolation, stopped timer preservation, active interval replacement, repeated reset, disabled-to-enabled reset and no remote dispatch. Native probe observes callbacks across reset: five ticks, two registrations, old interval invalid, new interval valid, each marker dispatched once. This bounded run does not certify every possible tick ordering. |
+| Small explicit rate-limit thresholds | PASS | `Server/Tests/RateLimitTests.lua:9-17`; [003-default-independence.lua](../../evidence/reviews/tasks/003-default-independence.lua), [003-default-independence.log](../../evidence/reviews/tasks/003-default-independence.log) | Explicit limits 1/5/50 replace production-bound loops. Altered default MaxLogsPerSecond=350: RateLimitTests 11/0/0, ConfigTests 11/0/0, CommandTests 21/0/0. Original builder/settings restored. |
+| No hardcoded configuration mirrors in scoped teardown/sync checks | PASS | `Server/Tests/ConfigTests.lua:5-20`, `Server/Tests/CommandTests.lua:88-92`, `Client/Tests/SettingsSyncTests.lua:10-12,55-61`, `Client/Tests/BufferTests.lua:18-22`; [003-default-independence.log](../../evidence/reviews/tasks/003-default-independence.log) | Scoped cleanup uses ResetSettings; sync preserves pre-sync server-only values. Remaining numeric literals are explicit validation/behavior inputs. |
+| All Collider tests pass with zero errors/skips | PASS | [003-suite-first.log](../../evidence/reviews/tasks/003-suite-first.log), [003-suite-first.json](../../evidence/reviews/tasks/003-suite-first.json), [003-suite-repeat.log](../../evidence/reviews/tasks/003-suite-repeat.log), [003-suite-repeat.json](../../evidence/reviews/tasks/003-suite-repeat.json) | `collider ptest clogs-bridge --session-id review-task012-first` and `review-task012-repeat`; root completion markers outcome=complete, 110/0/0 each. JSON proves client reports arrived. |
+| Focused reset regressions before/alongside refactor | PASS | [012-red-server.log](../../evidence/plans/012-red-server.log), [012-red-client.log](../../evidence/plans/012-red-client.log), [003-suite-first.log](../../evidence/reviews/tasks/003-suite-first.log) | Historical red captures show missing ResetSettings; server all-settings and client buffer-settings cases remain in the suite. Missing planned lifecycle assertions are tracked as R001. |
+| Passing task/plan evidence retained, indexed and cited | PASS | [Plan execution report](../../plans/012-improve-test-maintainability-plan.md#execution-report), [plan evidence index](../../evidence/plans/INDEX.md), [012-report.json](../../evidence/plans/012-report.json) | Required retained artifacts exist and are cited. Inaccurate historical interpretation is tracked separately as R002. |
+| Custom rules, side badges and clean LuaLS annotations | PARTIAL | `Shared/Config.lua:197-200`, `Client/Tests/BufferTests.lua:10-18`, `Server/Tests/RateLimitTests.lua:9-23`; [003-lint.log](../../evidence/reviews/tasks/003-lint.log) | `npx nanos-lint check .`: no problems across 26 files. Public reset API has proper shared badge/return annotation; new helpers omit required documentation and side badges (R003). |
+
+## Findings
+
+### [MINOR] R001: Reset regression does not assert timer lifecycle or the first reset's in-memory state
+- **Location**: `Client/Tests/BufferTests.lua:105-117`; plan Steps 1–2.
+- **Category**: Regression Coverage
+- **Description**: The only client reset regression stops the interval before reset, then invokes RestoreState (another reset plus StartFlushTimer) before checking current settings. It never observes the reset-created interval, active-interval restart, duplicate registration on repeated reset, or stopped-timer preservation. It also changes only two client settings. Removing the reset hook calls would leave this test green because RestoreState starts the interval itself. The planned deterministic hook/timer and client optional-setting regressions were not implemented.
+- **Evidence Files**: [003-reset-probe.lua](../../evidence/reviews/tasks/003-reset-probe.lua), [003-reset-probe.log](../../evidence/reviews/tasks/003-reset-probe.log), [003-native-timer-probe.log](../../evidence/reviews/tasks/003-native-timer-probe.log) — independent review checks pass today; they demonstrate the missing assertions but do not provide persistent Collider regressions.
+- **Remediation**: Assert immediately after the first reset, before teardown. Add persistent client cases for all settings/nil optionals, active interval replacement at the default interval, disabled-to-enabled reset, repeated reset and manually stopped timer preservation. Capture timer registrations and restore mocks/resources on failure.
+
+### [MINOR] R002: Plan verification claims exceed and contradict retained evidence
+- **Location**: `.agents/NAT/plans/012-improve-test-maintainability-plan.md`, Implementation Notes and Execution Report; `.agents/NAT/evidence/plans/012-client-timer-probe.log:1-20`.
+- **Category**: Evidence Accuracy
+- **Description**: The historical timer probe creates and clears both intervals synchronously, reports pending=0 and dispatched=0, and observes no engine tick. Its conclusion that cancellation leaves no trailing callbacks and the plan's claim that the native timer gate was completed are unsupported by that capture. Separately, plan/run summaries state 108 passes (72 server + 36 client), while their linked 012-report.json records 110 (74 + 36). These inconsistencies make the implementation's verification history unreliable.
+- **Evidence Files**: [012-client-timer-probe.log](../../evidence/plans/012-client-timer-probe.log), [012-suite-first.log](../../evidence/plans/012-suite-first.log), [012-report.json](../../evidence/plans/012-report.json); [003-native-timer-probe.lua](../../evidence/reviews/tasks/003-native-timer-probe.lua), [003-native-timer-probe.log](../../evidence/reviews/tasks/003-native-timer-probe.log) — independent native observation passes on 1.158.2; it cannot retroactively verify the historical 1.157.1 claim.
+- **Remediation**: Preserve original captures, narrow the historical timer conclusion to immediate registration/cancellation, reconcile summary counts with the linked JSON, and cite dated native callback evidence with its actual engine version and bounded limitations.
+
+### [NITs / Minor Tweak] R003: New test helpers omit required execution badges and annotations
+- **Location**: `Client/Tests/BufferTests.lua:10-18`, `Server/Tests/RateLimitTests.lua:9-23`.
+- **Category**: Standards Compliance
+- **Description**: Newly introduced SafeDrainAndStop and CleanupLimiter lack the required realm badge/documentation; the modified ResetLimiter(limit) helper lacks parameter/return annotations. Buffer RestoreState's new doc comment lacks the client badge. NAT Lua rules require documented functions and side-prefixed annotation blocks; passing lint does not enforce all these rules.
+- **Remediation**: Add client/server badges and concise helper contracts; document ResetLimiter's optional limit and returned effective limit. Limit changes to touched helper blocks.
+
+## Targeted Bug and Security Scan
+
+Reset installs a fresh settings table before reactive hooks; optional nil settings are removed, and GetSettings returns a fresh snapshot. It adds no remote subscription, SQL query, file handle or timer owner. Existing buffer hooks clear/reuse the owned interval; repeat and stopped-timer behavior passed independently. Scoped after hooks restore configuration even after an assertion failure, limiter cleanup clears clocks/timers, and client buffer cleanup drains under captured dispatch. No introduced nil dereference, iteration mutation, resource leak, unvalidated remote input or injection issue was found in the task changes.
+
+## Recommendations
+
+1. Address R001–R003 and verify resolutions against this report.
+2. Keep task/plan Reviewed until the findings close. Existing reviews 001 and 002 are Done and do not own task 012.

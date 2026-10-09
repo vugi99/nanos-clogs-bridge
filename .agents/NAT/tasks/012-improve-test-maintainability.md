@@ -1,5 +1,7 @@
 # Task 012: Improve Test Maintainability & Settings Lifecycle
 
+- **Status**: Reviewed
+
 ## Title
 Improve Test Maintainability & Settings Lifecycle
 

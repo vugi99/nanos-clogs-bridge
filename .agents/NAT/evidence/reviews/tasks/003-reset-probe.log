@@ -1,0 +1,5 @@
+Client player 1; target package Timer/Events test doubles; revision 5556a3e.
+Command: exec --file 003-reset-probe.lua client_lua_run 1
+2026-10-10 00:28:15  SCRIPT  [middleware] COMMAND_BEGIN 4316074d67b554c4741c325d36bbeeb4 client_lua_run
+2026-10-10 00:28:15  SCRIPT  [middleware] ClientLuaResult 4316074d67b554c4741c325d36bbeeb4 player=1 ok=true {"output":"RESET_PROBE_PASS full defaults/nil clearing/snapshot isolation/stopped timer/active restart/repeated reset/disabled-to-enabled/final interval/local scope"}
+2026-10-10 00:28:15  SCRIPT  [middleware] COMMAND_END 4316074d67b554c4741c325d36bbeeb4 {"clients":[{"ok":true,"output":"RESET_PROBE_PASS full defaults/nil clearing/snapshot isolation/stopped timer/active restart/repeated reset/disabled-to-enabled/final interval/local scope","player":1}],"command":"client_lua_run","id":"4316074d67b554c4741c325d36bbeeb4","ok":true,"output":"","status":"completed","truncated":false}

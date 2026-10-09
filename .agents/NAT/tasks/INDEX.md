@@ -3,7 +3,7 @@
 ## Task Index
 
 | Task | Title | Status | Priority |
-|------|-------|--------|----------|
+| --- | --- | --- | --- |
 | [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Done | High |
 | [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Done | High |
 | [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Done | High |
@@ -15,7 +15,7 @@
 | [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Done | Medium |
 | [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Done | Medium |
 | [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Done | Medium |
-| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Implemented | Medium |
+| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Reviewed | Medium |
 
 ## Development Order
 
