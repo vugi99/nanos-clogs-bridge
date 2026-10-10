@@ -1,0 +1,35 @@
+{
+  "client_actors": [
+    {
+      "errors": 0,
+      "id": 1,
+      "passes": 40,
+      "skips": 0,
+      "status": "reported",
+      "steam_id": "<redacted-steam-id>"
+    }
+  ],
+  "client_errors": 0,
+  "client_passes": 40,
+  "client_skips": 0,
+  "clients": [
+    {
+      "errors": 0,
+      "partial": false,
+      "passes": 40,
+      "skips": 0
+    }
+  ],
+  "connected_clients": 1,
+  "errors": 0,
+  "failure_details": [],
+  "outcome": "complete",
+  "passes": 74,
+  "server_errors": 0,
+  "session_id": "resolution003-repeat",
+  "skips": 0,
+  "timestamp": "2026-10-10 15:53:23",
+  "total_errors": 0,
+  "total_passes": 114,
+  "total_skips": 0
+}

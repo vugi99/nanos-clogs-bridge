@@ -19,3 +19,11 @@
 | [003-R001-clientfile.log](003-R001-clientfile.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-ptest-review003.json](003-ptest-review003.json) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-ptest-review003.log](003-ptest-review003.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-default-independence.log](003-resolution-default-independence.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-lint.log](003-resolution-lint.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-native-timer.log](003-resolution-native-timer.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-source-audit.log](003-resolution-source-audit.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-suite-first.json](003-resolution-suite-first.json) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-suite-first.log](003-resolution-suite-first.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-suite-repeat.json](003-resolution-suite-repeat.json) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-resolution-suite-repeat.log](003-resolution-suite-repeat.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |

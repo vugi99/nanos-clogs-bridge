@@ -20,7 +20,7 @@
 
 | Plan | Task | Status | Risk | Estimated Time |
 | --- | --- | --- | --- | --- |
-| [012-plan](012-improve-test-maintainability-plan.md) | [012](../tasks/012-improve-test-maintainability.md) | Reviewed | Med | 3–5 hours |
+| [012-plan](012-improve-test-maintainability-plan.md) | [012](../tasks/012-improve-test-maintainability.md) | Done | Med | 3–5 hours |
 
 ## Plan Status Legend
 - **Pending**: Plan drafted; implementation remains outstanding.

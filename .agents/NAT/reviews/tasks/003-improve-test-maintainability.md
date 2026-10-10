@@ -1,10 +1,10 @@
 # Task Review 003: Improve Test Maintainability and Settings Lifecycle
 
-- **Issues Left**: 3
+- **Issues Left**: 0
 
 - **Issues Found**: 3
 
-- **Status**: Awaiting Resolution
+- **Status**: Done
 
 ## Task Reference
 - **Task File**: [012-improve-test-maintainability.md](../../tasks/012-improve-test-maintainability.md)
@@ -85,3 +85,43 @@ All three findings have corrections and author checks ready for independent veri
 
 - Added the client badge to `SafeDrainAndStop`, `RestoreState`, and the new timer probe helper. Added the server badge and contract annotations to `ResetLimiter`, and documented `CleanupLimiter`, in [BufferTests.lua](../../../../Client/Tests/BufferTests.lua) and [RateLimitTests.lua](../../../../Server/Tests/RateLimitTests.lua). Lint found no problems across 26 files; `git diff --check` also passed.
 - **Status**: Fixed, verification pending.
+
+
+## Resolution Verification
+
+- **Verified At**: 2026-10-10
+- **Source reports / resolution scope**: This report, R001–R003; owning [task 012](../../tasks/012-improve-test-maintainability.md).
+- **Implementation inspected**: `6c3ac95d26dc5ca45fd9f19d32f365851bfd667b`, including fixes in `c8e943f`; source remained unchanged during verification.
+- **Reviewer independence**: Fresh independent session; reviewer did not author the fixes. Earlier assessments and author checks remain historical evidence.
+- **Current review state**: Done
+- **Issues Found**: 3, unchanged
+- **Issues Left**: 0
+
+Runtime context: offline dedicated Nanos World 1.158.2 / Unreal 5.7.4, existing workspace Config.toml without clogs overrides, one ready real Windows client (player 1). Both current package runs passed 114/0/0 (74 server/shared + 40 client/shared). Captures redact client identity. The first request's incorrect wait pattern timed out after successful completion; its actual completion marker and structured report establish the result. The repeat request used the correct marker and exited successfully. This harness limitation is retained in the [source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log).
+
+| Original report + finding ID | Verdict | Fix / current source | Verification evidence | Remaining work / accepted exception |
+| --- | --- | --- | --- | --- |
+| `reviews/tasks/003-improve-test-maintainability.md` R001 | Verified | `Client/Tests/BufferTests.lua`: first-reset all-settings/nil/snapshot checks and four persistent lifecycle cases; protected cleanup restores native APIs and live state | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log); `collider ptest clogs-bridge --session-id resolution003-first` and `resolution003-repeat`: [first log](../../evidence/reviews/tasks/003-resolution-suite-first.log), [first JSON](../../evidence/reviews/tasks/003-resolution-suite-first.json), [repeat log](../../evidence/reviews/tasks/003-resolution-suite-repeat.log), [repeat JSON](../../evidence/reviews/tasks/003-resolution-suite-repeat.json), each 114/0/0 with client reporting | None. Deterministic timer cases verify application lifecycle; native race claims remain bounded. |
+| `reviews/tasks/003-improve-test-maintainability.md` R002 | Verified | Task 012 plan accurately narrows historical timer claims, reconciles 110 JSON versus 108 text, and identifies absent historical repeat JSON; verified engine notes use bounded wording | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log) compares preserved [historical timer log](../../evidence/plans/012-client-timer-probe.log), [first text](../../evidence/plans/012-suite-first.log), [repeat text](../../evidence/plans/012-suite-repeat.log), [historical JSON](../../evidence/plans/012-report.json). Reused [native probe](../../evidence/reviews/tasks/003-native-timer-probe.lua), independently rerun: [current native capture](../../evidence/reviews/tasks/003-resolution-native-timer.log), four ticks/two registrations/each marker once | None for evidence accuracy. No historical callback certification or general no-trailing-callback guarantee. |
+| `reviews/tasks/003-improve-test-maintainability.md` R003 | Verified | Client helper badges/contracts; server ResetLimiter optional integer parameter and integer return, CleanupLimiter badge/contract | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log); package-root `npx nanos-lint check .`: [lint capture](../../evidence/reviews/tasks/003-resolution-lint.log), exit 0/no problems across 26 files | None within touched helper scope. |
+
+### Task Acceptance and Closure
+
+Task 012 is the explicitly owning task. Reviews 001 and 002 are Done and own earlier tasks, with no outstanding finding mapped to 012. Original criterion assessments above remain intact.
+
+| Task / criterion | Current verdict | Evidence / exception decision | Needed verification |
+| --- | --- | --- | --- |
+| 012 / ResetSettings restores defaults on both realms | PASS | [First JSON](../../evidence/reviews/tasks/003-resolution-suite-first.json), [repeat JSON](../../evidence/reviews/tasks/003-resolution-suite-repeat.json), [source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log); [native capture](../../evidence/reviews/tasks/003-resolution-native-timer.log) confirms bounded active replacement and marker forwarding | None within application contract. |
+| 012 / Small explicit rate-limit thresholds | PASS | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log); [default-independence capture](../../evidence/reviews/tasks/003-resolution-default-independence.log): default cap 350, RateLimitTests 11/0/0, ConfigTests 11/0/0, CommandTests 21/0/0; originals restored | None. |
+| 012 / No hardcoded configuration mirrors | PASS | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log), [default-independence capture](../../evidence/reviews/tasks/003-resolution-default-independence.log); scoped teardown uses ResetSettings and sync asserts pre-values | None. |
+| 012 / Full Collider suite zero errors/skips | PASS | [First log](../../evidence/reviews/tasks/003-resolution-suite-first.log), [first JSON](../../evidence/reviews/tasks/003-resolution-suite-first.json), [repeat log](../../evidence/reviews/tasks/003-resolution-suite-repeat.log), [repeat JSON](../../evidence/reviews/tasks/003-resolution-suite-repeat.json): each 114/0/0, one client reported 40/0/0 | None. |
+| 012 / Focused tests before/alongside refactor | PASS | Preserved [server red](../../evidence/plans/012-red-server.log), [client red](../../evidence/plans/012-red-client.log) establish missing ResetSettings; current persistent assertions pass in [repeat log](../../evidence/reviews/tasks/003-resolution-suite-repeat.log) | None; later lifecycle additions are recorded as remediation, not retroactive red evidence. |
+| 012 / Evidence retained, indexed and cited | PASS | [Plan execution report](../../plans/012-improve-test-maintainability-plan.md#execution-report), [plan evidence index](../../evidence/plans/INDEX.md), [review evidence index](../../evidence/reviews/tasks/INDEX.md), [source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log) | None. |
+| 012 / Scoped standards and annotations | PASS | [Source audit](../../evidence/reviews/tasks/003-resolution-source-audit.log), [lint capture](../../evidence/reviews/tasks/003-resolution-lint.log); R003 helper blocks satisfy documented contracts | None within reviewed changes. |
+
+### Reconciled Records
+
+- Review 003: **Done**, Issues Found **3**, Issues Left **0**; R001–R003 independently Verified.
+- Owning [task 012](../../tasks/012-improve-test-maintainability.md) and [plan 012](../../plans/012-improve-test-maintainability-plan.md): **Done**, all seven current criteria supported, no unresolved owning review.
+- Evidence registered and audited through `nat-evidence-index.py`; configured Passage board refreshed through `nat-board.py` after source status updates.
+- Package and project initializers passed NAT version checks (`0.2.0-dev`); existing managed guidance was preserved. No output gate disabled reconciliation.

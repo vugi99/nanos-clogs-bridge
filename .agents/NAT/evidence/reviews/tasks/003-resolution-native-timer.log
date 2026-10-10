@@ -1,0 +1,7 @@
+2026-10-10; revision 6c3ac95; Nanos 1.158.2 / Unreal 5.7.4; real client player 1
+Command: exec --file 003-native-timer-probe.lua client_lua_run 1; wait TASK012_NATIVE_RESULT PASS
+Existing probe reused unchanged. Four native ticks, old interval invalid, replacement valid at default interval; each marker once. Bounded 1.1-second observation; no general race guarantee.
+2026-10-10 15:53:30  SCRIPT  [middleware] COMMAND_BEGIN 8a1de9f0aebdc3b85eb60edf379b3dc4 client_lua_run
+2026-10-10 15:53:30  SCRIPT  [middleware] ClientLuaResult 8a1de9f0aebdc3b85eb60edf379b3dc4 player=1 ok=true {"output":"TASK012_NATIVE_STARTED"}
+2026-10-10 15:53:30  SCRIPT  [middleware] COMMAND_END 8a1de9f0aebdc3b85eb60edf379b3dc4 {"clients":[{"ok":true,"output":"TASK012_NATIVE_STARTED","player":1}],"command":"client_lua_run","id":"8a1de9f0aebdc3b85eb60edf379b3dc4","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-10 15:53:32  SCRIPT  [clogs-bridge] 2026-10-10 15:53:32  Scripting  [<redacted-client> 1 <redacted-steam-id>] 2026-10-10 15:53:32  SCRIPT  [clogs-bridge] TASK012_NATIVE_RESULT PASS ticks=4 registrations=2 first=1 second=1
