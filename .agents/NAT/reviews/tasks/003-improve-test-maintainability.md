@@ -4,7 +4,7 @@
 
 - **Issues Found**: 3
 
-- **Status**: Pending
+- **Status**: Awaiting Resolution
 
 ## Task Reference
 - **Task File**: [012-improve-test-maintainability.md](../../tasks/012-improve-test-maintainability.md)
@@ -67,13 +67,13 @@ Reset installs a fresh settings table before reactive hooks; optional nil settin
 
 ## Fixes Applied & Resolution
 
-All three findings have remediation recorded; independent verification remains pending. The review stays **Pending** with **Issues Found: 3** and **Issues Left: 3** because the new client regressions could not be run in this session.
+All three findings have corrections and author checks ready for independent verification. The review is **Awaiting Resolution** with **Issues Found: 3** and **Issues Left: 3**; independent resolution verification has not been recorded yet.
 
 ### R001: Reset regression coverage
 
 - Replaced the two-setting reset assertion with coverage for every setting, including clearing optional values to their default `nil`, and verified the returned settings snapshot does not expose mutable runtime state. Added deterministic timer-probe cases for active interval replacement at the default interval, disabled-to-enabled reset, repeated reset without duplicate registrations, and preserving a manually stopped timer in [BufferTests.lua](../../../../Client/Tests/BufferTests.lua).
-- `npx nanos-lint check .` passed across 26 Lua files. The new client tests were not run: two offline server launches exited before `server_ready`, with no owned client available. The [runtime blocker capture](../../evidence/reviews/tasks/003-R001-runtime-blocker.log) records both attempts; no Collider test command ran.
-- **Status**: Fixed, verification pending. After a Nanos server and client are available, run `collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua`, then `collider ptest clogs-bridge`.
+- Ran `collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua`: 11 passes, 0 errors, 0 skips. Then `collider ptest clogs-bridge --session-id review003`: 114 passes, 0 errors, 0 skips (74 server, 40 client), with one ready client on Nanos World 1.158.2 / Unreal 5.7.4. The [focused client log](../../evidence/reviews/tasks/003-R001-clientfile.log) and [JSON report](../../evidence/reviews/tasks/003-R001-clientfile.json), plus the [package-suite log](../../evidence/reviews/tasks/003-ptest-review003.log) and [JSON report](../../evidence/reviews/tasks/003-ptest-review003.json), preserve the results. Evidence copies redact the client display name and Steam ID; original Collider reports remain in the server workspace. `npx nanos-lint check .` also passed across 26 Lua files. The earlier [runtime blocker capture](../../evidence/reviews/tasks/003-R001-runtime-blocker.log) records the initial isolated-launch attempts, which were later resolved by using a retained middleware session.
+- **Status**: Fixed, verification pending. The corrections and author checks are ready for independent `review-resolutions` verification.
 
 ### R002: Plan evidence accuracy
 

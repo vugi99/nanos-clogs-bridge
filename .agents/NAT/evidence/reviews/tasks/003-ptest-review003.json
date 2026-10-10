@@ -1,0 +1,35 @@
+{
+  "client_actors": [
+    {
+      "errors": 0,
+      "id": 1,
+      "passes": 40,
+      "skips": 0,
+      "status": "reported"
+    }
+  ],
+  "client_errors": 0,
+  "client_passes": 40,
+  "client_skips": 0,
+  "clients": [
+    {
+      "errors": 0,
+      "partial": false,
+      "passes": 40,
+      "skips": 0
+    }
+  ],
+  "connected_clients": 1,
+  "errors": 0,
+  "failure_details": [],
+  "outcome": "complete",
+  "passes": 74,
+  "server_errors": 0,
+  "session_id": "review003",
+  "skips": 0,
+  "timestamp": "2026-10-10 12:56:51",
+  "total_errors": 0,
+  "total_passes": 114,
+  "total_skips": 0,
+  "evidence_note": "Collider report copy; Steam IDs removed. Original report retained under server Collider/reports."
+}

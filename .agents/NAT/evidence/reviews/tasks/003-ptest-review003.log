@@ -1,0 +1,422 @@
+# Collider runtime evidence
+# Runtime: Nanos World 1.158.2 / Unreal 5.7.4, offline server, one ready client.
+# IDs are redacted; ANSI colors and trailing whitespace were stripped in this evidence copy.
+
+2026-10-10 12:56:51    INFO  CONSOLE: 'collider ptest clogs-bridge --session-id review003'.
+2026-10-10 12:56:51  SCRIPT  [collider] PTEST_SESSION_START id=review003 selector=clogs-bridge
+2026-10-10 12:56:51  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Shared/Tests/BufferTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge buffer
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS stacks consecutive identical entries by Count
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS does not stack non-identical entries
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS does not stack when stack_identical is false
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS defaults Count to 1 when absent
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS preserves the first occurrence ClientTime when stacking
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS BufferAtCapacity boundary
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Shared/Tests/FilterTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge LogType filtering
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS maps names and severities
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ShouldForward respects Enabled
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ShouldForward uses LogTypes set
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ShouldForward threshold with resolved min type
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ShouldForward uses MinLogType over resolved type
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ShouldForward fail-open when no min type
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS LogTypeFromLevel maps levels
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/CommandTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge commands
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: bridge stopped
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: bridge started
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS start and stop toggle Enabled
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set Enabled = false
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set Enabled = true
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set parses booleans
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set BaseDirectory = logs
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set applies string settings
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set LogTypes = table: 0x5c764437c2b0
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set parses comma-separated LogTypes
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set MaxLogsPerSecond = 50
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set GlobalMaxLogsPerSecond = 250
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set GlobalMaxLogsPerSecond = nil
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs set MaxLogsPerSecond: expected a number
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set RateLimitEnabled = false
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set parses numeric rate-limit settings
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs set LogTypes: expected a comma-separated list
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set rejects empty LogTypes without crashing
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set MinLogType = Error
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set MinLogType = nil
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set MinLogType nil resets to nil
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set LogTypes = table: 0x5c764438e4f0
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set LogTypes = nil
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set LogTypes nil resets to nil
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: unknown setting 'Bogus'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set rejects unknown setting without crashing
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs set Enabled: expected true or false
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set rejects invalid boolean value without crashing
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] usage: clogs set <setting> <value>
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set without value prints usage without crashing
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set RateLimitReport = true
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs set RateLimitReport: expected true or false
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set parses the RateLimitReport boolean and rejects non-booleans
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS status reports RateLimitReport as a server-only setting
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set RateLimitReport = true
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set does not broadcast the server-only RateLimitReport setting
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=200 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=false [server-only]
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] Session=20261010-125512-935-7777-1 OutputDir=clogs/20261010-125512-935-7777-1
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS status prints settings without crashing
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs <start|stop|set <setting> <value>|status>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS no-arg command prints help without crashing
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs <start|stop|set <setting> <value>|status>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS unknown subcommand prints help without crashing
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set StackIdentical = false
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set broadcasts a client-consumed setting
+2026-10-10 12:56:51  SCRIPT  [clogs-bridge] clogs: set RateLimitEnabled = false
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set does not broadcast server-only settings
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs set Enabled: expected true or false
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set with an invalid value does not broadcast
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS SyncSettingsToPlayer replays the client-consumed snapshot
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/ConfigTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge Config
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS returns default settings
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS set/get and boolean false handling
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: unknown setting 'UnknownSetting'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'Enabled' expects a boolean
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'BaseDirectory' expects a string
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS rejects unknown and mistyped settings
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MinLogType' expects a string or nil
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'LogTypes' expects a list of strings or nil
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'LogTypes' expects a list of strings
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS validates MinLogType and LogTypes values
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'BufferEnabled' expects a boolean
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'StackIdentical' expects a boolean
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'FlushIntervalMs' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'FlushIntervalMs' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'FlushIntervalMs' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'FlushIntervalMs' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'BufferMaxEntries' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS validates buffering settings types
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'RateLimitEnabled' expects a boolean
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MaxLogsPerSecond' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MaxLogsPerSecond' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MaxLogsPerSecond' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MaxLogsPerSecond' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'GlobalMaxLogsPerSecond' expects a positive integer or nil
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'GlobalMaxLogsPerSecond' expects a positive integer or nil
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'RateLimitReport' expects a boolean
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS validates rate-limit settings types
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: unknown setting 'Bogus'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS bulk setter reports rejected keys
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: SetSettings expects a table
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS bulk setter rejects non-table input
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS applies persisted custom settings from the clogs table
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: setting 'MaxLogsPerSecond' expects a positive integer
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: unknown setting 'Bogus'
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: ignored invalid custom settings for: MaxLogsPerSecond, Bogus
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ignores a missing or invalid clogs custom settings table
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ResetSettings restores default values and returns a fresh snapshot
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/EntryTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge entry naming
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS LogTypeName covers all enum values
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RateLimitTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge rate limit
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS under the limit all logs are allowed
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS over the limit logs are dropped and counted once
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] Rate limit exceeded for P (<redacted-steam-id>, ID: 1): 1 logs dropped this second.
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS window rollover resets the counters
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS RateLimitEnabled=false bypasses limiting entirely
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS global cap drops logs regardless of per-player headroom
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS warn fires at most once per window
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS HandleRemoteLog drops entries over the limit
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] Rate limit exceeded for P (<redacted-steam-id>, ID: 1): 3 logs dropped this second.
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS reports processed/dropped counts per window when RateLimitReport is on
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] Rate limit exceeded for A (<redacted-steam-id>, ID: 1): 1 logs dropped this second.
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS reports the global cap scope when GlobalMaxLogsPerSecond is exceeded
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS with RateLimitReport off only the throttled warning is emitted
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS under the limit no report is emitted even with RateLimitReport on
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RemoteHandlerTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge remote handler
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS formats a log line
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS appends multiplier when Count > 1
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS omits multiplier when Count is nil (backward compatible)
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS omits multiplier when Count is 1
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ServerShouldAccept respects settings
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS ServerShouldAccept rejects when disabled
+2026-10-10 12:56:51  S_WARN  [clogs-bridge] clogs: dropped a malformed log entry.
+	- [1] [collider/Shared/Async.lua]:108: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:146: in function <[string "collider/Shared/Async.lua"]:141>
+	- [3] [collider/Server/Runner.lua]:716: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:1336: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:1529: in function <[string "collider/Server/Runner.lua"]:1521>
+	- [6] [collider/Shared/Command.lua]:113: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:29: in function <[string "collider/Server/Index.lua"]:28>
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS drops malformed entries without raising
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS drops entries with invalid ClientTime or Count
+2026-10-10 12:56:51  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/StorageTests.lua
+2026-10-10 12:56:51  SCRIPT  [collider] ClogsBridge storage
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS session id contains a timestamp and port
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS a new InitSession produces a distinct session id
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS builds a sanitized file path with player id token
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS distinct player ids produce distinct file paths
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS sync StoreLog writes a formatted line with header
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS async StoreLog queues and flushes lines
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS sync StoreLog tolerates a removed session folder
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS async flush tolerates a removed session folder
+2026-10-10 12:56:51  SCRIPT  [collider] 	PASS shutdown storage is idempotent
+2026-10-10 12:56:51  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_12-56-51_review003.json
+2026-10-10 12:56:51  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-10 12:56:51  SCRIPT  [collider] Summary: 114 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 74/0/0 - Client 1: 40/0/0)
+2026-10-10 12:56:51  SCRIPT  [collider] PTEST_SESSION_FINISH id=review003 selector=clogs-bridge outcome=complete

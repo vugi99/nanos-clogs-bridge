@@ -1,0 +1,22 @@
+# Collider runtime evidence
+# Runtime: Nanos World 1.158.2 / Unreal 5.7.4, offline server, one ready client.
+# IDs are redacted; ANSI colors and trailing whitespace were stripped in this evidence copy.
+
+2026-10-10 12:57:24    INFO  CONSOLE: 'collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua'.
+2026-10-10 12:57:24  SCRIPT  [collider] Dispatching client test file: clogs-bridge/Client/Tests/BufferTests.lua
+2026-10-10 12:57:24  SCRIPT  [collider] Summary: 11 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 0/0/0 - Client 1: 11/0/0)
+2026-10-10 12:57:24  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-10_12-57-24_clogs-bridge-1791629844-2.json
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] Running client test file: clogs-bridge/Client/Tests/BufferTests.lua
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] ClogsBridge client buffer
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS FlushBuffer forwards all queued entries and resets the buffer
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS stacks identical entries end-to-end into one forwarded Count
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS reaching BufferMaxEntries forces an immediate flush (never drops)
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS StartFlushTimer is idempotent
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS StopFlushTimer flushes pending entries and clears the interval
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS Flush() is a manual flush alias
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS ResetSettings restores every setting and clears optional values
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS ResetSettings replaces an active interval with the default interval
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS ResetSettings starts the timer when restoring BufferEnabled
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS repeated ResetSettings does not register duplicate intervals
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] 	PASS ResetSettings preserves a manually stopped timer
+2026-10-10 12:57:24  SCRIPT  [clogs-bridge] 2026-10-10 12:57:24  Scripting  [<client> 1 <redacted-steam-id>] 2026-10-10 12:57:24  SCRIPT  [collider] Client test run finished: 11 passes, 0 errors, 0 skips.
