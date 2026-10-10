@@ -100,7 +100,7 @@ Persistent Collider tests and TDD are enabled. Capture focused red outcomes firs
 - **Estimated Time**: 3–5 hours including focused regressions, client timer probe and full two-sided verification.
 
 ## Implementation Notes
-- **Test Summary**: End-of-session `collider ptest clogs-bridge`: 108 passes (72 server + 36 client), 0 errors, 0 skips. Verified across two consecutive full runs.
+- **Historical Test Summary**: The structured first-run JSON records 110 passes (74 server + 36 client); its preserved text log says 108 (72 + 36). The preserved repeat log also says 108, and no JSON report for that repeat is archived. These original captures remain unchanged, and no corrected count is claimed for that historical repeat. Review 003 independently reran the package twice on Nanos 1.158.2; both runs reported 110 passes (74 server + 36 client), 0 errors, and 0 skips ([first run](../evidence/reviews/tasks/003-suite-first.log), [repeat](../evidence/reviews/tasks/003-suite-repeat.log)).
 - **Evidence**:
   - Pre-implementation server failure: [012-red-server.log](../evidence/plans/012-red-server.log), [012-red-server.json](../evidence/plans/012-red-server.json)
   - Pre-implementation client failure: [012-red-client.log](../evidence/plans/012-red-client.log)
@@ -115,7 +115,7 @@ Persistent Collider tests and TDD are enabled. Capture focused red outcomes firs
   - Full suite repeat run: [012-suite-repeat.log](../evidence/plans/012-suite-repeat.log)
   - Linter verification: [012-lint.log](../evidence/plans/012-lint.log)
 - **Tool Workarounds & Deviations**: None. Used `nanos-lint` with baseline for existing pre-task warnings.
-- **Engine Findings**: Native `Timer.ClearInterval(id)` immediately cancels intervals without trailing callbacks in Nanos 1.157.1.
+- **Timer Evidence**: The original 2026-10-08 Nanos 1.157.1 probe created and cleared intervals synchronously and observed `pending=0, dispatched=0`; it did not observe a callback tick and cannot establish trailing-callback behavior. The bounded 2026-10-10 Nanos 1.158.2 probe recorded five ticks, two registrations, the old interval invalid and the replacement valid, and each queued marker dispatched once ([probe script](../evidence/reviews/tasks/003-native-timer-probe.lua), [capture](../evidence/reviews/tasks/003-native-timer-probe.log)). This covers the observed reset sequence only; it does not certify every callback ordering or general timer race.
 
 ## Execution Report
 - **Execution Context**: Real dedicated server and lightweight client session on Nanos World 1.157.1, 2026-10-08.
@@ -123,13 +123,13 @@ Persistent Collider tests and TDD are enabled. Capture focused red outcomes firs
 | Step / Criterion | Command / Capture Steps | Observed Result | Evidence Files | Limitations / Blockers |
 | --- | --- | --- | --- | --- |
 | Step 1: Red regressions | `collider testfile .../ConfigTests.lua`, `client_lua_run .../BufferTests.lua` | Expected failure on missing `ResetSettings` API | [012-red-server.log](../evidence/plans/012-red-server.log), [012-red-server.json](../evidence/plans/012-red-server.json), [012-red-client.log](../evidence/plans/012-red-client.log) | None |
-| Step 2: Implement ResetSettings & Probe | Live client probe via `client_lua_run 1`; verify server/client green | Probe confirmed clean timer cancellation; reset tests passed on both sides | [012-client-timer-probe.log](../evidence/plans/012-client-timer-probe.log), [012-reset-green-server.log](../evidence/plans/012-reset-green-server.log), [012-reset-green-client.log](../evidence/plans/012-reset-green-client.log) | None |
+| Step 2: Implement ResetSettings & Probe | Live client probe via `client_lua_run 1`; verify server/client green | The historical 1.157.1 capture observed only synchronous interval registration and clearing; it did not observe callbacks. A later bounded 1.158.2 probe observed five ticks, two registrations, one valid replacement interval and each marker once | [012-client-timer-probe.log](../evidence/plans/012-client-timer-probe.log), [012-reset-green-server.log](../evidence/plans/012-reset-green-server.log), [012-reset-green-client.log](../evidence/plans/012-reset-green-client.log), [003-native-timer-probe.lua](../evidence/reviews/tasks/003-native-timer-probe.lua), [003-native-timer-probe.log](../evidence/reviews/tasks/003-native-timer-probe.log) | Bounded observation on one client; does not certify every possible tick ordering or general timer race |
 | Step 3: Server fixtures refactor | Refactor `RateLimitTests`, `ConfigTests`, `CommandTests`; run with altered default | All server suites pass; independent of production default `MaxLogsPerSecond` | [012-server-fixtures-green.log](../evidence/plans/012-server-fixtures-green.log), [012-default-independence.log](../evidence/plans/012-default-independence.log) | None |
 | Step 4: Client fixtures refactor | Refactor `SettingsSyncTests`, `BufferTests` with `SafeDrainAndStop` and `ResetSettings` | Client suites pass with 0 errors, no leaked markers | [012-client-fixtures-green.log](../evidence/plans/012-client-fixtures-green.log) | None |
-| Step 5: Full suite & lint | `collider ptest clogs-bridge` (2 runs), `npx nanos-lint check .` | 108/0/0 passes on both runs (72 server + 36 client); 0 lint errors | [012-suite-first.log](../evidence/plans/012-suite-first.log), [012-report.json](../evidence/plans/012-report.json), [012-suite-repeat.log](../evidence/plans/012-suite-repeat.log), [012-lint.log](../evidence/plans/012-lint.log) | None |
+| Step 5: Full suite & lint | `collider ptest clogs-bridge` (2 runs), `npx nanos-lint check .` | The first-run JSON records 110/0/0 (74 server + 36 client); its text log says 108/0/0. The archived repeat log also says 108/0/0, but its JSON is absent. Independent review runs on 1.158.2 reported 110/0/0 twice. Lint reported 0 errors | [012-suite-first.log](../evidence/plans/012-suite-first.log), [012-report.json](../evidence/plans/012-report.json), [012-suite-repeat.log](../evidence/plans/012-suite-repeat.log), [012-lint.log](../evidence/plans/012-lint.log), [003-suite-first.log](../evidence/reviews/tasks/003-suite-first.log), [003-suite-repeat.log](../evidence/reviews/tasks/003-suite-repeat.log) | Original captures retained; historical repeat has no archived JSON report |
 
 ## Next Steps
 - [x] Implement through code-task with focused failing tests first.
-- [x] Run the native timer gate before relying on interval cancellation.
+- [x] Verify the reset timer lifecycle with the bounded native callback capture cited above.
 - [x] Complete both-side acceptance checks and populate observed evidence.
-- [ ] Review changes via `/review-task`.
+- [x] Review changes via [Task Review 003](../reviews/tasks/003-improve-test-maintainability.md); remediation is recorded there.

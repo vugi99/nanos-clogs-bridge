@@ -64,3 +64,24 @@ Reset installs a fresh settings table before reactive hooks; optional nil settin
 
 1. Address R001–R003 and verify resolutions against this report.
 2. Keep task/plan Reviewed until the findings close. Existing reviews 001 and 002 are Done and do not own task 012.
+
+## Fixes Applied & Resolution
+
+All three findings have remediation recorded; independent verification remains pending. The review stays **Pending** with **Issues Found: 3** and **Issues Left: 3** because the new client regressions could not be run in this session.
+
+### R001: Reset regression coverage
+
+- Replaced the two-setting reset assertion with coverage for every setting, including clearing optional values to their default `nil`, and verified the returned settings snapshot does not expose mutable runtime state. Added deterministic timer-probe cases for active interval replacement at the default interval, disabled-to-enabled reset, repeated reset without duplicate registrations, and preserving a manually stopped timer in [BufferTests.lua](../../../../Client/Tests/BufferTests.lua).
+- `npx nanos-lint check .` passed across 26 Lua files. The new client tests were not run: two offline server launches exited before `server_ready`, with no owned client available. The [runtime blocker capture](../../evidence/reviews/tasks/003-R001-runtime-blocker.log) records both attempts; no Collider test command ran.
+- **Status**: Fixed, verification pending. After a Nanos server and client are available, run `collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua`, then `collider ptest clogs-bridge`.
+
+### R002: Plan evidence accuracy
+
+- Corrected the [task 012 plan](../../plans/012-improve-test-maintainability-plan.md) to treat the first-run structured report as 110 (74 server + 36 client), identify the preserved 108-pass text summaries, and note that the historical repeat JSON is not archived. The original captures remain unchanged. The plan now describes the old 1.157.1 timer probe as synchronous with no callback observed, and cites the dated 1.158.2 native callback capture with its bounded limitations.
+- Updated [verified engine behavior notes](../../../../../../nanos-docs-ai/verified_engine_behaviors.md) so the 1.158.2 observation no longer claims a general no-trailing-callback guarantee.
+- **Status**: Fixed, verification pending.
+
+### R003: Test-helper annotations
+
+- Added the client badge to `SafeDrainAndStop`, `RestoreState`, and the new timer probe helper. Added the server badge and contract annotations to `ResetLimiter`, and documented `CleanupLimiter`, in [BufferTests.lua](../../../../Client/Tests/BufferTests.lua) and [RateLimitTests.lua](../../../../Server/Tests/RateLimitTests.lua). Lint found no problems across 26 files; `git diff --check` also passed.
+- **Status**: Fixed, verification pending.

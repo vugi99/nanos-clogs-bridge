@@ -6,6 +6,10 @@
 ---@type integer
 local now_ms = 1000000
 
+---🟦 Server
+---Resets rate-limit state and configures a test-scoped player limit.
+---@param limit? integer Optional test limit; defaults to five requests per second.
+---@return integer effective_limit
 local function ResetLimiter(limit)
     limit = limit or 5
     now_ms = 1000000
@@ -16,6 +20,8 @@ local function ResetLimiter(limit)
     return limit
 end
 
+---🟦 Server
+---Clears rate-limit state and restores default package settings.
 local function CleanupLimiter()
     ClogsBridge.RateLimitResetState()
     ClogsBridge.ResetSettings()

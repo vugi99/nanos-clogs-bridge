@@ -13,3 +13,5 @@
 | [003-suite-first.log](003-suite-first.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-suite-repeat.json](003-suite-repeat.json) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-suite-repeat.log](003-suite-repeat.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-R001-runtime-blocker.log](003-R001-runtime-blocker.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [003-R003-lint.log](003-R003-lint.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |

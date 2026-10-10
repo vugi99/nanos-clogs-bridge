@@ -4,21 +4,71 @@
 -- and the public Flush() alias. All assertions are synchronous (no engine-tick
 -- waits), so the suite is deterministic and safe to run nested inside other
 -- collider sessions.
+---@diagnostic disable: duplicate-set-field
 
 local Helpers = Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua")
 
----Stops the flush timer and drains any pending entries under capture so they never leak to the server.
+---🟧 Client
+---Stops the flush timer and drains pending entries under capture.
 local function SafeDrainAndStop()
     Helpers.WithCapturedCallRemote(function()
         ClogsBridge.StopFlushTimer()
     end)
 end
 
----Restores the buffering settings via ResetSettings and restarts the flush timer under capture.
+---🟧 Client
+---Restores default settings and restarts the flush timer under capture.
 local function RestoreState()
     SafeDrainAndStop()
     ClogsBridge.ResetSettings()
     ClogsBridge.StartFlushTimer()
+end
+
+---🟧 Client
+---Runs fn with synthetic timer registrations and restores live timer state.
+---@param fn fun(registrations: table[], cleared_ids: integer[])
+---@return nil
+local function WithTimerProbe(fn)
+    SafeDrainAndStop()
+    ClogsBridge.ResetSettings()
+    SafeDrainAndStop()
+
+    local original_set_interval = Timer.SetInterval
+    local original_clear_interval = Timer.ClearInterval
+    local registrations = {}
+    local cleared_ids = {}
+    local next_id = 0
+
+    Timer.SetInterval = function(callback, interval_ms)
+        next_id = next_id + 1
+        local id = next_id
+        table.insert(registrations, { id = id, callback = callback, interval_ms = interval_ms })
+        return id
+    end
+    Timer.ClearInterval = function(id)
+        table.insert(cleared_ids, id)
+    end
+
+    local ok, err = pcall(fn, registrations, cleared_ids)
+    local cleanup_ok, cleanup_err = pcall(function()
+        Helpers.WithCapturedCallRemote(function()
+            ClogsBridge.StopFlushTimer()
+            ClogsBridge.ResetSettings()
+            ClogsBridge.StopFlushTimer()
+        end)
+    end)
+    Timer.SetInterval = original_set_interval
+    Timer.ClearInterval = original_clear_interval
+    local restore_ok, restore_err = pcall(function()
+        Helpers.WithCapturedCallRemote(function()
+            ClogsBridge.ResetSettings()
+            ClogsBridge.StartFlushTimer()
+        end)
+    end)
+
+    if not ok then error(err, 2) end
+    if not cleanup_ok then error(cleanup_err, 2) end
+    if not restore_ok then error(restore_err, 2) end
 end
 
 Collider.describe("ClogsBridge client buffer", function()
@@ -102,18 +152,96 @@ Collider.describe("ClogsBridge client buffer", function()
         Collider.expect(Helpers.CountCaptured(captured, "MANUAL")).to.equal(1)
     end)
 
-    Collider.it("ResetSettings restores buffer settings to defaults", function()
-        SafeDrainAndStop()
-        ClogsBridge.SetSetting("FlushIntervalMs", 500)
-        ClogsBridge.SetSetting("BufferEnabled", false)
+    Collider.it("ResetSettings restores every setting and clears optional values", function()
+        WithTimerProbe(function()
+            local changed_settings = {
+                Enabled = false,
+                PrintToConsole = false,
+                StoreToFile = false,
+                BaseDirectory = "test-logs",
+                MinLogType = "Error",
+                LogTypes = { "Error" },
+                StoreMode = "sync",
+                BufferEnabled = false,
+                FlushIntervalMs = 500,
+                StackIdentical = false,
+                BufferMaxEntries = 10,
+                RateLimitEnabled = false,
+                MaxLogsPerSecond = 10,
+                GlobalMaxLogsPerSecond = 10,
+                RateLimitReport = true,
+            }
+            for name, value in pairs(changed_settings) do
+                Collider.expect(ClogsBridge.SetSetting(name, value)).to.equal(true)
+            end
 
-        local snapshot = ClogsBridge.ResetSettings()
-        RestoreState()
+            local snapshot = ClogsBridge.ResetSettings()
+            local defaults = ClogsBridge.BuildDefaultSettings()
+            local setting_names = {
+                "Enabled", "PrintToConsole", "StoreToFile", "BaseDirectory", "MinLogType", "LogTypes",
+                "StoreMode", "BufferEnabled", "FlushIntervalMs", "StackIdentical", "BufferMaxEntries",
+                "RateLimitEnabled", "MaxLogsPerSecond", "GlobalMaxLogsPerSecond", "RateLimitReport",
+            }
+            for _, name in ipairs(setting_names) do
+                Collider.expect(snapshot[name]).to.equal(defaults[name])
+                Collider.expect(ClogsBridge.GetSetting(name)).to.equal(defaults[name])
+            end
+            snapshot.BaseDirectory = "snapshot-only"
+            Collider.expect(ClogsBridge.GetSetting("BaseDirectory")).to.equal(defaults.BaseDirectory)
+        end)
+    end)
 
-        local defaults = ClogsBridge.BuildDefaultSettings()
-        Collider.expect(snapshot.BufferEnabled).to.equal(defaults.BufferEnabled)
-        Collider.expect(snapshot.FlushIntervalMs).to.equal(defaults.FlushIntervalMs)
-        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(defaults.BufferEnabled)
-        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(defaults.FlushIntervalMs)
+    Collider.it("ResetSettings replaces an active interval with the default interval", function()
+        WithTimerProbe(function(registrations, cleared_ids)
+            ClogsBridge.SetSetting("FlushIntervalMs", 500)
+            ClogsBridge.StartFlushTimer()
+            local old_id = registrations[1].id
+
+            ClogsBridge.ResetSettings()
+
+            Collider.expect(#registrations).to.equal(2)
+            Collider.expect(cleared_ids[1]).to.equal(old_id)
+            Collider.expect(registrations[2].interval_ms).to.equal(ClogsBridge.BuildDefaultSettings().FlushIntervalMs)
+        end)
+    end)
+
+    Collider.it("ResetSettings starts the timer when restoring BufferEnabled", function()
+        WithTimerProbe(function(registrations)
+            ClogsBridge.SetSetting("BufferEnabled", false)
+            Collider.expect(#registrations).to.equal(0)
+
+            ClogsBridge.ResetSettings()
+
+            Collider.expect(#registrations).to.equal(1)
+            Collider.expect(registrations[1].interval_ms).to.equal(ClogsBridge.BuildDefaultSettings().FlushIntervalMs)
+        end)
+    end)
+
+    Collider.it("repeated ResetSettings does not register duplicate intervals", function()
+        WithTimerProbe(function(registrations, cleared_ids)
+            ClogsBridge.SetSetting("FlushIntervalMs", 500)
+            ClogsBridge.StartFlushTimer()
+            ClogsBridge.ResetSettings()
+            local count_after_first_reset = #registrations
+
+            ClogsBridge.ResetSettings()
+
+            Collider.expect(count_after_first_reset).to.equal(2)
+            Collider.expect(#registrations).to.equal(count_after_first_reset)
+            Collider.expect(#cleared_ids).to.equal(1)
+        end)
+    end)
+
+    Collider.it("ResetSettings preserves a manually stopped timer", function()
+        WithTimerProbe(function(registrations, cleared_ids)
+            ClogsBridge.StartFlushTimer()
+            local active_id = registrations[1].id
+            ClogsBridge.StopFlushTimer()
+
+            ClogsBridge.ResetSettings()
+
+            Collider.expect(#registrations).to.equal(1)
+            Collider.expect(cleared_ids[1]).to.equal(active_id)
+        end)
     end)
 end)
