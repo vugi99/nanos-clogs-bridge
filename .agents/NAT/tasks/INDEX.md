@@ -2,20 +2,21 @@
 
 ## Task Index
 
-| Task | Title | Status | Priority |
-| --- | --- | --- | --- |
-| [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Done | High |
-| [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Done | High |
-| [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Done | High |
-| [004](004-file-storage-session-management.md) | File Storage & Session Management | Done | Medium |
-| [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Done | Medium |
-| [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Done | Medium |
-| [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Done | Medium |
-| [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Done | High |
-| [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Done | Medium |
-| [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Done | Medium |
-| [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Done | Medium |
-| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Done | Medium |
+| Task | Title | Status | Priority | Created At |
+| --- | --- | --- | --- | --- |
+| [001](001-package-foundation-shared-config.md) | Package Foundation & Shared Config | Done | High |  |
+| [002](002-client-log-capture-forwarding.md) | Client Log Capture & Forwarding | Done | High |  |
+| [003](003-server-log-receiving-runtime-control.md) | Server Log Receiving & Runtime Control | Done | High |  |
+| [004](004-file-storage-session-management.md) | File Storage & Session Management | Done | Medium |  |
+| [005](005-client-side-tests-end-to-end-hardening.md) | Client-Side Tests & End-to-End Hardening | Done | Medium |  |
+| [006](006-client-log-buffering-stacking.md) | Client Log Buffering & Stacking | Done | Medium |  |
+| [007](007-server-rate-limiting.md) | Server-Side Rate Limiting | Done | Medium |  |
+| [008](008-fix-client-log-capture-subscription.md) | Fix Client Log Capture Subscription | Done | High |  |
+| [009](009-server-client-settings-sync.md) | Server → Client Settings Sync | Done | Medium |  |
+| [010](010-regression-tests-storage-reentrancy.md) | Regression Tests for Storage Guarded-Open and Re-entrancy Guard | Done | Medium |  |
+| [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Done | Medium |  |
+| [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Done | Medium |  |
+| [013](013-adapt-tests-without-collider-isolation.md) | Adapt Logging Fixtures to Shared State | Pending |  | 2026-10-14T20:30:39+00:00 |
 
 ## Development Order
 
