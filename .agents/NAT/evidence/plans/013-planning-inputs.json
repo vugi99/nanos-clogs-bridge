@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "nanos-agent-tools/scripts/nat-test-inputs.py",
+    "--package",
+    "/home/alexa/nanos/paserver/Packages/clogs-bridge",
+    "--name",
+    "clogs-bridge",
+    "--server-root",
+    "/home/alexa/nanos/paserver",
+    "--suite",
+    "ptest"
+  ],
+  "recorded_at": "2026-10-14T21:07:53.978054+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Fixture preflight failed: No explicit fixture declaration for ptest; declare even an empty package list\n"
+}
