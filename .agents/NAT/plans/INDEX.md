@@ -1,6 +1,6 @@
 # clogs-bridge Implementation Plans
 
-## Completed Plans
+## Implementation Plans
 
 | Plan | Task | Status | Priority | Title | Created At |
 | --- | --- | --- | --- | --- | --- |
