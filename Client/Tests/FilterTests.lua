@@ -12,7 +12,8 @@ Collider.describe("ClogsBridge live client filter", function()
     end)
 
     Collider.it("default filter forwards only console-visible types", function()
-        local settings = ClogsBridge.GetSettings()
+        local settings = ClogsBridge.BuildDefaultSettings()
+        settings.Enabled = true
         settings.MinLogType = nil
         settings.LogTypes = nil
         local resolved = ClogsBridge.ResolveDefaultMinType()

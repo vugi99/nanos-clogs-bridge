@@ -6,7 +6,7 @@
 
 - **Task**: [013](../../tasks/013-adapt-tests-without-collider-isolation.md)
 
-- **Status**: Pending
+- **Status**: Awaiting Resolution
 
 ## Task Reference
 
@@ -66,3 +66,32 @@ Commands: `collider ptest clogs-bridge --session-id clogs-review-013-a`, then `c
 1. Address R001 before accepting the production seam; retain an actual extra-argument network regression.
 2. Address R002 and repeat the full suite twice with nondefault live configuration in both realms, then independently verify both findings with review-resolutions.
 3. Keep task/plan Reviewed and this review Pending until both findings are resolved. Historical completed reviews remain unchanged.
+
+## Fixes Applied & Resolution
+
+Both findings are **Fixed, verification pending** independent verification. Corrections were made on the pinned baseline `eac7359` and validated on Nanos World 1.160.0 / Unreal 5.7.4 with one real light client in the owned managed session `9324ce39e8184857bc564c76804378fd` (workspace `review-clogs-bridge-004`, inputs [004-address-inputs.json](../../evidence/reviews/tasks/004-address-inputs.json)). The original findings, acceptance results and evidence above are preserved unchanged.
+
+### R001 [MAJOR] Keep fixture dependencies outside the remote callback's arguments — Fixed, verification pending
+
+- `Server/Index.lua`: the registration `Events.SubscribeRemote("ClogsBridge:SubmitLog", ClogsBridge.HandleRemoteLog)` is replaced by the two-argument network entry point `ClogsBridge.NewRemoteLogHandler(dependencies)`. The registered adapter accepts exactly `(player, entry)` and binds server-owned dependencies, so client-supplied arguments can never replace them. `ClogsBridge.HandleRemoteLog(player, entry, dependencies)` remains the internal seam for fixtures.
+- `Client/Index.lua`: the symmetric outbound registration now uses the named one-argument adapter `HandleSyncSettingRemote(payload)`; `ClogsBridge.HandleSyncSetting(payload, settings_runtime)` keeps its fixture-only second parameter. This applies the same rule to the package's other `SubscribeRemote` registration.
+- `Server/Tests/RemoteHandlerTests.lua`: two persistent boundary regressions. "network entry point ignores extra client arguments" invokes the handler through an engine-shaped `InvokeRemote` helper with an extra table, an extra scalar, a mixed extra argument list and no extra argument, and asserts that the server-owned limiter and printer each ran four times. "network entry point validates before the limiter" sends malformed entries together with extra scalar/table arguments and asserts that the limiter is never reached.
+- Author checks: the review repro and two stronger variants were sent from the connected light client. Pre-fix [004-R001-boundary-red.log](../../evidence/reviews/tasks/004-R001-boundary-red.log) reproduces two unthrottled errors (`Server/Index.lua:175` boolean call for the table argument, `Server/Index.lua:155` number index for the scalar argument). Post-fix [004-R001-boundary-fixed.log](../../evidence/reviews/tasks/004-R001-boundary-fixed.log) shows all three extra-argument requests printed through the production limiter/identity/print path with zero `Lua Error on User Defined Event` lines. Focused run `collider testfile Packages/clogs-bridge/Server/Tests/RemoteHandlerTests.lua`: 10 passes, 0 errors, 0 skips.
+
+### R002 [MINOR] Remove remaining assumptions that live logging is enabled — Fixed, verification pending
+
+- `Server/Tests/CommandTests.lua:123,281`: both assertions snapshot the live `Enabled` value before the fixture command and compare with that snapshot afterwards.
+- `Client/Tests/CaptureTests.lua:53`: same live-value snapshot for the capture fixture.
+- `Shared/Tests/FilterTests.lua`: all five filtering cases build a pure `FilterInput()` from `ClogsBridge.BuildDefaultSettings()` with `Enabled`, `LogTypes` and `MinLogType` initialized explicitly instead of reading live `GetSettings()`.
+- `Client/Tests/FilterTests.lua:15`: pure settings input; the live client log level resolution is retained.
+- `Server/Tests/RateLimitTests.lua:187-188`: the injected-limiter case snapshots live `PrintToConsole`/`StoreToFile` instead of asserting default values. This is the same class of remaining live assumption, reached only by a `clogs set` pre-state rather than by `clogs stop`.
+- `Shared/Tests/FilterTests.lua`: new persistent nondefault-prestate regression "pure inputs ignore a seeded disabled live bridge" seeds live settings (`Enabled=false`, `LogTypes={Warning}`, `MinLogType=Warning`), asserts the pure-input filtering results are unchanged, and restores the captured live snapshot on every path.
+- `Shared/Tests/FixtureTests.lua`: new persistent regression "preserves a seeded disabled live state on every fixture exit" seeds a nondefault live state, drives `WithLoggingSettings` through normal, assertion-failure and skip exits, asserts the seeded state survives each exit, and restores. The shared file runs in both realms.
+- Author checks: pre-fix [004-R002-prefix-disabled.json](../../evidence/reviews/tasks/004-R002-prefix-disabled.json) / [004-R002-prefix-disabled.log](../../evidence/reviews/tasks/004-R002-prefix-disabled.log) reproduce 111 passes and 12 errors (server 73/6, client 38/6) under the `clogs stop` pre-state, matching the original roster. Post-fix, the same seeded state reports [004-R002-fixed-disabled.json](../../evidence/reviews/tasks/004-R002-fixed-disabled.json) / [004-R002-fixed-disabled.log](../../evidence/reviews/tasks/004-R002-fixed-disabled.log) with 129 passes, 0 errors, 0 skips and `outcome=complete` (server 83/0/0, client 46/0/0). Default state passes twice in the same generation: [004-suite-fixed-default.json](../../evidence/reviews/tasks/004-suite-fixed-default.json) / [004-suite-fixed-default.log](../../evidence/reviews/tasks/004-suite-fixed-default.log) and the immediate repeat [004-suite-fixed-repeat.json](../../evidence/reviews/tasks/004-suite-fixed-repeat.json). Preservation after the disabled-state suite is captured in [004-R002-preservation.log](../../evidence/reviews/tasks/004-R002-preservation.log): the client returns `R004_FINAL_PRESERVED_false` and the server still reports `Enabled=false`; `clogs start` then restored the operator state.
+
+### Validation
+
+- Managed authenticated lint on the corrected revision: [004-fixed-lint.json](../../evidence/reviews/tasks/004-fixed-lint.json) — no problems across 28 files. The intermediate capture with eight `redundant-parameter` warnings from the first boundary-test shape is retained as [004-fixed-lint-warnings.json](../../evidence/reviews/tasks/004-fixed-lint-warnings.json).
+- Suites were executed after a source reload of the corrected revision; no further source changes were made between the final captures.
+- Manual in-game verification is not required for these findings; both are covered by automated regressions and live client round trips.
+- Limitation: the engine's own remote dispatch table is not observable from Lua, so the production path for extra-argument requests is demonstrated by the live client probes rather than by a unit test; the unit regressions exercise the same factory the registration uses. Log captures retain the connected test client's identity, as in the original review captures; copied JSON reports redact it.

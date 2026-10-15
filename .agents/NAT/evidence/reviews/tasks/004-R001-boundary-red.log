@@ -1,0 +1,21 @@
+2026-10-15 22:24:18  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5
+2026-10-15 22:24:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5
+2026-10-15 22:24:20    INFO  CONSOLE: 'middleware_command 7b226964223a226235326534643063633433383034623564623966313562363034303033303234222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b2054657874203d205c22523030345f4241445f444550535f5441424c455c222c2054797065203d205c22446973706c61795c222c20436c69656e7454696d65203d2031207d2c207b20726174655f6c696d69745f616c6c6f77203d2074727565207d293b2072657475726e205c2273656e74207461626c652070726f62655c22225d7d'.
+2026-10-15 22:24:20  SCRIPT  [middleware] COMMAND_BEGIN b52e4d0cc43804b5db9f15b604003024 client_lua_run
+2026-10-15 22:24:20   ERROR  Lua Error on User Defined Event: 'ClogsBridge:SubmitLog':
+	- [1] [clogs-bridge/Server/Index.lua]:175: attempt to call a boolean value (local 'rate_limit_allow')
+	- [2] [clogs-bridge/Server/Index.lua]:175: in function <[string "clogs-bridge/Server/Index.lua"]:153>
+
+2026-10-15 22:24:20  SCRIPT  [middleware] ClientLuaResult b52e4d0cc43804b5db9f15b604003024 player=1 ok=true {"output":"sent table probe"}
+2026-10-15 22:24:20  SCRIPT  [middleware] COMMAND_END b52e4d0cc43804b5db9f15b604003024 {"clients":[{"ok":true,"output":"sent table probe","player":1}],"command":"client_lua_run","id":"b52e4d0cc43804b5db9f15b604003024","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 22:24:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5
+2026-10-15 22:24:23    INFO  CONSOLE: 'middleware_command 7b226964223a226461636161636632653464353734326432633662653330623930616533323536222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b2054657874203d205c22523030345f4241445f444550535f5343414c41525c222c2054797065203d205c22446973706c61795c222c20436c69656e7454696d65203d2031207d2c203432293b2072657475726e205c2273656e74207363616c61722070726f62655c22225d7d'.
+2026-10-15 22:24:23  SCRIPT  [middleware] COMMAND_BEGIN dacaacf2e4d5742d2c6be30b90ae3256 client_lua_run
+2026-10-15 22:24:23   ERROR  Lua Error on User Defined Event: 'ClogsBridge:SubmitLog':
+	- [1] [clogs-bridge/Server/Index.lua]:155: attempt to index a number value (local 'dependencies')
+	- [2] [clogs-bridge/Server/Index.lua]:155: in function <[string "clogs-bridge/Server/Index.lua"]:153>
+
+2026-10-15 22:24:23  SCRIPT  [middleware] ClientLuaResult dacaacf2e4d5742d2c6be30b90ae3256 player=1 ok=true {"output":"sent scalar probe"}
+2026-10-15 22:24:23  SCRIPT  [middleware] COMMAND_END dacaacf2e4d5742d2c6be30b90ae3256 {"clients":[{"ok":true,"output":"sent scalar probe","player":1}],"command":"client_lua_run","id":"dacaacf2e4d5742d2c6be30b90ae3256","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 22:24:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5
+2026-10-15 22:24:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5

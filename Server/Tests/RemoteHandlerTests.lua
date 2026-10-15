@@ -13,6 +13,16 @@ local handler_dependencies = {
     on_malformed = function() end,
 }
 
+---🟦 Server
+---Invokes a subscribed remote callback with the sender plus every client-supplied
+---argument, reproducing the engine's forwarding of extra arguments.
+---@param callback function Subscribed network callback
+---@param player Player Sending player
+---@param ... any Client-supplied arguments
+local function InvokeRemote(callback, player, ...)
+    callback(player, ...)
+end
+
 Collider.describe("ClogsBridge remote handler", function()
     Fixtures.RegisterLoggingSettingsHooks(settings_runtime)
 
@@ -75,5 +85,48 @@ Collider.describe("ClogsBridge remote handler", function()
         ClogsBridge.HandleRemoteLog(MockPlayer(), {
             Text = "ok", Type = "Error", ClientTime = 1, Count = "2",
         }, handler_dependencies)
+    end)
+
+    Collider.it("network entry point ignores extra client arguments", function()
+        local calls = { limiter = 0, printed = 0 }
+        local handler = ClogsBridge.NewRemoteLogHandler({
+            get_setting = function(name) return name == "PrintToConsole" end,
+            rate_limit_allow = function()
+                calls.limiter = calls.limiter + 1
+                return true
+            end,
+            should_accept = function() return true end,
+            print_log = function() calls.printed = calls.printed + 1 end,
+            store_log = function() end,
+        })
+        local player = MockPlayer()
+        local entry = { Text = "boundary", Type = "Display", ClientTime = 1, Count = 1 }
+
+        InvokeRemote(handler, player, entry, { rate_limit_allow = true })
+        InvokeRemote(handler, player, entry, 42)
+        InvokeRemote(handler, player, entry, "rate_limit_allow", false, {})
+        InvokeRemote(handler, player, entry)
+
+        Collider.expect(calls.limiter).to.equal(4)
+        Collider.expect(calls.printed).to.equal(4)
+    end)
+
+    Collider.it("network entry point validates before the limiter", function()
+        local calls = { limiter = 0 }
+        local handler = ClogsBridge.NewRemoteLogHandler({
+            rate_limit_allow = function()
+                calls.limiter = calls.limiter + 1
+                return true
+            end,
+            get_time = function() return 1000 end,
+            on_malformed = function() end,
+        })
+        local player = MockPlayer()
+
+        InvokeRemote(handler, player, nil, { rate_limit_allow = true })
+        InvokeRemote(handler, player, { Text = 42, Type = "Error" }, { rate_limit_allow = true })
+        InvokeRemote(handler, player, { Text = "ok", Type = 5 }, 42)
+
+        Collider.expect(calls.limiter).to.equal(0)
     end)
 end)

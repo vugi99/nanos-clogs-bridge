@@ -147,6 +147,8 @@ end
 
 ---🟦 Server
 ---Handles a log entry submitted by a client.
+---Internal entry point: the network boundary is ClogsBridge.NewRemoteLogHandler,
+---which keeps fixture-owned dependencies out of client-reachable arguments.
 ---@param player Player The sending player
 ---@param entry any Forwarded entry
 ---@param dependencies? table Optional owned processing dependencies for fixtures
@@ -198,7 +200,20 @@ function ClogsBridge.HandleRemoteLog(player, entry, dependencies)
     end
 end
 
-Events.SubscribeRemote("ClogsBridge:SubmitLog", ClogsBridge.HandleRemoteLog)
+---🟦 Server
+---Builds the network entry point for `ClogsBridge:SubmitLog`.
+---The engine forwards every remaining client argument to a subscribed callback,
+---so this boundary accepts exactly (player, entry) and binds server-owned
+---processing dependencies. Client-supplied arguments can never replace them.
+---@param dependencies? table Server-owned processing dependencies
+---@return fun(player: Player, entry: any) handler
+function ClogsBridge.NewRemoteLogHandler(dependencies)
+    return function(player, entry)
+        ClogsBridge.HandleRemoteLog(player, entry, dependencies)
+    end
+end
+
+Events.SubscribeRemote("ClogsBridge:SubmitLog", ClogsBridge.NewRemoteLogHandler())
 
 Package.Subscribe("Unload", function()
     ClogsBridge.ShutdownStorage()

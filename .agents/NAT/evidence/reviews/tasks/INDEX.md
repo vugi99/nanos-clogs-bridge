@@ -37,3 +37,16 @@
 | [004-suite-a.log](004-suite-a.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
 | [004-suite-b.json](004-suite-b.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
 | [004-suite-b.log](004-suite-b.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-address-inputs.json](004-address-inputs.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R001-boundary-red.log](004-R001-boundary-red.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R001-boundary-fixed.log](004-R001-boundary-fixed.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-prefix-disabled.json](004-R002-prefix-disabled.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-prefix-disabled.log](004-R002-prefix-disabled.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-fixed-disabled.json](004-R002-fixed-disabled.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-fixed-disabled.log](004-R002-fixed-disabled.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-preservation.log](004-R002-preservation.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-fixed-default.json](004-suite-fixed-default.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-fixed-default.log](004-suite-fixed-default.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-fixed-repeat.json](004-suite-fixed-repeat.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-fixed-lint.json](004-fixed-lint.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-fixed-lint-warnings.json](004-fixed-lint-warnings.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |

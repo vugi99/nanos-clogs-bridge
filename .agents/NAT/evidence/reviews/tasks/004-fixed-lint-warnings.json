@@ -1,0 +1,111 @@
+{
+  "session_id": "9324ce39e8184857bc564c76804378fd",
+  "package": "/home/alexa/nanos/paserver/.worktrees/review-clogs-bridge-004/clogs-bridge",
+  "dependencies": [
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/9324ce39e8184857bc564c76804378fd/Packages/collider"
+  ],
+  "config": {
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime": {
+      "version": "Lua 5.4",
+      "path": [
+        "?.lua",
+        "Shared/?.lua",
+        "Client/?.lua",
+        "Server/?.lua"
+      ],
+      "special": {
+        "Package.Require": "require"
+      }
+    },
+    "workspace": {
+      "checkThirdParty": false,
+      "ignoreDir": [
+        ".git",
+        ".vscode",
+        ".nanos-lint",
+        ".agents",
+        "node_modules",
+        "dist",
+        "bin",
+        "vendor",
+        "script",
+        "meta",
+        "locale",
+        "log"
+      ],
+      "library": []
+    },
+    "files": {
+      "exclude": [
+        ".nanos-lint/**",
+        "**/Fixtures/**",
+        "**/fixtures/**"
+      ]
+    },
+    "diagnostics": {
+      "enable": true,
+      "disable": [
+        "unused-local",
+        "unused-vararg"
+      ],
+      "neededFileStatus": {
+        "redefined-local": "Any"
+      },
+      "severity": {
+        "redefined-local": "Warning"
+      }
+    },
+    "nanos": {
+      "realms": {
+        "Server/**": "server",
+        "Client/**": "client",
+        "Shared/**": "shared"
+      },
+      "deps": [
+        "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/9324ce39e8184857bc564c76804378fd/Packages/collider"
+      ]
+    }
+  },
+  "provenance": {
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/review-clogs-bridge-004/clogs-bridge",
+      "mode": "editable",
+      "revision": "eac735988cf34fbd064f76b7b762924bb18afda2",
+      "version": "0.1.0",
+      "content": "dff1f27c47f85d261bf0c5f2ecef660f3fce1da81bb5aa279918bd4ad59b0234"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/Packages/middleware",
+      "mode": "snapshot",
+      "revision": "2983b598599349de20bbb7e68651db9b818ff76c",
+      "version": "0.1.0",
+      "content": "0885433f24eb3f2b181ba98fc00800ce8258e8afe3115931786ae99ec43ad392"
+    },
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot",
+      "revision": "7ffdb0496be29f613279f9c866c8d2689e57a99c",
+      "version": "0.1.0",
+      "content": "0ced85a84aacfce8496e317818abe49c94e1de080b42732bfeea68f65642b291"
+    }
+  },
+  "content": {
+    "/home/alexa/nanos/paserver/.worktrees/review-clogs-bridge-004/clogs-bridge": "dff1f27c47f85d261bf0c5f2ecef660f3fce1da81bb5aa279918bd4ad59b0234",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/9324ce39e8184857bc564c76804378fd/Packages/collider": "ac8b007683274e80951e7253035122d2c39c1fecadea3b75a2ec14c29b1bd184"
+  },
+  "command": [
+    "npx",
+    "--no-install",
+    "nanos-lint",
+    "check",
+    "/home/alexa/nanos/paserver/.worktrees/review-clogs-bridge-004/clogs-bridge",
+    "--config",
+    "/tmp/nat-lint-9s2tyxtd/.luarc.json",
+    "--dep",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/9324ce39e8184857bc564c76804378fd/Packages/collider"
+  ],
+  "returncode": 1,
+  "stdout": "Server/Tests/RemoteHandlerTests.lua:95:32 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 3. (redundant-parameter)\n            handler(player, entry, { rate_limit_allow = true })\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nServer/Tests/RemoteHandlerTests.lua:96:32 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 3. (redundant-parameter)\n            handler(player, entry, 42)\n                                   ^^\nServer/Tests/RemoteHandlerTests.lua:97:32 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 5. (redundant-parameter)\n            handler(player, entry, \"rate_limit_allow\", false, {})\n                                   ^^^^^^^^^^^^^^^^^^\nServer/Tests/RemoteHandlerTests.lua:97:52 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 5. (redundant-parameter)\n            handler(player, entry, \"rate_limit_allow\", false, {})\n                                                       ^^^^^\nServer/Tests/RemoteHandlerTests.lua:97:59 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 5. (redundant-parameter)\n            handler(player, entry, \"rate_limit_allow\", false, {})\n                                                              ^^\nServer/Tests/RemoteHandlerTests.lua:116:30 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 3. (redundant-parameter)\n            handler(player, nil, { rate_limit_allow = true })\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nServer/Tests/RemoteHandlerTests.lua:117:56 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 3. (redundant-parameter)\n            handler(player, { Text = 42, Type = \"Error\" }, { rate_limit_allow = true })\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nServer/Tests/RemoteHandlerTests.lua:118:52 [Warning] This function expects a maximum of 2 argument(s) but instead it is receiving 3. (redundant-parameter)\n            handler(player, { Text = \"ok\", Type = 5 }, 42)\n                                                       ^^\n\n\u2716  Diagnosis complete: 8 problems (8 warnings) found across 1 file.\n",
+  "stderr": "npm warn install-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line\n"
+}

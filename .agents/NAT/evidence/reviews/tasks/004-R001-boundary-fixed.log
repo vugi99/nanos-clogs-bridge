@@ -1,0 +1,40 @@
+2026-10-15 22:32:12    INFO  CONSOLE: 'middleware_command 7b226964223a223332306131343263663436383132393437633335653036376139636537646134222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b2054657874203d205c22523030345f46494e414c5f5441424c455c222c2054797065203d205c22446973706c61795c222c20436c69656e7454696d65203d2031207d2c207b20726174655f6c696d69745f616c6c6f77203d2074727565207d293b2072657475726e205c22523030345f46494e414c5f5441424c455f53454e545c22225d7d'.
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_BEGIN 320a142cf46812947c35e067a9ce7da4 client_lua_run
+2026-10-15 22:32:12  SCRIPT  [clogs-bridge] 1970-01-01 01:00:00  Display  [Voltaism 1 76561197972837186] R004_FINAL_TABLE
+2026-10-15 22:32:12  SCRIPT  [middleware] ClientLuaResult 320a142cf46812947c35e067a9ce7da4 player=1 ok=true {"output":"R004_FINAL_TABLE_SENT"}
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_END 320a142cf46812947c35e067a9ce7da4 {"clients":[{"ok":true,"output":"R004_FINAL_TABLE_SENT","player":1}],"command":"client_lua_run","id":"320a142cf46812947c35e067a9ce7da4","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 22:32:12    INFO  CONSOLE: 'middleware_command 7b226964223a223665613939363865643766376364333831613331336266326532346361373338222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b2054657874203d205c22523030345f46494e414c5f5343414c41525c222c2054797065203d205c22446973706c61795c222c20436c69656e7454696d65203d2031207d2c203432293b2072657475726e205c22523030345f46494e414c5f5343414c41525f53454e545c22225d7d'.
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_BEGIN 6ea9968ed7f7cd381a313bf2e24ca738 client_lua_run
+2026-10-15 22:32:12  SCRIPT  [clogs-bridge] 1970-01-01 01:00:00  Display  [Voltaism 1 76561197972837186] R004_FINAL_SCALAR
+2026-10-15 22:32:12  SCRIPT  [middleware] ClientLuaResult 6ea9968ed7f7cd381a313bf2e24ca738 player=1 ok=true {"output":"R004_FINAL_SCALAR_SENT"}
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_END 6ea9968ed7f7cd381a313bf2e24ca738 {"clients":[{"ok":true,"output":"R004_FINAL_SCALAR_SENT","player":1}],"command":"client_lua_run","id":"6ea9968ed7f7cd381a313bf2e24ca738","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 22:32:12    INFO  CONSOLE: 'middleware_command 7b226964223a223861303732326562663139636565643638623438666161376566623736613532222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b2054657874203d205c22523030345f46494e414c5f4d495845445c222c2054797065203d205c22446973706c61795c222c20436c69656e7454696d65203d2031207d2c205c22726174655f6c696d69745f616c6c6f775c222c2066616c73652c207b7d293b2072657475726e205c22523030345f46494e414c5f4d495845445f53454e545c22225d7d'.
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_BEGIN 8a0722ebf19ceed68b48faa7efb76a52 client_lua_run
+2026-10-15 22:32:12  SCRIPT  [clogs-bridge] 1970-01-01 01:00:00  Display  [Voltaism 1 76561197972837186] R004_FINAL_MIXED
+2026-10-15 22:32:12  SCRIPT  [middleware] ClientLuaResult 8a0722ebf19ceed68b48faa7efb76a52 player=1 ok=true {"output":"R004_FINAL_MIXED_SENT"}
+2026-10-15 22:32:12  SCRIPT  [middleware] COMMAND_END 8a0722ebf19ceed68b48faa7efb76a52 {"clients":[{"ok":true,"output":"R004_FINAL_MIXED_SENT","player":1}],"command":"client_lua_run","id":"8a0722ebf19ceed68b48faa7efb76a52","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 22:32:16    INFO  CONSOLE: 'collider testfile Packages/clogs-bridge/Server/Tests/RemoteHandlerTests.lua'.
+2026-10-15 22:32:16  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-15 22:32:16  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/RemoteHandlerTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:933: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2599: in function <[string "collider/Server/Runner.lua"]:2594>
+	- [5] [collider/Shared/Command.lua]:157: in field 'HandlePathCommand'
+	- [6] [collider/Shared/Command.lua]:190: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:50: in function <[string "collider/Server/Index.lua"]:49>
+2026-10-15 22:32:16  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RemoteHandlerTests.lua
+2026-10-15 22:32:16  SCRIPT  [collider] ClogsBridge remote handler	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m formats a log line	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m appends multiplier when Count > 1	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m omits multiplier when Count is nil (backward compatible)	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m omits multiplier when Count is 1	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m ServerShouldAccept respects settings	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m ServerShouldAccept rejects when disabled	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m drops malformed entries without raising	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m drops entries with invalid ClientTime or Count	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m network entry point ignores extra client arguments	
+2026-10-15 22:32:16  SCRIPT  [collider] 	[32mPASS[0m network entry point validates before the limiter	
+2026-10-15 22:32:16  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-15_22-32-16_clogs-bridge-1792096336-1.json
+2026-10-15 22:32:16  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-15 22:32:16  SCRIPT  [collider] Summary: 10 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 10/0/0)
