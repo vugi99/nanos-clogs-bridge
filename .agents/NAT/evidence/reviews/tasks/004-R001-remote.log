@@ -1,0 +1,11 @@
+2026-10-15 20:40:51    INFO  CONSOLE: 'middleware_command 7b226964223a223063383132386562663961386163653835303539366461333862636531323631222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b22616c6c222c224576656e74732e43616c6c52656d6f7465285c22436c6f67734272696467653a5375626d69744c6f675c222c2052656c696162696c6974792e52656c6961626c652c207b546578743d5c225245564945575f3031335f4241445f444550535c222c20547970653d5c22446973706c61795c222c20436c69656e7454696d653d317d2c207b726174655f6c696d69745f616c6c6f773d747275657d293b2072657475726e205c2273656e74207265766965772070726f62655c22225d7d'.
+2026-10-15 20:40:51  SCRIPT  [middleware] COMMAND_BEGIN 0c8128ebf9a8ace850596da38bce1261 client_lua_run
+2026-10-15 20:40:51   ERROR  Lua Error on User Defined Event: 'ClogsBridge:SubmitLog':
+	- [1] [clogs-bridge/Server/Index.lua]:175: attempt to call a boolean value (local 'rate_limit_allow')
+	- [2] [clogs-bridge/Server/Index.lua]:175: in function <[string "clogs-bridge/Server/Index.lua"]:153>
+
+2026-10-15 20:40:51  SCRIPT  [middleware] ClientLuaResult 0c8128ebf9a8ace850596da38bce1261 player=1 ok=true {"output":"sent review probe"}
+2026-10-15 20:40:51  SCRIPT  [middleware] COMMAND_END 0c8128ebf9a8ace850596da38bce1261 {"clients":[{"ok":true,"output":"sent review probe","player":1}],"command":"client_lua_run","id":"0c8128ebf9a8ace850596da38bce1261","ok":true,"output":"","status":"completed","truncated":false}
+2026-10-15 20:40:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.9
+2026-10-15 20:40:53  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.9
+2026-10-15 20:40:55  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.9

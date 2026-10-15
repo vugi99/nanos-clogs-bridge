@@ -9,7 +9,7 @@
 - **Task File**: [task 013](../tasks/013-adapt-tests-without-collider-isolation.md)
 - **Task Number**: 013
 - **Priority**: High
-- **Status**: Implemented
+- **Status**: Reviewed
 
 ## Questions and Recommendations
 

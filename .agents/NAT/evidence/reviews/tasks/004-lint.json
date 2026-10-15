@@ -1,0 +1,89 @@
+{
+  "session_id": null,
+  "package": "/home/alexa/nanos/paserver/Packages/clogs-bridge",
+  "dependencies": [
+    "/home/alexa/nanos/paserver/Packages/collider"
+  ],
+  "config": {
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime": {
+      "version": "Lua 5.4",
+      "path": [
+        "?.lua",
+        "Shared/?.lua",
+        "Client/?.lua",
+        "Server/?.lua"
+      ],
+      "special": {
+        "Package.Require": "require"
+      }
+    },
+    "workspace": {
+      "checkThirdParty": false,
+      "ignoreDir": [
+        ".git",
+        ".vscode",
+        ".nanos-lint",
+        ".agents",
+        "node_modules",
+        "dist",
+        "bin",
+        "vendor",
+        "script",
+        "meta",
+        "locale",
+        "log"
+      ],
+      "library": []
+    },
+    "files": {
+      "exclude": [
+        ".nanos-lint/**",
+        "**/Fixtures/**",
+        "**/fixtures/**"
+      ]
+    },
+    "diagnostics": {
+      "enable": true,
+      "disable": [
+        "unused-local",
+        "unused-vararg"
+      ],
+      "neededFileStatus": {
+        "redefined-local": "Any"
+      },
+      "severity": {
+        "redefined-local": "Warning"
+      }
+    },
+    "nanos": {
+      "realms": {
+        "Server/**": "server",
+        "Client/**": "client",
+        "Shared/**": "shared"
+      },
+      "deps": [
+        "/home/alexa/nanos/paserver/Packages/collider"
+      ]
+    }
+  },
+  "provenance": null,
+  "content": {
+    "/home/alexa/nanos/paserver/Packages/clogs-bridge": "ca54d643be96e3fe644b241f5f5c6f659ff75f236f3e2f9ce8f07c9d9ae5f169",
+    "/home/alexa/nanos/paserver/Packages/collider": "fca243bfe884d226a941dd355f4f688d99e38a1a25e58f535ff75c01d2c6589c"
+  },
+  "command": [
+    "npx",
+    "--no-install",
+    "nanos-lint",
+    "check",
+    "/home/alexa/nanos/paserver/Packages/clogs-bridge",
+    "--config",
+    "/tmp/nat-lint-0v74xu1u/.luarc.json",
+    "--dep",
+    "/home/alexa/nanos/paserver/Packages/collider"
+  ],
+  "returncode": 0,
+  "stdout": "\u2714  Diagnosis completed, no problems found across 28 files.\n",
+  "stderr": ""
+}

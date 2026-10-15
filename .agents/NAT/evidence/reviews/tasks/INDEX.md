@@ -27,3 +27,13 @@
 | [003-resolution-suite-first.log](003-resolution-suite-first.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-resolution-suite-repeat.json](003-resolution-suite-repeat.json) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
 | [003-resolution-suite-repeat.log](003-resolution-suite-repeat.log) | [003](../../../reviews/tasks/003-improve-test-maintainability.md) |
+| [004-R001-remote.log](004-R001-remote.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R001-reproduce.lua](004-R001-reproduce.lua) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-disabled.json](004-R002-disabled.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-R002-disabled.log](004-R002-disabled.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-inputs.json](004-inputs.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-lint.json](004-lint.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-a.json](004-suite-a.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-a.log](004-suite-a.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-b.json](004-suite-b.json) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
+| [004-suite-b.log](004-suite-b.log) | [004](../../../reviews/tasks/004-adapt-logging-fixtures-shared-state.md) |
