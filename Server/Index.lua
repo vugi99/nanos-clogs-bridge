@@ -15,15 +15,22 @@ ClogsBridge.InitSession()
 ---Values are validated through ClogsBridge.SetSettings; rejected keys are
 ---reported once at startup. Pass an explicit table in tests.
 ---@param custom_settings? table Server.GetCustomSettings() result (test seam)
-function ClogsBridge.ApplyCustomSettings(custom_settings)
+---@param settings_api? table Optional owned settings model
+---@param warn? fun(message: string) Warning sink for an owned application
+function ClogsBridge.ApplyCustomSettings(custom_settings, settings_api, warn)
     local settings = custom_settings
     if not settings and Server and Server.GetCustomSettings then
         settings = Server.GetCustomSettings()
     end
     if not settings or type(settings.clogs) ~= "table" then return end
-    local result = ClogsBridge.SetSettings(settings.clogs)
+    local target_settings = settings_api or ClogsBridge
+    local result = target_settings.SetSettings(settings.clogs)
     if not result.success then
-        Console.Warn("clogs: ignored invalid custom settings for: " .. table.concat(result.rejected, ", "))
+        if warn then
+            warn("clogs: ignored invalid custom settings for: " .. table.concat(result.rejected, ", "))
+        else
+            Console.Warn("clogs: ignored invalid custom settings for: " .. table.concat(result.rejected, ", "))
+        end
     end
 end
 
@@ -43,14 +50,20 @@ end
 ---Replays the current client-consumed settings snapshot to a single player.
 ---Nil-valued settings are omitted (the client default is nil anyway).
 ---@param player Player The player that just joined
-function ClogsBridge.SyncSettingsToPlayer(player)
+---@param settings_api? table Optional owned settings model
+---@param call_remote? fun(...: any) Optional remote delivery callback
+function ClogsBridge.SyncSettingsToPlayer(player, settings_api, call_remote)
+    settings_api = settings_api or ClogsBridge
+    call_remote = call_remote or function(...)
+        Events.CallRemote(...)
+    end
     local snapshot = {}
-    for name in pairs(ClogsBridge.GetSettings()) do
+    for name in pairs(settings_api.GetSettings()) do
         if ClogsBridge.IsClientSetting(name) then
-            snapshot[name] = ClogsBridge.GetSetting(name)
+            snapshot[name] = settings_api.GetSetting(name)
         end
     end
-    Events.CallRemote("ClogsBridge:SyncSetting", player, Reliability.Reliable, {
+    call_remote("ClogsBridge:SyncSetting", player, Reliability.Reliable, {
         settings = snapshot,
     })
 end
@@ -99,15 +112,16 @@ end
 ---Server-side acceptance filter (string-based).
 ---@param entry ClogsLogEntry|{ Type: string } Forwarded entry
 ---@return boolean accept
-function ClogsBridge.ServerShouldAccept(entry)
-    if ClogsBridge.GetSetting("Enabled") == false then return false end
+function ClogsBridge.ServerShouldAccept(entry, settings_api)
+    settings_api = settings_api or ClogsBridge
+    if settings_api.GetSetting("Enabled") == false then return false end
 
-    local log_types = ClogsBridge.GetSetting("LogTypes")
+    local log_types = settings_api.GetSetting("LogTypes")
     if log_types then
         return ClogsBridge.LogTypeInSet(entry.Type, log_types)
     end
 
-    local min_type = ClogsBridge.GetSetting("MinLogType")
+    local min_type = settings_api.GetSetting("MinLogType")
     if min_type then
         return ClogsBridge.LogTypeSeverity(entry.Type) >= ClogsBridge.LogTypeSeverity(min_type)
     end
@@ -135,14 +149,21 @@ end
 ---Handles a log entry submitted by a client.
 ---@param player Player The sending player
 ---@param entry any Forwarded entry
-function ClogsBridge.HandleRemoteLog(player, entry)
+---@param dependencies? table Optional owned processing dependencies for fixtures
+function ClogsBridge.HandleRemoteLog(player, entry, dependencies)
+    dependencies = dependencies or {}
+    local get_setting = dependencies.get_setting or ClogsBridge.GetSetting
+    local rate_limit_allow = dependencies.rate_limit_allow or ClogsBridge.RateLimitAllow
+
     if type(entry) ~= "table"
         or type(entry.Text) ~= "string"
         or type(entry.Type) ~= "string"
         or (entry.ClientTime ~= nil and type(entry.ClientTime) ~= "number")
         or (entry.Count ~= nil and type(entry.Count) ~= "number") then
-        local now = Server.GetTime()
-        if now - last_malformed_warn_ms >= 1000 then
+        local now = dependencies.get_time and dependencies.get_time() or Server.GetTime()
+        if dependencies.on_malformed then
+            dependencies.on_malformed(now)
+        elseif now - last_malformed_warn_ms >= 1000 then
             last_malformed_warn_ms = now
             Console.Warn("clogs: dropped a malformed log entry.")
         end
@@ -151,17 +172,29 @@ function ClogsBridge.HandleRemoteLog(player, entry)
 
     -- Rate limit first (right after payload validation): dropped logs skip
     -- identity derivation, filtering, printing and storage entirely.
-    if not ClogsBridge.RateLimitAllow(player) then return end
+    if not rate_limit_allow(player) then return end
 
     local identity = ClogsBridge.GetPlayerIdentity(player)
 
-    if not ClogsBridge.ServerShouldAccept(entry) then return end
-
-    if ClogsBridge.GetSetting("PrintToConsole") == true then
-        ClogsBridge.PrintLog(identity, entry)
+    if dependencies.should_accept then
+        if not dependencies.should_accept(entry) then return end
+    elseif not ClogsBridge.ServerShouldAccept(entry) then
+        return
     end
-    if ClogsBridge.GetSetting("StoreToFile") == true then
-        ClogsBridge.StoreLog(identity, entry)
+
+    if get_setting("PrintToConsole") == true then
+        if dependencies.print_log then
+            dependencies.print_log(identity, entry)
+        else
+            ClogsBridge.PrintLog(identity, entry)
+        end
+    end
+    if get_setting("StoreToFile") == true then
+        if dependencies.store_log then
+            dependencies.store_log(identity, entry)
+        else
+            ClogsBridge.StoreLog(identity, entry)
+        end
     end
 end
 

@@ -1,0 +1,21 @@
+Nanos World 1.160.0; Unreal Engine 5.7.4; runtime 0f3dd8438d65b51c5fe2865a; one ready light client (player ID 2). Commands routed through retained runner session 84889. Testfile/clientfile runs use the loaded package after the 01:47:54 package reload; no reload occurred within each paired order.
+
+Server order: StorageTests -> ConfigTests -> StorageTests
+01:50:41 collider testfile Packages/clogs-bridge/Server/Tests/StorageTests.lua: 11 passes, 0 errors, 0 skips.
+01:51:18 collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua: 11 passes, 0 errors, 0 skips.
+01:51:48 collider testfile Packages/clogs-bridge/Server/Tests/StorageTests.lua: 11 passes, 0 errors, 0 skips.
+
+Client order: BufferTests -> SettingsSyncTests -> BufferTests
+01:52:22 collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua: 11 passes, 0 errors, 0 skips.
+01:52:52 collider clientfile Packages/clogs-bridge/Client/Tests/SettingsSyncTests.lua: 5 passes, 0 errors, 0 skips.
+01:53:22 collider clientfile Packages/clogs-bridge/Client/Tests/BufferTests.lua: 11 passes, 0 errors, 0 skips.
+
+Server order: RateLimitTests -> RemoteHandlerTests -> RateLimitTests
+01:54:00 collider testfile Packages/clogs-bridge/Server/Tests/RateLimitTests.lua: 12 passes, 0 errors, 0 skips.
+01:54:30 collider testfile Packages/clogs-bridge/Server/Tests/RemoteHandlerTests.lua: 8 passes, 0 errors, 0 skips.
+01:55:00 collider testfile Packages/clogs-bridge/Server/Tests/RateLimitTests.lua: 12 passes, 0 errors, 0 skips.
+
+Client order: CaptureTests -> ReentrancyTests -> CaptureTests
+01:56:03 collider clientfile Packages/clogs-bridge/Client/Tests/CaptureTests.lua: 4 passes, 0 errors, 0 skips.
+01:56:33 collider clientfile Packages/clogs-bridge/Client/Tests/ReentrancyTests.lua: 7 passes, 0 errors, 0 skips.
+01:57:03 collider clientfile Packages/clogs-bridge/Client/Tests/CaptureTests.lua: 4 passes, 0 errors, 0 skips.

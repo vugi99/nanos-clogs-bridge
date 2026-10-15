@@ -67,9 +67,119 @@ local function WithCapturedWarns(fn)
     return lines
 end
 
+---🟧 Client
+---@class ClogsOwnedClientFixture
+---@field forwarded ClogsLogEntry[]
+---@field warnings string[]
+---@field subscriptions function[]
+---@field timers table[]
+---@field cleared_timers integer[]
+---@field intervals table[]
+---@field cleared_intervals integer[]
+---@field settings ClogsSettingsRuntime
+---@field buffer ClogsBufferRuntime
+---@field capture ClogsCaptureRuntime
+---@field Dispose fun()
+
+---🟧 Client
+---Creates isolated client settings, buffer, capture and timer state for a test.
+---@return ClogsOwnedClientFixture fixture
+local function NewOwnedClientFixture()
+    local fixture = {
+        forwarded = {},
+        warnings = {},
+        subscriptions = {},
+        timers = {},
+        cleared_timers = {},
+        intervals = {},
+        cleared_intervals = {},
+    }
+    ---@cast fixture ClogsOwnedClientFixture
+    local next_timer_id = 0
+    local timer_api = {}
+
+    local function RegisterTimer(collection, callback, delay)
+        next_timer_id = next_timer_id + 1
+        local id = next_timer_id
+        table.insert(collection, { id = id, callback = callback, delay = delay })
+        return id
+    end
+
+    function timer_api.SetInterval(callback, interval_ms)
+        return RegisterTimer(fixture.intervals, callback, interval_ms)
+    end
+    function timer_api.ClearInterval(id)
+        table.insert(fixture.cleared_intervals, id)
+    end
+    function timer_api.SetTimeout(callback, delay_ms)
+        return RegisterTimer(fixture.timers, callback, delay_ms)
+    end
+    function timer_api.ClearTimeout(id)
+        table.insert(fixture.cleared_timers, id)
+    end
+
+    local buffer_runtime
+    fixture.settings = ClogsBridge.NewSettingsRuntime({
+        warn = function(message)
+            table.insert(fixture.warnings, tostring(message))
+        end,
+        on_buffer_enabled_changed = function(enabled)
+            if buffer_runtime then buffer_runtime.OnBufferEnabledChanged(enabled) end
+        end,
+        restart_flush_timer = function()
+            if buffer_runtime then buffer_runtime.RestartFlushTimer() end
+        end,
+    })
+    buffer_runtime = ClogsBridge.NewBufferRuntime(
+        timer_api,
+        fixture.settings.GetSetting,
+        function(entry)
+            table.insert(fixture.forwarded, entry)
+        end)
+    fixture.buffer = buffer_runtime
+    fixture.capture = ClogsBridge.NewCaptureRuntime({
+        timer = timer_api,
+        warn = function(message)
+            table.insert(fixture.warnings, tostring(message))
+        end,
+        subscribe = function(callback)
+            table.insert(fixture.subscriptions, callback)
+        end,
+        unsubscribe = function(callback)
+            for index = #fixture.subscriptions, 1, -1 do
+                if fixture.subscriptions[index] == callback then
+                    table.remove(fixture.subscriptions, index)
+                end
+            end
+        end,
+        get_log_level = function() return 1 end,
+        get_settings = fixture.settings.GetSettings,
+        get_client_time = function() return 123456 end,
+        buffer_log = buffer_runtime.BufferLog,
+        send_entry = function(entry)
+            table.insert(fixture.forwarded, entry)
+        end,
+    })
+    fixture.capture.StartCapture()
+
+    ---🟧 Client
+    ---Disposes this fixture's timers, buffer entries and capture subscription.
+    function fixture.Dispose()
+        local failures = {}
+        local capture_ok, capture_error = pcall(fixture.capture.StopCapture)
+        if not capture_ok then table.insert(failures, tostring(capture_error)) end
+        local buffer_ok, buffer_error = pcall(fixture.buffer.StopFlushTimer)
+        if not buffer_ok then table.insert(failures, tostring(buffer_error)) end
+        if #failures > 0 then error(table.concat(failures, "; "), 0) end
+    end
+
+    return fixture
+end
+
 return {
     WithCapturedCallRemote = WithCapturedCallRemote,
     FindCaptured = FindCaptured,
     CountCaptured = CountCaptured,
     WithCapturedWarns = WithCapturedWarns,
+    NewOwnedClientFixture = NewOwnedClientFixture,
 }

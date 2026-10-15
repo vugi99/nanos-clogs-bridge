@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-10-15T00:02:24+00:00",
+  "client": {
+    "final_state": "STOPPED",
+    "gracefully_stopped_by_owner_session": true,
+    "mode": "light (-nullrhi -log)",
+    "pid": 10160,
+    "player_id": 2,
+    "ready": true,
+    "windows_bridge_pid": 8376
+  },
+  "cross_side_observation": {
+    "evidence": "013-live-cross-side.log",
+    "result": "clogs-bridge captured client package-load log entries and the server received them after a fresh client-ready reload"
+  },
+  "engine": {
+    "nanos_world_server": "1.160.0",
+    "unreal_engine": "5.7.4"
+  },
+  "final_runner_status": {
+    "clients": "STOPPED",
+    "server": "STOPPED",
+    "verified_after_shutdown": true
+  },
+  "focused_orders_evidence": "013-focused-orders.log",
+  "full_package_runs": [
+    {
+      "client": "44/0/0",
+      "errors": 1,
+      "failure": "StorageTests path assertion expected the root directly before the filename; corrected to require the owned session directory.",
+      "outcome": "failed",
+      "passes": 122,
+      "server": "78/1/0",
+      "session_id": "clogs-bridge-013-implementation-a",
+      "skips": 0
+    },
+    {
+      "client": "44/0/0",
+      "errors": 0,
+      "outcome": "complete",
+      "passes": 123,
+      "server": "79/0/0",
+      "session_id": "clogs-bridge-013-implementation-b",
+      "skips": 0
+    },
+    {
+      "client": "44/0/0",
+      "errors": 0,
+      "outcome": "complete",
+      "passes": 123,
+      "server": "79/0/0",
+      "session_id": "clogs-bridge-013-implementation-c",
+      "skips": 0
+    }
+  ],
+  "oom_recovery": {
+    "full_client_pid": 11236,
+    "light_client_pid": 10160,
+    "result": "CLIENT_CRASHED; engine dialog reported Out of video memory",
+    "result_after_switch": "connected and ready; client tests completed"
+  },
+  "readiness_checkpoints": [
+    {
+      "at_local": "2026-10-15 01:43:43",
+      "event": "light client connected and ready"
+    },
+    {
+      "at_local": "2026-10-15 01:44:32",
+      "event": "fresh client-ready after package reload"
+    },
+    {
+      "at_local": "2026-10-15 01:47:54",
+      "event": "fresh client-ready after test assertion correction and package reload"
+    }
+  ],
+  "route": "retained standalone runner session 84889; lifecycle operations sent over its stdin request channel",
+  "runtime_id": "0f3dd8438d65b51c5fe2865a",
+  "scoped_client_eval_limitation": "Middleware --package clogs-bridge evaluation is unavailable because the package does not export its environment; package-level client tests were verified with collider clientfile and ptest instead.",
+  "server": {
+    "final_state": "STOPPED",
+    "last_observed_rss_bytes": 134918144,
+    "memory_limit_mb": 1024,
+    "pid_in_owner_namespace": 297,
+    "started_at_local": "2026-10-15 01:40:35",
+    "stopped_by_owner_session": true,
+    "udp_port": 7777
+  }
+}

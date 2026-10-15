@@ -1,60 +1,64 @@
 -- Client/Tests/SettingsSyncTests.lua
--- Client-side tests for the server-to-client settings sync handler:
--- single-setting payloads, snapshot payloads, malformed payloads and
--- server-only name filtering. All assertions are synchronous and the mutated
--- settings are restored after each test.
+-- Sync payloads use an owned settings model, leaving live config and timers intact.
 
-local Helpers = Package.Require("clogs-bridge/Client/Tests/TestHelpers.lua")
-
----Restores the settings mutated by the sync tests to their defaults.
-local function RestoreState()
-    ClogsBridge.ResetSettings()
-end
+local Fixtures = Package.Require("clogs-bridge/Shared/TestSupport/LoggingFixtures.lua")
+local warnings = {}
+local settings_runtime = ClogsBridge.NewSettingsRuntime({
+    warn = function(message)
+        table.insert(warnings, tostring(message))
+    end,
+})
 
 Collider.describe("ClogsBridge settings sync", function()
-    Collider.after(RestoreState)
+    Fixtures.RegisterLoggingSettingsHooks(settings_runtime)
+    Collider.before(function()
+        warnings = {}
+    end)
 
-    Collider.it("single-setting payload applies the value", function()
-        ClogsBridge.HandleSyncSetting({ name = "StackIdentical", value = false })
-        Collider.expect(ClogsBridge.GetSetting("StackIdentical")).to.equal(false)
-        RestoreState()
-        Collider.expect(ClogsBridge.GetSetting("StackIdentical")).to.equal(ClogsBridge.BuildDefaultSettings().StackIdentical)
+    Collider.it("single-setting payload applies the value to its owned model", function()
+        local live_value = ClogsBridge.GetSetting("StackIdentical")
+        ClogsBridge.HandleSyncSetting({ name = "StackIdentical", value = false }, settings_runtime)
+        Collider.expect(settings_runtime.GetSetting("StackIdentical")).to.equal(false)
+        Collider.expect(ClogsBridge.GetSetting("StackIdentical"))
+            .to.equal(live_value)
     end)
 
     Collider.it("snapshot payload applies all client-consumed keys", function()
-        ClogsBridge.HandleSyncSetting({ settings = { BufferEnabled = false, FlushIntervalMs = 1000 } })
-        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(false)
-        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(1000)
-        RestoreState()
-        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(ClogsBridge.BuildDefaultSettings().BufferEnabled)
-        Collider.expect(ClogsBridge.GetSetting("FlushIntervalMs")).to.equal(ClogsBridge.BuildDefaultSettings().FlushIntervalMs)
+        local live_buffer_enabled = ClogsBridge.GetSetting("BufferEnabled")
+        ClogsBridge.HandleSyncSetting({
+            settings = { BufferEnabled = false, FlushIntervalMs = 1000 },
+        }, settings_runtime)
+        Collider.expect(settings_runtime.GetSetting("BufferEnabled")).to.equal(false)
+        Collider.expect(settings_runtime.GetSetting("FlushIntervalMs")).to.equal(1000)
+        Collider.expect(ClogsBridge.GetSetting("BufferEnabled")).to.equal(live_buffer_enabled)
     end)
 
     Collider.it("malformed payloads are ignored without crashing", function()
-        local before = ClogsBridge.GetSettings()
-        ClogsBridge.HandleSyncSetting("garbage")
-        ClogsBridge.HandleSyncSetting({ name = 42 })
-        ClogsBridge.HandleSyncSetting({})
-        local after = ClogsBridge.GetSettings()
+        local before = settings_runtime.GetSettings()
+        ClogsBridge.HandleSyncSetting("garbage", settings_runtime)
+        ClogsBridge.HandleSyncSetting({ name = 42 }, settings_runtime)
+        ClogsBridge.HandleSyncSetting({}, settings_runtime)
+        local after = settings_runtime.GetSettings()
         Collider.expect(after.StackIdentical).to.equal(before.StackIdentical)
         Collider.expect(after.BufferEnabled).to.equal(before.BufferEnabled)
         Collider.expect(after.FlushIntervalMs).to.equal(before.FlushIntervalMs)
     end)
 
-    Collider.it("unknown setting name via sync does not crash", function()
-        -- The validation warning is captured so its LogEntry never fires into
-        -- the live session file after the test.
-        Helpers.WithCapturedWarns(function()
-            ClogsBridge.HandleSyncSetting({ name = "Bogus", value = true })
-            ClogsBridge.HandleSyncSetting({ settings = { Bogus = 1 } })
-        end)
+    Collider.it("unknown setting names are rejected without changing live settings", function()
+        local live_settings = Fixtures.CaptureSettings(ClogsBridge)
+        ClogsBridge.HandleSyncSetting({ name = "Bogus", value = true }, settings_runtime)
+        ClogsBridge.HandleSyncSetting({ settings = { Bogus = 1 } }, settings_runtime)
+        Collider.expect(#warnings > 0).to.equal(true)
+        Collider.expect(ClogsBridge.GetSetting("Enabled")).to.equal(live_settings.Enabled)
     end)
 
     Collider.it("server-only names in a snapshot are not applied", function()
-        local pre_rate_limit = ClogsBridge.GetSetting("RateLimitEnabled")
-        local pre_max_logs = ClogsBridge.GetSetting("MaxLogsPerSecond")
-        ClogsBridge.HandleSyncSetting({ settings = { RateLimitEnabled = false, MaxLogsPerSecond = 5 } })
-        Collider.expect(ClogsBridge.GetSetting("RateLimitEnabled")).to.equal(pre_rate_limit)
-        Collider.expect(ClogsBridge.GetSetting("MaxLogsPerSecond")).to.equal(pre_max_logs)
+        local pre_rate_limit = settings_runtime.GetSetting("RateLimitEnabled")
+        local pre_max_logs = settings_runtime.GetSetting("MaxLogsPerSecond")
+        ClogsBridge.HandleSyncSetting({
+            settings = { RateLimitEnabled = false, MaxLogsPerSecond = 5 },
+        }, settings_runtime)
+        Collider.expect(settings_runtime.GetSetting("RateLimitEnabled")).to.equal(pre_rate_limit)
+        Collider.expect(settings_runtime.GetSetting("MaxLogsPerSecond")).to.equal(pre_max_logs)
     end)
 end)

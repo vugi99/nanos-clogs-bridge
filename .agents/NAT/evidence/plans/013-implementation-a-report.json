@@ -1,0 +1,50 @@
+{
+  "client_actors": [
+    {
+      "diagnostics_status": {
+        "dropped": 0,
+        "reported_errors": 0,
+        "retained": 0,
+        "state": "complete"
+      },
+      "errors": 0,
+      "id": 2,
+      "passes": 44,
+      "session_id": "clogs-bridge-013-implementation-a",
+      "skips": 0,
+      "status": "reported"
+    }
+  ],
+  "client_errors": 0,
+  "client_passes": 44,
+  "client_skips": 0,
+  "clients": {
+    "2": {
+      "errors": 0,
+      "partial": false,
+      "passes": 44,
+      "skips": 0
+    }
+  },
+  "connected_clients": 1,
+  "diagnostics_status": {
+    "dropped": 0,
+    "reported_errors": 0,
+    "retained": 0,
+    "state": "complete"
+  },
+  "errors": 1,
+  "failure_details": [
+    "[builds a sanitized path with a player id token] [string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:148: expected clogs-temp-013-7777-3/20261015-014710-456-7777-1/76561198000000000_7_A___lex.log to match pattern [[^clogs-temp-013-7777-3/]]\nstack traceback:\n\t[string \"collider/Shared/lust_extended.lua\"]:39: in function <[string \"collider/Shared/lust_extended.lua\"]:35>\n\t[C]: in function 'error'\n\t[string \"collider/Shared/lust_extended.lua\"]:392: in field 'match'\n\t[string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:148: in function <[string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:145>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/lust_extended.lua\"]:65: in field 'it'\n\t[string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:145: in local 'fn'\n\t[string \"collider/Shared/ThirdParty/lust.lua\"]:47: in function <[string \"collider/Shared/ThirdParty/lust.lua\"]:44>\n\t[C]: in function 'pcall'\n\t[string \"collider/Shared/lust_extended.lua\"]:120: in field 'describe'\n\t[string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:122: in function <[string \"clogs-bridge/Server/Tests/StorageTests.lua\"]:1>\n\t(...tail calls...)\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:564: in field 'Run'\n\t[string \"collider/Shared/Sandbox.lua\"]:665: in function <[string \"collider/Shared/Sandbox.lua\"]:664>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Shared/Sandbox.lua\"]:664: in function <[string \"collider/Shared/Sandbox.lua\"]:586>\n\t(...tail calls...)\n\t[string \"collider/Server/Runner.lua\"]:697: in function <[string \"collider/Server/Runner.lua\"]:628>\n\t[C]: in function 'xpcall'\n\t[string \"collider/Server/Runner.lua\"]:628: in upvalue 'body'\n\t[string \"collider/Shared/Async.lua\"]:167: in function <[string \"collider/Shared/Async.lua\"]:166>"
+  ],
+  "failure_diagnostics": [],
+  "outcome": "failed",
+  "passes": 78,
+  "server_errors": 1,
+  "session_id": "clogs-bridge-013-implementation-a",
+  "skips": 0,
+  "timestamp": "2026-10-15 01:47:10",
+  "total_errors": 1,
+  "total_passes": 122,
+  "total_skips": 0
+}

@@ -8,18 +8,21 @@ Package.Require("Client/Capture.lua")
 ---Applies a settings sync payload from the server. Accepts a single-setting
 ---payload ({ name, value }) or a snapshot payload ({ settings = {...} }).
 ---Malformed payloads are ignored; validation lives in SetSetting. Never
----re-broadcasts (the server is the only broadcaster).
+---re-broadcasts (the server is the only broadcaster). An optional settings
+---runtime lets fixtures exercise the same validation without changing live state.
 ---@param payload any Payload table
-function ClogsBridge.HandleSyncSetting(payload)
+---@param settings_runtime? table Optional owned settings model
+function ClogsBridge.HandleSyncSetting(payload, settings_runtime)
     if type(payload) ~= "table" then return end
+    settings_runtime = settings_runtime or ClogsBridge
     if type(payload.settings) == "table" then
         for name, value in pairs(payload.settings) do
             if ClogsBridge.IsClientSetting(name) then
-                ClogsBridge.SetSetting(name, value)
+                settings_runtime.SetSetting(name, value)
             end
         end
     elseif type(payload.name) == "string" then
-        ClogsBridge.SetSetting(payload.name, payload.value)
+        settings_runtime.SetSetting(payload.name, payload.value)
     end
 end
 

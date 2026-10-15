@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "ptest": { "packages": [], "optional": [] },
+    "testfile:Shared/Tests/FixtureTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/ConfigTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/StorageTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/RateLimitTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/CommandTests.lua": { "packages": [], "optional": [] },
+    "testfile:Server/Tests/RemoteHandlerTests.lua": { "packages": [], "optional": [] },
+    "testfile:Shared/Tests/BufferTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/SettingsSyncTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/BufferTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/CaptureTests.lua": { "packages": [], "optional": [] },
+    "clientfile:Client/Tests/ReentrancyTests.lua": { "packages": [], "optional": [] }
+  }
+}

@@ -9,7 +9,7 @@
 - **Task File**: [task 013](../tasks/013-adapt-tests-without-collider-isolation.md)
 - **Task Number**: 013
 - **Priority**: High
-- **Status**: Pending
+- **Status**: Implemented
 
 ## Questions and Recommendations
 
@@ -17,11 +17,11 @@ None. Blocking: 0; Important: 0; Nice-to-have: 0. Fixture design follows the tic
 
 ## Prerequisites
 
-- [ ] Current Collider shared-state contract and ordinary `ptest` commands are available; no `--isolate`/`-i` or module rollback.
-- [ ] Apply central NAT settings: Collider, persistent test-first regressions, existing-suite runs, server/client coverage and nanos-lint enabled; sub-agents/parallel source work disabled.
-- [ ] Preserve completed task 012 settings lifecycle/maintainability helpers [from clogs-bridge task 012 Steps 2–3]. Exact pre-state restoration extends its work; no historical review is reopened. The current package has no nat-tests.json: declare ptest and focused suites before runtime staging.
-- [ ] Declare every selected focused/disposable suite in `nat-tests.json`, including required test fixtures, before runtime staging. Helpers/probes must be outside manifest discovery or explicitly excluded without dropping acceptance coverage.
-- [ ] Preflight the selected source closure with `nat-test-inputs.py`. The current ptest declaration was checked during planning (BLOCKED); rerun after fixture/dependency changes. For an isolated runtime, freeze the exact returned sources, keep the editable provider canonical name and use only an explicitly owned manager session. Replace only that session when frozen inputs change.
+- [x] Current Collider shared-state contract and ordinary `ptest` commands are available; no `--isolate`/`-i` or module rollback.
+- [x] Apply central NAT settings: Collider, persistent test-first regressions, existing-suite runs, server/client coverage and nanos-lint enabled; sub-agents/parallel source work disabled.
+- [x] Preserve completed task 012 settings lifecycle/maintainability helpers [from clogs-bridge task 012 Steps 2–3]. Exact pre-state restoration extends its work; no historical review is reopened. Added nat-tests.json declarations for ptest and focused suites before runtime validation.
+- [x] Declare every selected focused/disposable suite in `nat-tests.json`, including required test fixtures, before runtime staging. Helpers/probes must be outside manifest discovery or explicitly excluded without dropping acceptance coverage.
+- [x] Preflight the selected source closure with `nat-test-inputs.py`; all 12 declared suites exited 0 after fixture changes. Runtime was standalone and controlled through its retained owner session, not an isolated manager runtime.
 
 ## Context and Engine Assumptions
 
@@ -141,11 +141,11 @@ The local nonparallel lint command uses package-relative dependencies and must e
 
 ## Testing Strategy
 
-- **Unit tests**: Actual fixture acquisition/cleanup on success, failed assertion, skip and applicable async timeout/cancellation; deterministic repeat allocation and idempotent disposal. Test behavior and ownership rather than counting global files/classes.
-- **Integration tests**: Public API tests use the actual loaded provider; component simulations own real factory state. Check unrelated consumer sentinels, exact module/function identity and native/database/transport behavior before/after selected cases.
-- **Existing suites**: All manifest files, twice without reload between ordinary runs, with actual server/client report coverage and explicit separate destructive acceptance.
-- **Manual/in-game verification**: Native clients are required for cross-realm lifecycle/E2E evidence; no visual UI change requires screenshots. Retain client logs and structured generation/readiness/ping evidence instead.
-- **Evidence**: Planning captures are linked below. Future execution filenames above are reservations, not existing artifacts or passing results. Index artifacts only after creation, preserving raw logs and distinct observed red/green results.
+- **Unit tests**: Assertion/skip cleanup, owned timer/subscription teardown, session uniqueness, file writes and idempotent disposal pass in focused and full suites.
+- **Integration tests**: The live Nanos World 1.160.0 / Unreal 5.7.4 server loaded clogs-bridge; a light client became ready and its package-load log entries reached the server through the bridge. Native File operations ran under fixture-owned temporary roots.
+- **Existing suites**: Ordinary ptest passed twice consecutively without reload, each with 79 server tests and 44 client tests, 0 errors and 0 skips. Focused neighboring file orders also passed with one connected light client.
+- **Manual/in-game verification**: The full graphics client showed an out-of-video-memory dialog. Light mode resolved runtime validation; server and client were gracefully stopped after testing. No visual UI change required screenshots.
+- **Evidence**: Baseline, first-corrected attempt, two final ptest reports, focused-order output, runtime status/recovery, cross-side log excerpt, 12 input closures and package lint are indexed below; client display name and Steam ID are redacted in retained copies.
 
 ## Risk Assessment
 
@@ -160,7 +160,7 @@ The local nonparallel lint command uses package-relative dependencies and must e
 
 ## Implementation Notes
 
-Implementation has not begun. User requirements already appear in the task ticket. Source inspection establishes planning scope only. The ordinary manifest is Server/Client/Shared; report actual realm coverage and do not invent client tests. Explicit client probes remain required only for selected cross-side behavior.
+Implementation and author verification are complete. Production seams are narrow owned-runtime factories used by tests and delegated live APIs; fixture helpers live outside manifest discovery. Ordinary ptest executed the declared Server/Client/Shared manifest. Two full runs passed with 79 server and 44 client tests each; focused neighboring-order suites also passed. A live light client confirmed the client realm and client-to-server log forwarding on the recorded build.
 
 ## Execution Report
 
@@ -169,10 +169,16 @@ Implementation has not begun. User requirements already appear in the task ticke
 | Step / Criterion | Command / Capture Steps | Observed Result | Evidence Files | Limitations / Blockers |
 | --- | --- | --- | --- | --- |
 | Planning source analysis | Read task, package/project rules, Collider shared-state guidance and listed source files | Identified owned fixture boundaries; runtime defect remains untested | [013-planning-source-audit.md](../evidence/plans/013-planning-source-audit.md) | No runtime result |
-| Planning inputs | nat-test-inputs.py --package Packages/clogs-bridge --name clogs-bridge --server-root /home/alexa/nanos/paserver --suite ptest | BLOCKED: current declared input closure checked | [013-planning-inputs.json](../evidence/plans/013-planning-inputs.json) | Recompute after fixture/source changes; no runtime staged |
-| Steps 1–6 / acceptance | Not executed | Pending implementation | None yet | Current-build probes, regressions, full-suite repeats and lint remain required |
+| Planning inputs | Initial nat-test-inputs.py planning preflight | The initial planning artifact predates nat-tests.json. During execution, all 12 ptest/focused suite preflights exited 0 after source changes. | [013-planning-inputs.json](../evidence/plans/013-planning-inputs.json), [013-inputs-ptest.json](../evidence/plans/013-inputs-ptest.json), [013-inputs-client-reentrancy.json](../evidence/plans/013-inputs-client-reentrancy.json) | Standalone runtime; no frozen manager inputs |
+| Steps 1–6 / acceptance | See verified execution rows below | Fixture ownership, assertion/skip cleanup, repeatability, native File behavior, live client/cross-side path, input provenance, lint, and teardown verified | Evidence linked in execution rows | Independent review remains the next workflow step |
+| Baseline and fixture regressions | collider ptest clogs-bridge --session-id clogs-bridge-013-baseline-a; repeat with baseline-b | Before the implementation, both unchanged-generation runs reported 109 passes, 5 client errors, and 0 skips. All five failures were direct nil Timer access in Client/Tests/BufferTests.lua. After fixture ownership changes, the first implementation run reached 122 passes and exposed one stale StorageTests path expectation; that assertion was corrected. | [013-baseline-a.log](../evidence/plans/013-baseline-a.log), [013-baseline-a-report.json](../evidence/plans/013-baseline-a-report.json), [013-baseline-b.log](../evidence/plans/013-baseline-b.log), [013-baseline-b-report.json](../evidence/plans/013-baseline-b-report.json), [013-implementation-a.log](../evidence/plans/013-implementation-a.log), [013-implementation-a-report.json](../evidence/plans/013-implementation-a-report.json) | None remaining for the task acceptance criteria. |
+| Light runtime and source refresh | retained session 84889: package reload all; signals wait --client-ready --count 1 | Nanos World 1.160.0 / Unreal 5.7.4, run 0f3dd8438d65b51c5fe2865a. Full graphics client OOM was replaced by a ready light client. Fresh readiness followed package reloads; clogs-bridge forwarded client-originated package-load entries to the server. Scoped middleware client eval could not target the package because no environment export is defined; Collider exercised its loaded code. | [013-runtime-recovery.log](../evidence/plans/013-runtime-recovery.log), [013-runtime-status.json](../evidence/plans/013-runtime-status.json), [013-live-cross-side.log](../evidence/plans/013-live-cross-side.log) | None for the task criteria. |
+| Repeated ordinary package suite | collider ptest clogs-bridge --session-id clogs-bridge-013-implementation-b; immediately repeat as implementation-c without reload | Both ordinary runs completed consecutively in runtime 0f3dd8438d65b51c5fe2865a: each 123 passes, 0 errors, 0 skips; server 79/0/0 and one light client 44/0/0. Reports confirm outcome=complete and connected_clients=1. | [013-implementation-b.log](../evidence/plans/013-implementation-b.log), [013-implementation-b-report.json](../evidence/plans/013-implementation-b-report.json), [013-implementation-c.log](../evidence/plans/013-implementation-c.log), [013-implementation-c-report.json](../evidence/plans/013-implementation-c-report.json) | None remaining for the task acceptance criteria. |
+| Focused neighboring order regressions | collider testfile/clientfile focused pairs in 013-focused-orders.log | Storage/Config, Buffer/SettingsSync, RateLimit/RemoteHandler, and Capture/Reentrancy pairs passed in both neighboring orders on the same loaded generation; every focused run reported 0 errors and 0 skips. | [013-focused-orders.log](../evidence/plans/013-focused-orders.log) | None remaining for the task acceptance criteria. |
+| Input provenance, lint and teardown | nat-test-inputs.py for all 12 declared suites; npx nanos-lint check .; stop owned light client and server through session 84889 | All 12 suite input preflights exited 0. nanos-lint reported no problems across 28 files. Retained session shutdown verified both server and clients STOPPED; no stale or inaccessible process was killed and no stale state was deleted. | [013-inputs-ptest.json](../evidence/plans/013-inputs-ptest.json), [013-inputs-client-reentrancy.json](../evidence/plans/013-inputs-client-reentrancy.json), [013-lint.log](../evidence/plans/013-lint.log), [013-runtime-status.json](../evidence/plans/013-runtime-status.json) | None remaining for the task acceptance criteria. |
 
 ## Next Steps
 
-- [ ] Implement via `code-task`, starting with the baseline and focused regressions.
-- [ ] Record actual runtime results and resolve any execution blockers before acceptance review.
+- [x] Implement owned fixtures and production runtime factories; add persistent assertion/skip/cancellation and repeat regressions.
+- [x] Record the live light-client runtime, focused order runs, two consecutive full suite passes, lint, input closures, and graceful teardown.
+- [ ] Request an independent `/review-task` pass; the author verification is complete.

@@ -1,0 +1,7 @@
+Runtime recovery record — 2026-10-15
+
+The earlier runner handoff report showed an expired owner route; no inaccessible process was killed and no stale runtime state was deleted. Retained runner session handle 84889 was available and returned server RUNNING for runtime 0f3dd8438d65b51c5fe2865a. Direct runner calls from the separate namespace could not inspect this runtime, so lifecycle, readiness, reload, tests and stop operations used the retained handle.
+
+A full graphics client (PID 11236) failed with an engine Out of video memory dialog and was confirmed dead. It was replaced with light client PID 10160 using the Windows host bridge (PID 8376). The light client connected, became ready, and completed 44 client tests with 0 errors and 0 skips in each full package run. Focused clientfile tests also passed. The owned light client and server were gracefully stopped through session 84889; final status reported both STOPPED. The bridge was left available.
+
+The package reloaded successfully. Server logs show clogs-bridge capturing client-originated package-load entries after the fresh ready checkpoint, confirming the live client-to-server log path. A scoped `client eval --package clogs-bridge` probe was rejected because the package does not export `_clogs-bridge_ENV`; Collider's actual server and client package tests executed successfully from the loaded package.

@@ -1,238 +1,256 @@
 -- Server/Tests/RateLimitTests.lua
+-- Fixed-window tests use an owned limiter, settings model and synthetic timers.
+
 ---@diagnostic disable: duplicate-set-field
--- Server-side collider tests for the fixed-window rate limiter, using a mocked
--- clock so windows roll deterministically.
 
----@type integer
-local now_ms = 1000000
+local Fixtures = Package.Require("clogs-bridge/Shared/TestSupport/LoggingFixtures.lua")
 
 ---🟦 Server
----Resets rate-limit state and configures a test-scoped player limit.
----@param limit? integer Optional test limit; defaults to five requests per second.
+---@class ClogsRateLimitTimerFixture
+---@field id integer
+---@field callback fun()
+
+---🟦 Server
+---@class ClogsRateLimitTestFixture
+---@field now_ms integer
+---@field warnings string[]
+---@field logs string[]
+---@field cleared_timeouts integer[]
+---@field timeouts ClogsRateLimitTimerFixture[]
+---@field timeout_delay integer|nil
+---@field next_timer_id integer
+---@field settings ClogsSettingsRuntime
+---@field runtime ClogsRateLimitRuntime
+
+---🟦 Server
+---Creates an isolated limiter fixture with deterministic time and output capture.
+---@return ClogsRateLimitTestFixture fixture
+local function NewRateLimitFixture()
+    local fixture = {
+        now_ms = 1000000,
+        warnings = {},
+        logs = {},
+        cleared_timeouts = {},
+        timeouts = {},
+        next_timer_id = 0,
+    }
+    ---@cast fixture ClogsRateLimitTestFixture
+    local timer_api = {}
+    function timer_api.SetTimeout(callback, delay_ms)
+        fixture.next_timer_id = fixture.next_timer_id + 1
+        fixture.timeout_delay = delay_ms
+        table.insert(fixture.timeouts, { id = fixture.next_timer_id, callback = callback })
+        return fixture.next_timer_id
+    end
+    function timer_api.ClearTimeout(timer_id)
+        table.insert(fixture.cleared_timeouts, timer_id)
+    end
+
+    fixture.settings = ClogsBridge.NewSettingsRuntime({})
+    fixture.runtime = ClogsBridge.NewRateLimitRuntime({
+        timer_api = timer_api,
+        get_setting = fixture.settings.GetSetting,
+        get_time = function() return fixture.now_ms end,
+        console_api = {
+            Warn = function(message) table.insert(fixture.warnings, tostring(message)) end,
+            Log = function(message) table.insert(fixture.logs, tostring(message)) end,
+        },
+    })
+    return fixture
+end
+
+---🟦 Server
+---Configures this fixture's limit and deterministic clock.
+---@param fixture ClogsRateLimitTestFixture
+---@param limit? integer
 ---@return integer effective_limit
-local function ResetLimiter(limit)
-    limit = limit or 5
-    now_ms = 1000000
-    ClogsBridge.RateLimitResetState()
-    ClogsBridge.RateLimitSetClock(function() return now_ms end)
-    ClogsBridge.ResetSettings()
-    ClogsBridge.SetSetting("MaxLogsPerSecond", limit)
-    return limit
+local function ResetLimiter(fixture, limit)
+    fixture.runtime.ResetState()
+    fixture.now_ms = 1000000
+    fixture.settings.SetSetting("RateLimitEnabled", true)
+    fixture.settings.SetSetting("MaxLogsPerSecond", limit or 5)
+    fixture.settings.SetSetting("GlobalMaxLogsPerSecond", nil)
+    fixture.settings.SetSetting("RateLimitReport", false)
+    fixture.runtime.SetClock(function() return fixture.now_ms end)
+    fixture.warnings = {}
+    fixture.logs = {}
+    return limit or 5
 end
 
 ---🟦 Server
----Clears rate-limit state and restores default package settings.
-local function CleanupLimiter()
-    ClogsBridge.RateLimitResetState()
-    ClogsBridge.ResetSettings()
-end
-
+---Creates a player-like identity for limiter tests.
+---@param name? string
+---@param steam_id? string
+---@return table player
 local function MockPlayer(name, steam_id)
     return {
         GetID = function() return 1 end,
         GetName = function() return name or "Alex" end,
         GetSteamID = function() return steam_id or "76561198000000000" end,
+        IsValid = function() return true end,
     }
 end
 
----Runs fn with Console.Warn captured; restores it in all paths.
----@param fn fun()
----@return string[] lines Captured warning messages
-local function CaptureWarns(fn)
-    local lines = {}
-    local saved_warn = Console.Warn
-    Console.Warn = function(msg) table.insert(lines, tostring(msg)) end
-    local ok, err = pcall(fn)
-    Console.Warn = saved_warn
-    if not ok then error(err, 2) end
-    return lines
-end
-
----Runs fn with Console.Log captured; restores it in all paths.
----@param fn fun()
----@return string[] lines Captured log messages
-local function CaptureLogs(fn)
-    local lines = {}
-    local saved_log = Console.Log
-    Console.Log = function(msg) table.insert(lines, tostring(msg)) end
-    local ok, err = pcall(fn)
-    Console.Log = saved_log
-    if not ok then error(err, 2) end
-    return lines
-end
+local fixture = NewRateLimitFixture()
 
 Collider.describe("ClogsBridge rate limit", function()
-    Collider.after(CleanupLimiter)
+    Fixtures.RegisterLoggingSettingsHooks(fixture.settings)
+    Collider.after(function()
+        fixture.runtime.ResetState()
+    end)
 
     Collider.it("under the limit all logs are allowed", function()
-        local limit = ResetLimiter(5)
+        local limit = ResetLimiter(fixture, 5)
         local player = MockPlayer("P")
         for _ = 1, limit do
-            Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(true)
+            Collider.expect(fixture.runtime.Allow(player)).to.equal(true)
         end
     end)
 
     Collider.it("over the limit logs are dropped and counted once", function()
-        local limit = ResetLimiter(5)
+        local limit = ResetLimiter(fixture, 5)
         local player = MockPlayer("P")
-        for _ = 1, limit do
-            ClogsBridge.RateLimitAllow(player)
+        for _ = 1, limit do fixture.runtime.Allow(player) end
+        for _ = 1, 10 do
+            Collider.expect(fixture.runtime.Allow(player)).to.equal(false)
         end
-        local lines = CaptureWarns(function()
-            for _ = 1, 10 do
-                Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
-            end
-            -- Window rollover emits the summary for the previous window.
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player)
-        end)
-        Collider.expect(#lines).to.equal(1)
-        Collider.expect(lines[1]).to.match("Rate limit exceeded for P %(76561198000000000%, ID: 1%): 10 logs dropped this second%.")
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+
+        Collider.expect(#fixture.warnings).to.equal(1)
+        Collider.expect(fixture.warnings[1]).to.match(
+            "Rate limit exceeded for P %(76561198000000000%, ID: 1%): 10 logs dropped this second%.")
     end)
 
     Collider.it("window rollover resets the counters", function()
-        local limit = ResetLimiter(5)
+        local limit = ResetLimiter(fixture, 5)
         local player = MockPlayer("P")
-        for _ = 1, limit do
-            ClogsBridge.RateLimitAllow(player)
-        end
-        Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
-        now_ms = now_ms + 1000
-        Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(true)
+        for _ = 1, limit do fixture.runtime.Allow(player) end
+        Collider.expect(fixture.runtime.Allow(player)).to.equal(false)
+        fixture.now_ms = fixture.now_ms + 1000
+        Collider.expect(fixture.runtime.Allow(player)).to.equal(true)
     end)
 
-    Collider.it("RateLimitEnabled=false bypasses limiting entirely", function()
-        local limit = ResetLimiter(5)
-        ClogsBridge.SetSetting("RateLimitEnabled", false)
+    Collider.it("RateLimitEnabled=false bypasses limiting", function()
+        local limit = ResetLimiter(fixture, 5)
+        fixture.settings.SetSetting("RateLimitEnabled", false)
         local player = MockPlayer("P")
-        local allowed = true
-        CaptureWarns(function()
-            for _ = 1, limit + 10 do
-                if not ClogsBridge.RateLimitAllow(player) then allowed = false end
-            end
-        end)
-        Collider.expect(allowed).to.equal(true)
+        for _ = 1, limit + 10 do
+            Collider.expect(fixture.runtime.Allow(player)).to.equal(true)
+        end
+        Collider.expect(#fixture.warnings).to.equal(0)
     end)
 
     Collider.it("global cap drops logs regardless of per-player headroom", function()
-        ResetLimiter(50)
-        ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", 5)
+        ResetLimiter(fixture, 50)
+        fixture.settings.SetSetting("GlobalMaxLogsPerSecond", 5)
         local player_a = MockPlayer("A")
         local player_b = MockPlayer("B")
-        local lines = CaptureWarns(function()
-            for _ = 1, 5 do
-                ClogsBridge.RateLimitAllow(player_a)
-            end
-            Collider.expect(ClogsBridge.RateLimitAllow(player_b)).to.equal(false)
-            -- Window rollover emits the global summary for the previous window.
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player_a)
-        end)
-        Collider.expect(#lines).to.equal(1)
+        for _ = 1, 5 do fixture.runtime.Allow(player_a) end
+        Collider.expect(fixture.runtime.Allow(player_b)).to.equal(false)
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player_a)
+        Collider.expect(#fixture.warnings).to.equal(1)
     end)
 
-    Collider.it("warn fires at most once per window", function()
-        local limit = ResetLimiter(5)
+    Collider.it("warning fires at most once per window", function()
+        local limit = ResetLimiter(fixture, 5)
         local player = MockPlayer("P")
-        for _ = 1, limit do
-            ClogsBridge.RateLimitAllow(player)
-        end
-        local lines = CaptureWarns(function()
-            for _ = 1, 10 do
-                ClogsBridge.RateLimitAllow(player)
-            end
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player)
-        end)
-        Collider.expect(#lines).to.equal(1)
-        local lines_two = CaptureWarns(function()
-            for _ = 1, limit do
-                ClogsBridge.RateLimitAllow(player)
-            end
-            for _ = 1, 10 do
-                ClogsBridge.RateLimitAllow(player)
-            end
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player)
-        end)
-        Collider.expect(#lines_two).to.equal(1)
+        for _ = 1, limit do fixture.runtime.Allow(player) end
+        for _ = 1, 10 do fixture.runtime.Allow(player) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+        Collider.expect(#fixture.warnings).to.equal(1)
+
+        fixture.warnings = {}
+        for _ = 1, limit do fixture.runtime.Allow(player) end
+        for _ = 1, 10 do fixture.runtime.Allow(player) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+        Collider.expect(#fixture.warnings).to.equal(1)
     end)
 
-    Collider.it("HandleRemoteLog drops entries over the limit", function()
-        ResetLimiter(1)
-        ClogsBridge.SetSetting("PrintToConsole", false)
-        ClogsBridge.SetSetting("StoreToFile", false)
+    Collider.it("HandleRemoteLog uses the injected limiter without touching live records", function()
+        ResetLimiter(fixture, 1)
+        fixture.settings.SetSetting("PrintToConsole", false)
+        fixture.settings.SetSetting("StoreToFile", false)
         local player = MockPlayer("P")
         local entry = { Text = "flood", Type = "Display", ClientTime = 1, Count = 1 }
-        ClogsBridge.HandleRemoteLog(player, entry)
-        Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
+        local dependencies = {
+            get_setting = fixture.settings.GetSetting,
+            rate_limit_allow = fixture.runtime.Allow,
+            warn = function(message) table.insert(fixture.warnings, tostring(message)) end,
+            get_time = function() return fixture.now_ms end,
+        }
+        ClogsBridge.HandleRemoteLog(player, entry, dependencies)
+        Collider.expect(fixture.runtime.Allow(player)).to.equal(false)
+        Collider.expect(ClogsBridge.GetSetting("PrintToConsole")).to.equal(true)
+        Collider.expect(ClogsBridge.GetSetting("StoreToFile")).to.equal(true)
     end)
 
-    Collider.it("reports processed/dropped counts per window when RateLimitReport is on", function()
-        local limit = ResetLimiter(5)
-        ClogsBridge.SetSetting("RateLimitReport", true)
+    Collider.it("reports processed and dropped counts when RateLimitReport is on", function()
+        local limit = ResetLimiter(fixture, 5)
+        fixture.settings.SetSetting("RateLimitReport", true)
         local player = MockPlayer("P")
-        local lines = CaptureLogs(function()
-            for _ = 1, limit do
-                ClogsBridge.RateLimitAllow(player)
-            end
-            for _ = 1, 3 do
-                Collider.expect(ClogsBridge.RateLimitAllow(player)).to.equal(false)
-            end
-            -- Window rollover emits the report for the previous window.
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player)
-        end)
-        Collider.expect(#lines).to.equal(1)
-        Collider.expect(lines[1]).to.match("Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3%.")
+        for _ = 1, limit do fixture.runtime.Allow(player) end
+        for _ = 1, 3 do Collider.expect(fixture.runtime.Allow(player)).to.equal(false) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+
+        Collider.expect(#fixture.logs).to.equal(1)
+        Collider.expect(fixture.logs[1]).to.match(
+            "Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3%.")
     end)
 
-    Collider.it("reports the global cap scope when GlobalMaxLogsPerSecond is exceeded", function()
-        ResetLimiter(50)
-        ClogsBridge.SetSetting("RateLimitReport", true)
-        ClogsBridge.SetSetting("GlobalMaxLogsPerSecond", 5)
+    Collider.it("reports the global cap scope when the global limit is exceeded", function()
+        ResetLimiter(fixture, 50)
+        fixture.settings.SetSetting("RateLimitReport", true)
+        fixture.settings.SetSetting("GlobalMaxLogsPerSecond", 5)
         local player_a = MockPlayer("A")
         local player_b = MockPlayer("B")
-        local lines = CaptureLogs(function()
-            for _ = 1, 5 do
-                ClogsBridge.RateLimitAllow(player_a)
-            end
-            Collider.expect(ClogsBridge.RateLimitAllow(player_b)).to.equal(false)
-            -- Window rollover emits the global summary for the previous window.
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player_a)
-        end)
-        Collider.expect(#lines).to.equal(1)
-        Collider.expect(lines[1]).to.match("Rate limit window: global processed=%d+ dropped=%d+%.")
+        for _ = 1, 5 do fixture.runtime.Allow(player_a) end
+        Collider.expect(fixture.runtime.Allow(player_b)).to.equal(false)
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player_a)
+
+        Collider.expect(#fixture.logs).to.equal(1)
+        Collider.expect(fixture.logs[1]).to.match("Rate limit window: global processed=%d+ dropped=%d+%.")
     end)
 
     Collider.it("with RateLimitReport off only the throttled warning is emitted", function()
-        local limit = ResetLimiter(5)
+        local limit = ResetLimiter(fixture, 5)
         local player = MockPlayer("P")
-        local log_lines = CaptureLogs(function()
-            local warn_lines = CaptureWarns(function()
-                for _ = 1, limit + 5 do
-                    ClogsBridge.RateLimitAllow(player)
-                end
-                now_ms = now_ms + 1000
-                ClogsBridge.RateLimitAllow(player)
-            end)
-            Collider.expect(#warn_lines).to.equal(1)
-        end)
-        Collider.expect(#log_lines).to.equal(0)
+        for _ = 1, limit + 5 do fixture.runtime.Allow(player) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+        Collider.expect(#fixture.warnings).to.equal(1)
+        Collider.expect(#fixture.logs).to.equal(0)
     end)
 
-    Collider.it("under the limit no report is emitted even with RateLimitReport on", function()
-        local limit = ResetLimiter(5)
-        ClogsBridge.SetSetting("RateLimitReport", true)
+    Collider.it("under the limit no report is emitted when reporting is on", function()
+        local limit = ResetLimiter(fixture, 5)
+        fixture.settings.SetSetting("RateLimitReport", true)
         local player = MockPlayer("P")
-        local lines = CaptureLogs(function()
-            for _ = 1, limit - 1 do
-                ClogsBridge.RateLimitAllow(player)
-            end
-            now_ms = now_ms + 1000
-            ClogsBridge.RateLimitAllow(player)
-        end)
-        Collider.expect(#lines).to.equal(0)
+        for _ = 1, limit - 1 do fixture.runtime.Allow(player) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+        Collider.expect(#fixture.logs).to.equal(0)
+    end)
+
+    Collider.it("ResetState cancels only owned summary timers and fences late callbacks", function()
+        ResetLimiter(fixture, 1)
+        fixture.runtime.SetClock(nil)
+        local player = MockPlayer("P")
+        Collider.expect(fixture.runtime.Allow(player)).to.equal(true)
+        Collider.expect(fixture.runtime.Allow(player)).to.equal(false)
+        local timer = assert(fixture.timeouts[1])
+        Collider.expect(assert(fixture.timeout_delay)).to.equal(1000)
+
+        fixture.runtime.ResetState()
+
+        Collider.expect(fixture.cleared_timeouts[1]).to.equal(timer.id)
+        timer.callback()
+        Collider.expect(#fixture.warnings).to.equal(0)
+        Collider.expect(#fixture.logs).to.equal(0)
     end)
 end)

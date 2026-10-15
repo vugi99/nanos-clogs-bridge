@@ -1,0 +1,48 @@
+{
+  "client_actors": [
+    {
+      "diagnostics_status": {
+        "dropped": 0,
+        "reported_errors": 0,
+        "retained": 0,
+        "state": "complete"
+      },
+      "errors": 0,
+      "id": 2,
+      "passes": 44,
+      "session_id": "clogs-bridge-013-implementation-b",
+      "skips": 0,
+      "status": "reported"
+    }
+  ],
+  "client_errors": 0,
+  "client_passes": 44,
+  "client_skips": 0,
+  "clients": {
+    "2": {
+      "errors": 0,
+      "partial": false,
+      "passes": 44,
+      "skips": 0
+    }
+  },
+  "connected_clients": 1,
+  "diagnostics_status": {
+    "dropped": 0,
+    "reported_errors": 0,
+    "retained": 0,
+    "state": "complete"
+  },
+  "errors": 0,
+  "failure_details": [],
+  "failure_diagnostics": [],
+  "outcome": "complete",
+  "passes": 79,
+  "server_errors": 0,
+  "session_id": "clogs-bridge-013-implementation-b",
+  "skips": 0,
+  "timestamp": "2026-10-15 01:48:30",
+  "total_errors": 0,
+  "total_passes": 123,
+  "total_skips": 0
+}

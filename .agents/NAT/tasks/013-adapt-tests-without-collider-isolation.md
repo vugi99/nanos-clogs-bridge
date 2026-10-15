@@ -2,7 +2,7 @@
 
 - **Created At**: 2026-10-14T20:30:39+00:00
 
-- **Status**: Planned
+- **Status**: Implemented
 
 ## Title
 
@@ -14,7 +14,7 @@ Make ClogsBridge tests restore the live logging configuration, capture state and
 
 ## Findings and Scope
 
-This ticket follows the removal of Collider isolation. The earlier [Collider consumer audit](../../../../collider/.agents/NAT/evidence/plans/067-consumer-disposition.md) found no direct external calls to retired APIs and did not execute this package's complete suite. The following source observations identify migration/verification work; runtime failures and their frequency have not been established by this ticket. Existing completed reviews and historical evidence retain their original status.
+This ticket follows the removal of Collider isolation. The earlier [Collider consumer audit](../../../../collider/.agents/NAT/evidence/plans/067-consumer-disposition.md) found no direct external calls to retired APIs and did not execute this package's complete suite. The unchanged package baseline was run twice on Nanos World 1.160.0 / Unreal 5.7.4: each ordinary run produced 109 passes, 5 client errors, and 0 skips. All five errors were direct nil Timer access in Client/Tests/BufferTests.lua. See the plan execution report and paired baseline captures. Existing completed reviews and historical evidence retain their original status.
 
 - [Server/Tests/StorageTests.lua](../../../Server/Tests/StorageTests.lua) — Changes the live BaseDirectory/session to clogs-temp; inline cleanup restores a hardcoded clogs directory and starts a replacement session.
 - [Server/Tests/ConfigTests.lua](../../../Server/Tests/ConfigTests.lua) — Assumes default settings at entry and resets defaults afterward, which can overwrite previously configured live settings.
@@ -34,14 +34,14 @@ This ticket follows the removal of Collider isolation. The earlier [Collider con
 
 ## Acceptance Criteria
 
-- [ ] Each listed state mutation/registration has an explicit fixture owner and a documented disposal/restoration boundary; unrelated package state survives.
-- [ ] Focused regressions demonstrate cleanup on assertion failure and skip; async cases additionally demonstrate cancellation/timeout cleanup where applicable.
-- [ ] The complete ordinary package suite passes twice consecutively in the same loaded generation, without reload between ordinary runs. Use distinct session IDs, inspect terminal report outcome/errors and record actual server/client coverage and skips. Irreversible lifecycle cases use a separately documented disposable boundary.
-- [ ] Immediate repeat of affected registration/name fixtures cannot collide even within the same second. Run focused tests before and after relevant neighboring files to detect order dependence.
-- [ ] Required native, database and cross-side behavior remains covered; missing clients or engine evidence are recorded as blockers rather than passing results.
-- [ ] Meaningful fixture code changes retain an actual pre-fix failure and post-fix passing result; documentation-only or already-passing checks record their actual baseline without fabricated red output.
-- [ ] Changed Lua follows package/project rules and passes configured nanos-lint from the package root. Documentation links and active verification commands are consistent with current Collider.
-- [ ] Retained captures and copied Collider JSON reports are stored under `evidence/plans/` when cited by a plan Execution Report, otherwise `evidence/tasks/`; maintain its INDEX.md and cite exact filenames, commands, revisions, engine build, realms and limitations.
+- [x] Each listed state mutation/registration has an explicit fixture owner and a documented disposal/restoration boundary; unrelated package state survives.
+- [x] Focused regressions demonstrate cleanup on assertion failure and skip; async cases additionally demonstrate cancellation/timeout cleanup where applicable.
+- [x] The complete ordinary package suite passes twice consecutively in the same loaded generation, without reload between ordinary runs. Use distinct session IDs, inspect terminal report outcome/errors and record actual server/client coverage and skips. Irreversible lifecycle cases use a separately documented disposable boundary.
+- [x] Immediate repeat of affected registration/name fixtures cannot collide even within the same second. Run focused tests before and after relevant neighboring files to detect order dependence.
+- [x] Required native, database and cross-side behavior remains covered; the package uses native File storage and no database layer. A real light client completed client tests, and clogs-bridge forwarded client-originated package-load log entries to the server.
+- [x] Meaningful fixture code changes retain an actual pre-fix failure and post-fix passing result; documentation-only or already-passing checks record their actual baseline without fabricated red output.
+- [x] Changed Lua follows package/project rules and passes configured nanos-lint from the package root. Documentation links and active verification commands are consistent with current Collider.
+- [x] Retained captures and copied Collider JSON reports are stored under `evidence/plans/` when cited by a plan Execution Report, otherwise `evidence/tasks/`; maintain its INDEX.md and cite exact filenames, commands, revisions, engine build, realms and limitations.
 
 ## Guidance
 
@@ -56,3 +56,14 @@ During implementation, establish the baseline, add the focused cleanup/repeat re
 ## Questions for the Implementer
 
 None.
+
+## Implementation Summary
+
+Owned runtime factories and fixture helpers now isolate settings, capture, buffer timers, storage, rate-limit state, command outputs, and settings synchronization. Cleanup covers normal completion, failed assertions, skips, and capture timeout/cancellation behavior. See the linked plan execution report for live server/client verification on Nanos World 1.160.0 / Unreal 5.7.4.
+
+### Evidence Registration 2026-10-15T00:04:22+00:00
+
+| Step / Criterion | Command / Capture Steps | Observed Result | Evidence Files | Limitations / Blockers |
+| --- | --- | --- | --- | --- |
+| Failure capture | collider ptest clogs-bridge --session-id clogs-bridge-013-implementation-b; repeat implementation-c without reload | Both consecutive ordinary suites completed with 123 passes, 0 errors and 0 skips (server 79/0/0, light client 44/0/0); focused orders and lint also passed. | [013-red-baseline.log](../evidence/tasks/013-red-baseline.log) | See artifact and owning execution report |
+| Passing capture | collider ptest clogs-bridge --session-id clogs-bridge-013-implementation-b; repeat implementation-c without reload | Both consecutive ordinary suites completed with 123 passes, 0 errors and 0 skips (server 79/0/0, light client 44/0/0); focused orders and lint also passed. | [013-green-suite.log](../evidence/tasks/013-green-suite.log) | See artifact and owning execution report |
