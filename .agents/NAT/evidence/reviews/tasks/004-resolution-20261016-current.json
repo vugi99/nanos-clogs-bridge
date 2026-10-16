@@ -1,0 +1,321 @@
+{
+  "id": "6e977875cc5f41c585bd88785a6da5e8",
+  "workspace_id": "resolutions-20261016-clogs",
+  "state": "running",
+  "created_at": 1792179427.116786,
+  "updated_at": 1792179493.0724695,
+  "expires_at": 1792186693.0620105,
+  "config_source": "/home/alexa/nanos/paserver/.nat-runtimes/resolutions-20261016/clogs-Config.toml",
+  "sources": {
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/resolutions-20261016/clogs-bridge",
+      "mode": "editable",
+      "revision": "8103f65a39a3cb00aa951fdf5f1d608af676dca9",
+      "version": "0.1.0",
+      "content": "27b4dcf74df8836f273ee9d45a01f482fca3c413e8ee50341e3f02026a34af0a"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/Packages/middleware",
+      "mode": "snapshot",
+      "revision": "60c88e398a9f9b3ab095c5fb5a2917631c2d826a",
+      "version": "0.1.0",
+      "content": "38502e8c9fde6cd79b5652af7cb7e72e782064d1649006e87f245cbc9d7fa3f4"
+    },
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot",
+      "revision": "a8680c06a58c233e4f60af0bcad48ec50b050e66",
+      "version": "0.1.0",
+      "content": "97ebf7ab968d734dd23d5f7d5f52af853c2424e6714674ff8ee068f0c181c257"
+    }
+  },
+  "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8",
+  "server": {
+    "request_ids": true,
+    "installation": {
+      "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/NanosWorldServer",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792179433.235295,
+      "identity": {
+        "inode": 325303,
+        "size": 32215984,
+        "mtime_ns": 1792155129462818956,
+        "ctime_ns": 1792179427174113009
+      }
+    },
+    "kind": "server",
+    "platform": "linux",
+    "pid": 12,
+    "identity": "20d18a9f-198f-43d1-9f51-79b7eec51ab7:3975434",
+    "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/.runtime",
+    "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8",
+    "run_id": "6768c14d3b22592512819519",
+    "transport": "unix",
+    "log": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/.runtime/server-6768c14d3b22592512819519.log",
+    "offline": true,
+    "timeout": 0,
+    "port": 18000,
+    "owner": {
+      "launcher_pid": 2,
+      "pid_namespace": "pid:[4026532223]",
+      "network_namespace": "net:[4026531833]",
+      "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+    },
+    "spawn_time": 1792179433.402219,
+    "max_memory_mb": 1024,
+    "memory_cgroup_root": null,
+    "require_cgroup": false,
+    "memory_diagnostic": null,
+    "memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 99581952,
+      "backend": "rss-watchdog",
+      "run_id": "6768c14d3b22592512819519",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "host": {
+      "kind": "server_host",
+      "platform": "linux",
+      "pid": 10,
+      "identity": "20d18a9f-198f-43d1-9f51-79b7eec51ab7:3975429",
+      "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/.runtime",
+      "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8",
+      "owner": {
+        "launcher_pid": 2,
+        "pid_namespace": "pid:[4026532223]",
+        "network_namespace": "net:[4026531833]",
+        "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+      },
+      "run_id": "6768c14d3b22592512819519",
+      "process_group": 10
+    }
+  },
+  "clients": [
+    {
+      "kind": "client",
+      "owner": {
+        "launcher_pid": 2,
+        "pid_namespace": "pid:[4026532223]",
+        "network_namespace": "net:[4026531833]",
+        "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+      },
+      "platform": "windows",
+      "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/.runtime",
+      "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8",
+      "run_id": "5f85a533a06cd2cefc2afa45",
+      "ownership_uncertain": false,
+      "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+      "timeout": 0,
+      "spawn_time": 1792179455.8584685,
+      "light": true,
+      "windows_host_dir": "/home/alexa/nanos/paserver/.logs/windows-host",
+      "server_run_id": "6768c14d3b22592512819519",
+      "installation_preflight": {
+        "server": {
+          "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/NanosWorldServer",
+          "status": "known",
+          "version": "1.160.1",
+          "source": "engine_build_literal",
+          "checked_at": 1792179453.4305189,
+          "identity": {
+            "inode": 325303,
+            "size": 32215984,
+            "mtime_ns": 1792155129462818956,
+            "ctime_ns": 1792179427174113009
+          }
+        },
+        "client": {
+          "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+          "status": "known",
+          "version": "1.160.1",
+          "source": "engine_build_literal",
+          "checked_at": 1792179453.6475532,
+          "identity": {
+            "inode": 5910974511203653,
+            "size": 182309888,
+            "mtime_ns": 1792152380904626400,
+            "ctime_ns": 1792152385116635000
+          },
+          "launcher": {
+            "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+            "status": "unknown",
+            "version": null,
+            "source": "engine_build_literal",
+            "checked_at": 1792179455.7653506,
+            "identity": {
+              "inode": 1970324837049646,
+              "size": 286208,
+              "mtime_ns": 1775130560776077800,
+              "ctime_ns": 1791974598342602300
+            },
+            "detail": "Unrecognized or ambiguous engine build metadata"
+          }
+        },
+        "status": "compatible",
+        "policy": "allow_unknown",
+        "comparison": "conservative_exact_engine_build",
+        "allowed": true
+      },
+      "pid": 14840,
+      "launcher": {
+        "name": "NanosWorld.exe",
+        "identity": "2026-10-16T19:37:35.9785690Z",
+        "pid": 21216,
+        "parent": 13088,
+        "rss_bytes": 6889472,
+        "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe"
+      },
+      "processes": [
+        {
+          "name": "NanosWorld.exe",
+          "identity": "2026-10-16T19:37:35.9785690Z",
+          "pid": 21216,
+          "parent": 13088,
+          "rss_bytes": 6889472,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "NanosWorld-Win64-Shipping.exe",
+          "identity": "2026-10-16T19:37:36.0132930Z",
+          "pid": 14840,
+          "parent": 21216,
+          "rss_bytes": 445857792,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "conhost.exe",
+          "identity": "2026-10-16T19:37:39.4524110Z",
+          "pid": 12268,
+          "parent": 14840,
+          "rss_bytes": 13856768,
+          "executable": "C:\\windows\\system32\\conhost.exe",
+          "parent_identity": "2026-10-16T19:37:36.0132930Z",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-16T19:37:55.1207120Z",
+          "pid": 5832,
+          "parent": 14840,
+          "rss_bytes": 2048000,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-16T19:37:36.0132930Z",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-16T19:37:55.1336770Z",
+          "pid": 17808,
+          "parent": 14840,
+          "rss_bytes": 2048000,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-16T19:37:36.0132930Z",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-16T19:37:55.3867070Z",
+          "pid": 13640,
+          "parent": 14840,
+          "rss_bytes": 15597568,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-16T19:37:36.0132930Z",
+          "verified_at": 1792179489.780821
+        },
+        {
+          "name": "crashpad_handler.exe",
+          "identity": "2026-10-16T19:37:59.3649270Z",
+          "pid": 21620,
+          "parent": 14840,
+          "rss_bytes": 33742848,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Plugins\\Sentry\\Binaries\\Win64\\crashpad_handler.exe",
+          "parent_identity": "2026-10-16T19:37:36.0132930Z",
+          "verified_at": 1792179489.780821
+        }
+      ],
+      "identity": "2026-10-16T19:37:36.0132930Z",
+      "verified_tree": true,
+      "tree_uncertain": false
+    }
+  ],
+  "client_reservations": 0,
+  "offline": true,
+  "max_memory_mb": 1024,
+  "runtime_status": {
+    "checked_at": 1792179491.9554229,
+    "server": {
+      "pid": 12,
+      "run_id": "6768c14d3b22592512819519",
+      "status": "alive"
+    },
+    "clients": [
+      {
+        "pid": 14840,
+        "run_id": "5f85a533a06cd2cefc2afa45",
+        "status": "alive"
+      }
+    ],
+    "client_reservations": 0,
+    "port_bindings": {
+      "game": {
+        "bind_available": false
+      },
+      "query": {
+        "bind_available": false
+      }
+    }
+  },
+  "client_preflight": {
+    "server": {
+      "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/NanosWorldServer",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792179447.5304198,
+      "identity": {
+        "inode": 325303,
+        "size": 32215984,
+        "mtime_ns": 1792155129462818956,
+        "ctime_ns": 1792179427174113009
+      }
+    },
+    "client": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792179447.7533128,
+      "identity": {
+        "inode": 5910974511203653,
+        "size": 182309888,
+        "mtime_ns": 1792152380904626400,
+        "ctime_ns": 1792152385116635000
+      },
+      "launcher": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+        "status": "unknown",
+        "version": null,
+        "source": "engine_build_literal",
+        "checked_at": 1792179450.1630309,
+        "identity": {
+          "inode": 1970324837049646,
+          "size": 286208,
+          "mtime_ns": 1775130560776077800,
+          "ctime_ns": 1791974598342602300
+        },
+        "detail": "Unrecognized or ambiguous engine build metadata"
+      }
+    },
+    "status": "compatible",
+    "policy": "allow_unknown",
+    "comparison": "conservative_exact_engine_build",
+    "allowed": true
+  },
+  "client_reservation_light": true
+}

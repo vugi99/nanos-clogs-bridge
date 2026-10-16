@@ -1,12 +1,12 @@
 # Task Review 004: Adapt Logging Fixtures to Shared State
 
-- **Issues Left**: 2
+- **Issues Left**: 0
 
 - **Issues Found**: 2
 
 - **Task**: [013](../../tasks/013-adapt-tests-without-collider-isolation.md)
 
-- **Status**: Awaiting Resolution
+- **Status**: Done
 
 ## Task Reference
 
@@ -95,3 +95,31 @@ Both findings are **Fixed, verification pending** independent verification. Corr
 - Suites were executed after a source reload of the corrected revision; no further source changes were made between the final captures.
 - Manual in-game verification is not required for these findings; both are covered by automated regressions and live client round trips.
 - Limitation: the engine's own remote dispatch table is not observable from Lua, so the production path for extra-argument requests is demonstrated by the live client probes rather than by a unit test; the unit regressions exercise the same factory the registration uses. Log captures retain the connected test client's identity, as in the original review captures; copied JSON reports redact it.
+
+## Resolution Verification
+
+- **Verified At**: 2026-10-16
+- **Implementation inspected**: `8103f65`, isolated branch `nat/resolutions-20261016/004-verify`.
+- **Reviewer independence**: Fresh user-started review session; did not author these fixes.
+- **Current review state**: Done; Issues Found: 2 (unchanged); Issues Left: 0.
+- **Evidence exceptions**: None.
+
+| Original report + finding ID | Verdict | Fix / current source | Verification evidence | Remaining work / accepted exception |
+| --- | --- | --- | --- | --- |
+| This report / R001 | Verified | Server/Index.lua binds dependencies in NewRemoteLogHandler; client adapter also excludes fixture parameters. Inspected actual registrations and persistent validation/limiter boundary regressions. | [Real remote probes](../../evidence/reviews/tasks/004-resolution-20261016-remote-boundary.json), [runtime](../../evidence/reviews/tasks/004-resolution-20261016-runtime.log.gz), [full suite](../../evidence/reviews/tasks/004-resolution-20261016-resolution004-e-20261016.json). Three extra table/scalar/mixed requests print RESOLUTION004_EXTRA_* through production with no callback exceptions; limiter regressions pass. | None. |
+| This report / R002 | Verified | Pure filtering inputs and exact live snapshots replace default-state assumptions. Inspected fixture restoration after normal, assertion and skip exits. | [Disabled run E](../../evidence/reviews/tasks/004-resolution-20261016-resolution004-e-20261016.json), [immediate repeat F](../../evidence/reviews/tasks/004-resolution-20261016-resolution004-f-20261016.json), [server preservation](../../evidence/reviews/tasks/004-resolution-20261016-after-suite-server.json), [client preservation](../../evidence/reviews/tasks/004-resolution-20261016-after-suite-client.json). Both runs: Server 83/0/0, Client 46/0/0, complete; both realms remain Enabled=false afterwards. | None. |
+
+### Task Acceptance and Closure
+
+| Task / criterion | Current verdict | Evidence / exception decision | Needed verification |
+| --- | --- | --- | --- |
+| Task 013 / C01, C02, C03 | Verified | Disabled E/F captures above; persistent exact restoration, assertion and skip tests pass twice with one terminal reported client and no reload. | None. |
+| Task 013 / C04, C05 | Verified | E/F immediate repeats; retained [focused orders](../../evidence/plans/013-focused-orders.log); native File cases pass; actual remote boundary probes preserve authority. | None. |
+| Task 013 / C06 | Verified | Retained [baseline](../../evidence/plans/013-baseline-a-report.json), [R001 red](../../evidence/reviews/tasks/004-R001-boundary-red.log), [R002 red](../../evidence/reviews/tasks/004-R002-prefix-disabled.json), and current passing E/F reports. | None. |
+| Task 013 / C07, C08 | Verified | [Independent lint](../../evidence/reviews/tasks/004-resolution-20261016-lint.json): 28 files clean; [inputs](../../evidence/reviews/tasks/004-resolution-20261016-inputs.json), [source closure](../../evidence/reviews/tasks/004-resolution-20261016-create.json), indexed exact captures. | None. |
+
+### Execution Limits and Reconciled Records
+
+Nanos World 1.160.1, isolated Linux offline server, one actual Windows light client, managed handle `6e977875cc5f41c585bd88785a6da5e8`. Initial 20-second client startup wait timed out, but that same owned client subsequently became ready and answered nonce-bound round trips; no duplicate launch. Run A is explicitly server-only (83 passes); B and C–F have terminal client reports (129 total passes each). No source changes or reload occurred between suites. Initial preservation snippets used a nonexistent Package.GetPackageExported API and then an unavailable package environment export; these diagnostic failures are retained, and corrected direct-global snippets independently return false on both realms after E/F. Operator state was restored with clogs start. Manager process-to-player attribution remains unavailable; these results prove observed connected-client behavior, not process attribution.
+
+Original reviews 001–003 are Done and do not block task 013. Review 004, task 013 and its explicitly linked plan are reconciled to Done; historical assessments above remain unchanged.

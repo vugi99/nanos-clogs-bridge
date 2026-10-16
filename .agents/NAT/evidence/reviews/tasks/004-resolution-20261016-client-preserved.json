@@ -1,0 +1,91 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 95663
+  },
+  "output": "2026-10-16 21:38:48    INFO  CONSOLE: 'middleware_command 7b226964223a223362383232623936613339383433623363306638613739363535333563316630222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b226c6f63616c20653d5061636b6167652e4765745061636b6167654578706f72746564285c22636c6f67732d6272696467655c22293b207072696e74285c225245534f4c5554494f4e3030345f434c49454e545f454e41424c45445c222c652e436c6f67734272696467652e47657453657474696e67285c22456e61626c65645c2229293b2072657475726e20652e436c6f67734272696467652e47657453657474696e67285c22456e61626c65645c2229225d7d'.\n2026-10-16 21:38:48  SCRIPT  [middleware] COMMAND_BEGIN 3b822b96a39843b3c0f8a7965535c1f0 client_lua_run\n2026-10-16 21:38:48   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):\n  [Origin: command, Severity: ScriptingError, Seq: 1, Captured: 1792179528364 ms (client), Sent: 1792179528364 ms (client), Received: 1792179528390 ms (server)]\n  [Context: command=client_lua_run, execution_id=3b822b96a39843b3c0f8a7965535c1f0]\nRuntime Error: [string \"client_lua\"]:1: attempt to call a nil value (field 'GetPackageExported')\nstack traceback:\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:747: in function <[string \"middleware/Shared/Diagnostics.lua\"]:746>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:746: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:118: in function <[string \"middleware/Client/Commands.lua\"]:110>\n\t- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'\n\t- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'\n\t- [3] [middleware/Server/Diagnostics.lua]:440: in function <[string \"middleware/Server/Diagnostics.lua\"]:420>\n2026-10-16 21:38:48  SCRIPT  [middleware] ClientLuaResult 3b822b96a39843b3c0f8a7965535c1f0 player=1 ok=false {\"output\":\"Runtime Error: [string \\\"client_lua\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\\nstack traceback:\\n\\t[string \\\"client_lua\\\"]:1: in upvalue 'chunk'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:747: in function <[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746: in field 'EvalSnippet'\\n\\t[string \\\"middleware/Client/Commands.lua\\\"]:118: in function <[string \\\"middleware/Client/Commands.lua\\\"]:110>\"}\n2026-10-16 21:38:48  SCRIPT  [middleware] COMMAND_END 3b822b96a39843b3c0f8a7965535c1f0 {\"clients\":[{\"code\":\"LUA_RUNTIME_ERROR\",\"ok\":false,\"output\":\"Runtime Error: [string \\\"client_lua\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\\nstack traceback:\\n\\t[string \\\"client_lua\\\"]:1: in upvalue 'chunk'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:747: in function <[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746: in field 'EvalSnippet'\\n\\t[string \\\"middleware/Client/Commands.lua\\\"]:118: in function <[string \\\"middleware/Client/Commands.lua\\\"]:110>\",\"player\":1}],\"code\":\"LUA_RUNTIME_ERROR\",\"command\":\"client_lua_run\",\"error\":\"Runtime Error: [string \\\"client_lua\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\\nstack traceback:\\n\\t[string \\\"client_lua\\\"]:1: in upvalue 'chunk'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:747: in function <[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746: in field 'EvalSnippet'\\n\\t[string \\\"middleware/Client/Commands.lua\\\"]:118: in function <[string \\\"middleware/Client/Commands.lua\\\"]:110>\",\"id\":\"3b822b96a39843b3c0f8a7965535c1f0\",\"ok\":false,\"output\":\"\",\"status\":\"failed\",\"truncated\":false}\n\nClient diagnostic snapshot: {\"readiness_health\": {\"server_started\": true, \"steam_connected\": true, \"server_ready\": true, \"clients_connected\": 1, \"clients_ready\": 1, \"connections_total\": 1, \"client_ready_events\": 1, \"disconnections_total\": 0, \"client_disconnected\": false, \"clients_connected_current\": 1, \"connected_players\": [\"Voltaism\"], \"ready_players\": [\"Voltaism\"], \"ready_player_ids\": [1], \"process_status\": \"alive\", \"server_memory\": {\"limit_mb\": 1024, \"rss_bytes\": 100495360, \"backend\": \"rss-watchdog\", \"run_id\": \"6768c14d3b22592512819519\", \"unlimited\": false, \"cgroup_bytes\": null, \"cgroup_peak_bytes\": null}, \"server_memory_failure\": null, \"client_connection_errors\": [], \"client_errors\": []}, \"recent_diagnostics\": [\"2026-10-16 21:38:19  SCRIPT  [middleware] ClientLuaResult d0ae00fc2e1cb9aa2ede72cd53881ddd player=1 ok=true {\\\"output\\\":\\\"OK (No return value)\\\"}\", \"2026-10-16 21:38:47  SCRIPT  [middleware] ClientLuaResult a46305625957518a1fa897063b75503e player=1 ok=true {\\\"output\\\":\\\"OK (No return value)\\\"}\", \"2026-10-16 21:38:48   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string \\\"lua_run\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\", \"g \\\\\\\"middleware/Server/Diagnostics.lua\\\\\\\"]:10: in upvalue 'EvalLuaSnippet'\\\\n\\\\t[string \\\\\\\"middleware/Server/Diagnostics.lua\\\\\\\"]:39: in local 'handler'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Commands.lua\\\\\\\"]:131: in function <[string \\\\\\\"middleware/Shared/Commands.lua\\\\\\\"]:121>\\\\n\\\\t[C]: in function 'xpcall'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Commands.lua\\\\\\\"]:133: in field 'RunCommand'\\\\n\\\\t[string \\\\\\\"middleware/Server/Commands.lua\\\\\\\"]:40: in function <[string \\\\\\\"middleware/Server/Commands.lua\\\\\\\"]:21>\\\",\\\"status\\\":\\\"failed\\\",\\\"truncated\\\":false}\", \"2026-10-16 21:38:48   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):\", \"t\\\":\\\"Runtime Error: [string \\\\\\\"client_lua\\\\\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\\\\nstack traceback:\\\\n\\\\t[string \\\\\\\"client_lua\\\\\\\"]:1: in upvalue 'chunk'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:747: in function <[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:746>\\\\n\\\\t[C]: in function 'xpcall'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:746: in field 'EvalSnippet'\\\\n\\\\t[string \\\\\\\"middleware/Client/Commands.lua\\\\\\\"]:118: in function <[string \\\\\\\"middleware/Client/Commands.lua\\\\\\\"]:110>\\\"}\", \"d')\\\\nstack traceback:\\\\n\\\\t[string \\\\\\\"client_lua\\\\\\\"]:1: in upvalue 'chunk'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:747: in function <[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:746>\\\\n\\\\t[C]: in function 'xpcall'\\\\n\\\\t[string \\\\\\\"middleware/Shared/Diagnostics.lua\\\\\\\"]:746: in field 'EvalSnippet'\\\\n\\\\t[string \\\\\\\"middleware/Client/Commands.lua\\\\\\\"]:118: in function <[string \\\\\\\"middleware/Client/Commands.lua\\\\\\\"]:110>\\\",\\\"id\\\":\\\"3b822b96a39843b3c0f8a7965535c1f0\\\",\\\"ok\\\":false,\\\"output\\\":\\\"\\\",\\\"status\\\":\\\"failed\\\",\\\"truncated\\\":false}\"], \"recent_heartbeats\": [\"2026-10-16 21:38:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\", \"2026-10-16 21:38:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\", \"2026-10-16 21:38:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\", \"2026-10-16 21:38:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\", \"2026-10-16 21:38:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5\", \"2026-10-16 21:38:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\", \"2026-10-16 21:38:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4\"]}",
+  "status": "failed",
+  "report": {
+    "clients": [
+      {
+        "code": "LUA_RUNTIME_ERROR",
+        "ok": false,
+        "output": "Runtime Error: [string \"client_lua\"]:1: attempt to call a nil value (field 'GetPackageExported')\nstack traceback:\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:747: in function <[string \"middleware/Shared/Diagnostics.lua\"]:746>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:746: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:118: in function <[string \"middleware/Client/Commands.lua\"]:110>",
+        "player": 1
+      }
+    ],
+    "code": "LUA_RUNTIME_ERROR",
+    "command": "client_lua_run",
+    "error": "Runtime Error: [string \"client_lua\"]:1: attempt to call a nil value (field 'GetPackageExported')\nstack traceback:\n\t[string \"client_lua\"]:1: in upvalue 'chunk'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:747: in function <[string \"middleware/Shared/Diagnostics.lua\"]:746>\n\t[C]: in function 'xpcall'\n\t[string \"middleware/Shared/Diagnostics.lua\"]:746: in field 'EvalSnippet'\n\t[string \"middleware/Client/Commands.lua\"]:118: in function <[string \"middleware/Client/Commands.lua\"]:110>",
+    "id": "3b822b96a39843b3c0f8a7965535c1f0",
+    "ok": false,
+    "output": "",
+    "status": "failed",
+    "truncated": false,
+    "diagnostics": {
+      "readiness_health": {
+        "server_started": true,
+        "steam_connected": true,
+        "server_ready": true,
+        "clients_connected": 1,
+        "clients_ready": 1,
+        "connections_total": 1,
+        "client_ready_events": 1,
+        "disconnections_total": 0,
+        "client_disconnected": false,
+        "clients_connected_current": 1,
+        "connected_players": [
+          "Voltaism"
+        ],
+        "ready_players": [
+          "Voltaism"
+        ],
+        "ready_player_ids": [
+          1
+        ],
+        "process_status": "alive",
+        "server_memory": {
+          "limit_mb": 1024,
+          "rss_bytes": 100495360,
+          "backend": "rss-watchdog",
+          "run_id": "6768c14d3b22592512819519",
+          "unlimited": false,
+          "cgroup_bytes": null,
+          "cgroup_peak_bytes": null
+        },
+        "server_memory_failure": null,
+        "client_connection_errors": [],
+        "client_errors": []
+      },
+      "recent_diagnostics": [
+        "2026-10-16 21:38:19  SCRIPT  [middleware] ClientLuaResult d0ae00fc2e1cb9aa2ede72cd53881ddd player=1 ok=true {\"output\":\"OK (No return value)\"}",
+        "2026-10-16 21:38:47  SCRIPT  [middleware] ClientLuaResult a46305625957518a1fa897063b75503e player=1 ok=true {\"output\":\"OK (No return value)\"}",
+        "2026-10-16 21:38:48   S_ERR  [middleware] [lua_run] Failed: Runtime Error: [string \"lua_run\"]:1: attempt to call a nil value (field 'GetPackageExported')",
+        "g \\\"middleware/Server/Diagnostics.lua\\\"]:10: in upvalue 'EvalLuaSnippet'\\n\\t[string \\\"middleware/Server/Diagnostics.lua\\\"]:39: in local 'handler'\\n\\t[string \\\"middleware/Shared/Commands.lua\\\"]:131: in function <[string \\\"middleware/Shared/Commands.lua\\\"]:121>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Commands.lua\\\"]:133: in field 'RunCommand'\\n\\t[string \\\"middleware/Server/Commands.lua\\\"]:40: in function <[string \\\"middleware/Server/Commands.lua\\\"]:21>\",\"status\":\"failed\",\"truncated\":false}",
+        "2026-10-16 21:38:48   S_ERR  [middleware] Client runtime error from Voltaism (ID: 1):",
+        "t\":\"Runtime Error: [string \\\"client_lua\\\"]:1: attempt to call a nil value (field 'GetPackageExported')\\nstack traceback:\\n\\t[string \\\"client_lua\\\"]:1: in upvalue 'chunk'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:747: in function <[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746: in field 'EvalSnippet'\\n\\t[string \\\"middleware/Client/Commands.lua\\\"]:118: in function <[string \\\"middleware/Client/Commands.lua\\\"]:110>\"}",
+        "d')\\nstack traceback:\\n\\t[string \\\"client_lua\\\"]:1: in upvalue 'chunk'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:747: in function <[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746>\\n\\t[C]: in function 'xpcall'\\n\\t[string \\\"middleware/Shared/Diagnostics.lua\\\"]:746: in field 'EvalSnippet'\\n\\t[string \\\"middleware/Client/Commands.lua\\\"]:118: in function <[string \\\"middleware/Client/Commands.lua\\\"]:110>\",\"id\":\"3b822b96a39843b3c0f8a7965535c1f0\",\"ok\":false,\"output\":\"\",\"status\":\"failed\",\"truncated\":false}"
+      ],
+      "recent_heartbeats": [
+        "2026-10-16 21:38:20  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4",
+        "2026-10-16 21:38:22  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4",
+        "2026-10-16 21:38:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:26  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:28  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4",
+        "2026-10-16 21:38:30  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:32  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4",
+        "2026-10-16 21:38:34  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:36  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:38  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:40  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:42  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:44  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:46  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.5",
+        "2026-10-16 21:38:48  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4",
+        "2026-10-16 21:38:50  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4"
+      ]
+    }
+  },
+  "wait": null
+}

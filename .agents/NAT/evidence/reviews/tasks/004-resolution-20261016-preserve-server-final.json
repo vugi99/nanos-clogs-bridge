@@ -1,0 +1,18 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 104034
+  },
+  "output": "2026-10-16 21:39:12    INFO  CONSOLE: 'clogs stop'.\n2026-10-16 21:39:12  SCRIPT  [clogs-bridge] clogs: bridge stopped\n2026-10-16 21:39:12    INFO  CONSOLE: 'middleware_command 7b226964223a223265623931316235393034343736363039323663326338643733356533386161222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b2272657475726e20436c6f67734272696467652e47657453657474696e67285c22456e61626c65645c2229225d7d'.\n2026-10-16 21:39:12  SCRIPT  [middleware] COMMAND_BEGIN 2eb911b590447660926c2c8d735e38aa lua_run\n2026-10-16 21:39:12  SCRIPT  [middleware] [lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n2026-10-16 21:39:12  SCRIPT  [middleware] [lua_run] Result: false\n2026-10-16 21:39:12  SCRIPT  [middleware] COMMAND_END 2eb911b590447660926c2c8d735e38aa {\"command\":\"lua_run\",\"id\":\"2eb911b590447660926c2c8d735e38aa\",\"ok\":true,\"output\":\"[lua_run] Executing: return ClogsBridge.GetSetting(\\\"Enabled\\\")\\n[lua_run] Result: false\",\"status\":\"completed\",\"truncated\":false}\n",
+  "status": "completed",
+  "report": {
+    "command": "lua_run",
+    "id": "2eb911b590447660926c2c8d735e38aa",
+    "ok": true,
+    "output": "[lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n[lua_run] Result: false",
+    "status": "completed",
+    "truncated": false
+  },
+  "wait": null
+}

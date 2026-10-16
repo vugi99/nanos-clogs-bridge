@@ -1,0 +1,18 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 141144
+  },
+  "output": "2026-10-16 21:39:17    INFO  CONSOLE: 'middleware_command 7b226964223a223336306539323338333836653838643235623139363232333563316635363332222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b2272657475726e20436c6f67734272696467652e47657453657474696e67285c22456e61626c65645c2229225d7d'.\n2026-10-16 21:39:17  SCRIPT  [middleware] COMMAND_BEGIN 360e9238386e88d25b1962235c1f5632 lua_run\n2026-10-16 21:39:17  SCRIPT  [middleware] [lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n2026-10-16 21:39:17  SCRIPT  [middleware] [lua_run] Result: false\n2026-10-16 21:39:17  SCRIPT  [middleware] COMMAND_END 360e9238386e88d25b1962235c1f5632 {\"command\":\"lua_run\",\"id\":\"360e9238386e88d25b1962235c1f5632\",\"ok\":true,\"output\":\"[lua_run] Executing: return ClogsBridge.GetSetting(\\\"Enabled\\\")\\n[lua_run] Result: false\",\"status\":\"completed\",\"truncated\":false}\n",
+  "status": "completed",
+  "report": {
+    "command": "lua_run",
+    "id": "360e9238386e88d25b1962235c1f5632",
+    "ok": true,
+    "output": "[lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n[lua_run] Result: false",
+    "status": "completed",
+    "truncated": false
+  },
+  "wait": null
+}

@@ -1,0 +1,111 @@
+{
+  "session_id": "6e977875cc5f41c585bd88785a6da5e8",
+  "package": "/home/alexa/nanos/paserver/.worktrees/resolutions-20261016/clogs-bridge",
+  "dependencies": [
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/Packages/collider"
+  ],
+  "config": {
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime": {
+      "version": "Lua 5.4",
+      "path": [
+        "?.lua",
+        "Shared/?.lua",
+        "Client/?.lua",
+        "Server/?.lua"
+      ],
+      "special": {
+        "Package.Require": "require"
+      }
+    },
+    "workspace": {
+      "checkThirdParty": false,
+      "ignoreDir": [
+        ".git",
+        ".vscode",
+        ".nanos-lint",
+        ".agents",
+        "node_modules",
+        "dist",
+        "bin",
+        "vendor",
+        "script",
+        "meta",
+        "locale",
+        "log"
+      ],
+      "library": []
+    },
+    "files": {
+      "exclude": [
+        ".nanos-lint/**",
+        "**/Fixtures/**",
+        "**/fixtures/**"
+      ]
+    },
+    "diagnostics": {
+      "enable": true,
+      "disable": [
+        "unused-local",
+        "unused-vararg"
+      ],
+      "neededFileStatus": {
+        "redefined-local": "Any"
+      },
+      "severity": {
+        "redefined-local": "Warning"
+      }
+    },
+    "nanos": {
+      "realms": {
+        "Server/**": "server",
+        "Client/**": "client",
+        "Shared/**": "shared"
+      },
+      "deps": [
+        "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/Packages/collider"
+      ]
+    }
+  },
+  "provenance": {
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/resolutions-20261016/clogs-bridge",
+      "mode": "editable",
+      "revision": "8103f65a39a3cb00aa951fdf5f1d608af676dca9",
+      "version": "0.1.0",
+      "content": "27b4dcf74df8836f273ee9d45a01f482fca3c413e8ee50341e3f02026a34af0a"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/Packages/middleware",
+      "mode": "snapshot",
+      "revision": "60c88e398a9f9b3ab095c5fb5a2917631c2d826a",
+      "version": "0.1.0",
+      "content": "38502e8c9fde6cd79b5652af7cb7e72e782064d1649006e87f245cbc9d7fa3f4"
+    },
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot",
+      "revision": "a8680c06a58c233e4f60af0bcad48ec50b050e66",
+      "version": "0.1.0",
+      "content": "97ebf7ab968d734dd23d5f7d5f52af853c2424e6714674ff8ee068f0c181c257"
+    }
+  },
+  "content": {
+    "/home/alexa/nanos/paserver/.worktrees/resolutions-20261016/clogs-bridge": "27b4dcf74df8836f273ee9d45a01f482fca3c413e8ee50341e3f02026a34af0a",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/Packages/collider": "89f785c9ae29ae135646625843d52081859c7c95a0e3c7e7b7779019bb484c85"
+  },
+  "command": [
+    "npx",
+    "--no-install",
+    "nanos-lint",
+    "check",
+    "/home/alexa/nanos/paserver/.worktrees/resolutions-20261016/clogs-bridge",
+    "--config",
+    "/tmp/nat-lint-0e8c6cup/.luarc.json",
+    "--dep",
+    "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/6e977875cc5f41c585bd88785a6da5e8/Packages/collider"
+  ],
+  "returncode": 0,
+  "stdout": "\u2714  Diagnosis completed, no problems found across 28 files.\n",
+  "stderr": ""
+}

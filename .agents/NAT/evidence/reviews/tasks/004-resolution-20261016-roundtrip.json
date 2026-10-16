@@ -1,0 +1,25 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 21298
+  },
+  "output": "2026-10-16 21:38:19    INFO  CONSOLE: 'middleware_command 7b226964223a226430616530306663326531636239616132656465373263643533383831646464222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b227072696e74285c225245534f4c5554494f4e3030345f434c49454e545f52454144595c2229225d7d'.\n2026-10-16 21:38:19  SCRIPT  [middleware] COMMAND_BEGIN d0ae00fc2e1cb9aa2ede72cd53881ddd client_lua_run\n2026-10-16 21:38:19  SCRIPT  [middleware] ClientLuaResult d0ae00fc2e1cb9aa2ede72cd53881ddd player=1 ok=true {\"output\":\"OK (No return value)\"}\n2026-10-16 21:38:19  SCRIPT  [middleware] COMMAND_END d0ae00fc2e1cb9aa2ede72cd53881ddd {\"clients\":[{\"ok\":true,\"output\":\"OK (No return value)\",\"player\":1}],\"command\":\"client_lua_run\",\"id\":\"d0ae00fc2e1cb9aa2ede72cd53881ddd\",\"ok\":true,\"output\":\"\",\"status\":\"completed\",\"truncated\":false}\n",
+  "status": "completed",
+  "report": {
+    "clients": [
+      {
+        "ok": true,
+        "output": "OK (No return value)",
+        "player": 1
+      }
+    ],
+    "command": "client_lua_run",
+    "id": "d0ae00fc2e1cb9aa2ede72cd53881ddd",
+    "ok": true,
+    "output": "",
+    "status": "completed",
+    "truncated": false
+  },
+  "wait": null
+}

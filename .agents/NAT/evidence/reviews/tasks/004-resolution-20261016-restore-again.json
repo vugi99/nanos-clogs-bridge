@@ -1,0 +1,11 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 103603
+  },
+  "output": "",
+  "status": "sent",
+  "command": "clogs start",
+  "wait": null
+}

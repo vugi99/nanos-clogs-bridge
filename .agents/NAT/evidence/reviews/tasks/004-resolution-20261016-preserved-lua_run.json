@@ -1,0 +1,20 @@
+{
+  "cursor": {
+    "run_id": "6768c14d3b22592512819519",
+    "inode": 325650,
+    "offset": 100141
+  },
+  "output": "2026-10-16 21:39:01    INFO  CONSOLE: 'middleware_command 7b226964223a226237383238616232306462303965666164356536353836643361396132346334222c22636f6d6d616e64223a226c75615f72756e222c2261726773223a5b2272657475726e20436c6f67734272696467652e47657453657474696e67285c22456e61626c65645c2229225d2c227061636b616765223a22636c6f67732d627269646765227d'.\n2026-10-16 21:39:01  SCRIPT  [middleware] COMMAND_BEGIN b7828ab20db09efad5e6586d3a9a24c4 lua_run\n2026-10-16 21:39:01  SCRIPT  [middleware] [lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n2026-10-16 21:39:01   S_ERR  [middleware] [lua_run] Failed: Package is not loaded or has no valid environment export: clogs-bridge\n\t- [1] [middleware/Shared/Commands.lua]:83: in field 'Output'\n\t- [2] [middleware/Shared/Commands.lua]:100: in field 'Error'\n\t- [3] [middleware/Server/Diagnostics.lua]:47: in local 'handler'\n\t- [4] [middleware/Shared/Commands.lua]:131: in function <[string \"middleware/Shared/Commands.lua\"]:121>\n\t- [5] [middleware/Shared/Commands.lua]:133: in field 'RunCommand'\n\t- [6] [middleware/Server/Commands.lua]:40: in function <[string \"middleware/Server/Commands.lua\"]:21>\n2026-10-16 21:39:01  SCRIPT  [middleware] COMMAND_END b7828ab20db09efad5e6586d3a9a24c4 {\"code\":\"PACKAGE_NOT_LOADED\",\"command\":\"lua_run\",\"error\":\"[lua_run] Failed: Package is not loaded or has no valid environment export: clogs-bridge\",\"id\":\"b7828ab20db09efad5e6586d3a9a24c4\",\"ok\":false,\"output\":\"[lua_run] Executing: return ClogsBridge.GetSetting(\\\"Enabled\\\")\\n[lua_run] Failed: Package is not loaded or has no valid environment export: clogs-bridge\",\"status\":\"failed\",\"truncated\":false}\n",
+  "status": "failed",
+  "report": {
+    "code": "PACKAGE_NOT_LOADED",
+    "command": "lua_run",
+    "error": "[lua_run] Failed: Package is not loaded or has no valid environment export: clogs-bridge",
+    "id": "b7828ab20db09efad5e6586d3a9a24c4",
+    "ok": false,
+    "output": "[lua_run] Executing: return ClogsBridge.GetSetting(\"Enabled\")\n[lua_run] Failed: Package is not loaded or has no valid environment export: clogs-bridge",
+    "status": "failed",
+    "truncated": false
+  },
+  "wait": null
+}
