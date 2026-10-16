@@ -1,5 +1,7 @@
 # Task: Adapt Logging Fixtures to Shared State
 
+- **Priority**: High
+
 - **Created At**: 2026-10-14T20:30:39+00:00
 
 - **Status**: Done
