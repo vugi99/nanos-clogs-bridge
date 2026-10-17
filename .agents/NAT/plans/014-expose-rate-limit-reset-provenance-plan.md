@@ -4,7 +4,7 @@
 
 - **Created At**: 2026-10-17T08:30:53+00:00
 
-- **Status**: Pending
+- **Status**: Implemented
 
 ## Task Reference
 
@@ -143,7 +143,20 @@ Run `python3 nanos-agent-tools/scripts/nat-evidence-index.py <owned-source>/.age
 
 ## Implementation Notes
 
-Pending implementation.
+Implemented 2026-10-17 on Nanos World 1.160.1 / Unreal 5.7.4. Settings provenance lives in the
+shared settings runtime (`Generation` plus `Reason`, forwarded by `GetSettingsProvenance`), the
+limiter snapshots the cap and provenance when each window opens, and `clogs status` prints
+`RateLimitWindowMs`, `SettingsGeneration` and `SettingsReason`. Reason tokens are
+`package-defaults`, `console-override`, `custom-settings`, `reset` and the generic
+`settings-change`.
+
+The engine assumption in this plan is now verified on the execution build: a real
+`reload_packages` reset the overridden limit and provenance to package defaults, reapplying the
+override reproduced the throttling control, and teardown restored defaults. One caveat was
+measured: scoped `lua_run <package>` is unavailable for clogs-bridge because the package exposes
+no actor environment export, so the explicit `ResetSettings()` reason was verified by Collider
+tests instead of a native console call. See the Execution Report rows and
+`evidence/plans/014-verification.md`.
 
 ## Execution Report
 
@@ -151,10 +164,14 @@ No implementation, live probe or runtime test has been executed by this plan. Po
 
 | Step / Criterion | Command / Capture Steps | Observed Result | Evidence Files | Limitations / Blockers |
 | --- | --- | --- | --- | --- |
-| All | Pending implementation | Not executed | None | Prerequisite gates and native availability must be checked at execution |
+| Step 1 / AC04 — baseline and RED | collider testfile Server/Tests/RateLimitTests.lua, CommandTests.lua, ConfigTests.lua; collider ptest clogs-bridge --session-id clogs-bridge-014-baseline; then new assertions before implementation | Baseline on unchanged source: 12/0/0, 21/0/0, 11/0/0 focused and 129/0/0 ordinary suite. New assertions then failed before implementation: RateLimitTests 10 passes/5 errors, CommandTests 21 passes/3 errors (missing GetProvenance and missing summary provenance fields); no RED was manufactured. | [014-baseline.log](../evidence/plans/014-baseline.log), [014-baseline-suite-report.json](../evidence/plans/014-baseline-suite-report.json), [014-red.log](../evidence/plans/014-red.log) | Native probe executed after the baseline; baseline was unit/focused only. |
+| Step 2 / AC01–AC02 — status provenance across reload | Offline managed session 34c75828e58446bfb73949fec42a64f1: clogs status; clogs set MaxLogsPerSecond 5; clogs set RateLimitReport true; clogs status; reload_packages; clogs status; reapply overrides; clogs status; teardown reload_packages; clogs status | Override status: MaxLogsPerSecond=5 RateLimitReport=true RateLimitWindowMs=1000 SettingsGeneration=3 SettingsReason=console-override. Reload status: MaxLogsPerSecond=200 RateLimitReport=false SettingsGeneration=1 SettingsReason=package-defaults. Reapply reproduced generation 3; teardown reload restored package defaults. | [014-native-server.log](../evidence/plans/014-native-server.log), [014-native-reload.json](../evidence/plans/014-native-reload.json), [014-native-teardown-reload.json](../evidence/plans/014-native-teardown-reload.json) | Scoped lua_run cannot target clogs-bridge (no environment export), so explicit ResetSettings generation=reset was verified by Collider tests instead of a native console call. |
+| Step 3 / AC01–AC02 — annotated bounded drop summaries | Bounded client_lua_run floods of 40 and 12 unique Console.Log entries with MaxLogsPerSecond=5 and RateLimitReport=true; captured server console summaries | One bounded summary per window: 'Rate limit window: alex (76561197972837186, ID: 1) processed=5 dropped=35 limit=5 window=1000ms generation=3 reason=console-override.'; reapplied control: 'processed=5 dropped=7 limit=5 window=1000ms generation=3 reason=console-override.'. Server-derived identity, one warning and no recursion. Collider case pins the window-active limit/provenance snapshot against mid-window changes. | [014-native-burst.json](../evidence/plans/014-native-burst.json), [014-native-burst-reapplied.json](../evidence/plans/014-native-burst-reapplied.json), [014-native-server.log](../evidence/plans/014-native-server.log) | Client captures are console logs; native client presentation is not a task criterion. |
+| Step 4 / AC03–AC06 — regressions, lint, evidence | collider testfile RateLimitTests.lua, CommandTests.lua, ConfigTests.lua; collider ptest clogs-bridge --session-id clogs-bridge-014-green; managed nat-lint.py --baseline; nat-evidence-index.py --rebuild/--check | Final revision: focused 15/0/0, 24/0/0, 11/0/0; ordinary suite 135 passes, 0 errors, 0 skips (server 89/0/0, light client 46/0/0), PTEST_SESSION_FINISH outcome=complete. Managed lint: no problems across 28 files, baseline comparison 0 added/0 existing/0 moved/0 resolved. Evidence audit: 0 unindexed, 0 rows without a file, 0 unresolved owners. | [014-green.log](../evidence/plans/014-green.log), [014-suite-report.json](../evidence/plans/014-suite-report.json), [014-focused-ratelimit-report.json](../evidence/plans/014-focused-ratelimit-report.json), [014-focused-commands-report.json](../evidence/plans/014-focused-commands-report.json), [014-focused-config-report.json](../evidence/plans/014-focused-config-report.json), [014-lint-baseline.json](../evidence/plans/014-lint-baseline.json), [014-lint.json](../evidence/plans/014-lint.json) | Engine 1.160.1 / Unreal 5.7.4 offline; collider 31c30063, middleware 9949939f pinned by nat-test-inputs. |
+| AC05 — retained evidence record | Copied correlated Collider reports into evidence/plans; wrote the per-criterion verification record; rebuilt the evidence index | Every cited artifact exists under evidence/plans with exact filenames; revisions, engine build, limits and the unavailable native ResetSettings path are recorded explicitly. | [014-verification.md](../evidence/plans/014-verification.md), [014-inputs-ptest.json](../evidence/plans/014-inputs-ptest.json), [014-inputs-server-rate-limit.json](../evidence/plans/014-inputs-server-rate-limit.json) | Native package-scoped lua_run unavailable; recorded explicitly rather than claimed as pass. |
 
 ## Next Steps
 
-- [ ] Resolve any blocking question and recheck prerequisites.
-- [ ] Execute through `code-task` in an owned isolated source.
-- [ ] Retain verification and submit for independent review; do not mark upstream reviews complete from this plan.
+- [x] Resolve any blocking question and recheck prerequisites.
+- [x] Execute through `code-task` in an owned isolated source.
+- [ ] Submit for independent review; do not mark upstream reviews complete from this plan.

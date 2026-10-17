@@ -1,0 +1,81 @@
+# clogs-bridge task 014 evidence
+Nanos World 1.160.1 / Unreal 5.7.4, offline managed session.
+Manager session: 34c75828e58446bfb73949fec42a64f1 (workspace w5-clogs-bridge-tasks).
+Source: worktree branch nat/w5-clogs-bridge-tasks/014-tasks, baseline 0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3.
+Dependencies pinned by nat-test-inputs: collider 31c300632b6c689510149cb201919ecb32f749f1, middleware 9949939f501b2342be31e87225e91e4d6fde3d5e.
+
+# Native reload/reset probe (offline server + one managed light client)
+All status lines below are server console captures from `clogs status`; bursts are bounded client_lua_run floods.
+Scoped `lua_run <package>` is unavailable for clogs-bridge (the package exposes no environment export),
+so native teardown uses `reload_packages` (documented default restoration). The explicit
+ClogsBridge.ResetSettings() generation behavior is covered by Collider CommandTests.
+
+## Status after reload: defaults (SettingsReason=package-defaults)
+2026-10-17 13:37:39    INFO  CONSOLE: 'clogs status'.
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=200 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=false [server-only]
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=1 SettingsReason=package-defaults [server-only]
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] Session=20261017-133639-563-18002-1 OutputDir=clogs/20261017-133639-563-18002-1
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-17 13:37:39  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.
+
+## Status after console override (MaxLogsPerSecond=5, RateLimitReport=true)
+2026-10-17 13:39:47    INFO  CONSOLE: 'clogs status'.
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=5 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=true [server-only]
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=3 SettingsReason=console-override [server-only]
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] Session=20261017-133639-563-18002-1 OutputDir=clogs/20261017-133639-563-18002-1
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-17 13:39:47  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.
+
+## Bounded burst 40 entries with limit 5
+matched: 2026-10-17 13:39:54  SCRIPT  [clogs-bridge] Rate limit window: alex (76561197972837186, ID: 1) processed=5 dropped=35 limit=5 window=1000ms generation=3 reason=console-override.
+
+## Package reload (generation reset)
+server_loaded_generation=observed client_loaded_generation=observed reload_required=False
+
+## Status after reload: override reset (package-defaults, limit 200)
+2026-10-17 13:40:48    INFO  CONSOLE: 'clogs status'.
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=200 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=false [server-only]
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=1 SettingsReason=package-defaults [server-only]
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] Session=20261017-133958-555-18002-1 OutputDir=clogs/20261017-133958-555-18002-1
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-17 13:40:48  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.
+
+## Reapplied override: clogs set MaxLogsPerSecond 5
+2026-10-17 13:40:55    INFO  CONSOLE: 'clogs set MaxLogsPerSecond 5'.
+2026-10-17 13:40:55  SCRIPT  [clogs-bridge] clogs: set MaxLogsPerSecond = 5
+
+## Reapplied override: clogs set RateLimitReport true
+2026-10-17 13:40:56    INFO  CONSOLE: 'clogs set RateLimitReport true'.
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] clogs: set RateLimitReport = true
+
+## Status after reapply (generation 3, console-override)
+2026-10-17 13:40:56    INFO  CONSOLE: 'clogs status'.
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=5 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=true [server-only]
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=3 SettingsReason=console-override [server-only]
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] Session=20261017-133958-555-18002-1 OutputDir=clogs/20261017-133958-555-18002-1
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-17 13:40:56  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.
+
+## Second bounded burst 12 entries with limit 5
+matched: 2026-10-17 13:41:00  SCRIPT  [clogs-bridge] Rate limit window: alex (76561197972837186, ID: 1) processed=5 dropped=7 limit=5 window=1000ms generation=3 reason=console-override.
+
+## Teardown package reload
+server_loaded_generation=observed client_loaded_generation=observed reload_required=False
+
+## Status after teardown: defaults restored (package-defaults, limit 200)
+2026-10-17 13:44:04    INFO  CONSOLE: 'clogs status'.
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=200 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=false [server-only]
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=1 SettingsReason=package-defaults [server-only]
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] Session=20261017-134303-195-18002-1 OutputDir=clogs/20261017-134303-195-18002-1
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.
+2026-10-17 13:44:04  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.

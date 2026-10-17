@@ -17,7 +17,7 @@
 | [011](011-rate-limit-report-dev-mode.md) | Dev Mode That Reports Rate-Limit Drops in the Console | Done | Medium |  |
 | [012](012-improve-test-maintainability.md) | Improve Test Maintainability & Settings Lifecycle | Done | Medium |  |
 | [013](013-adapt-tests-without-collider-isolation.md) | Adapt Logging Fixtures to Shared State | Done | High | 2026-10-14T20:30:39+00:00 |
-| [014](014-expose-rate-limit-reset-provenance.md) | Expose Rate Limit Reset Provenance | Planned | Medium | 2026-10-16T19:25:14+00:00 |
+| [014](014-expose-rate-limit-reset-provenance.md) | Expose Rate Limit Reset Provenance | Implemented | Medium | 2026-10-16T19:25:14+00:00 |
 
 ## Development Order
 

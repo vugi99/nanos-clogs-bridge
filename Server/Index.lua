@@ -24,7 +24,7 @@ function ClogsBridge.ApplyCustomSettings(custom_settings, settings_api, warn)
     end
     if not settings or type(settings.clogs) ~= "table" then return end
     local target_settings = settings_api or ClogsBridge
-    local result = target_settings.SetSettings(settings.clogs)
+    local result = target_settings.SetSettings(settings.clogs, "custom-settings")
     if not result.success then
         if warn then
             warn("clogs: ignored invalid custom settings for: " .. table.concat(result.rejected, ", "))

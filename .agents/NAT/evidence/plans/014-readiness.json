@@ -1,0 +1,225 @@
+{
+  "cursor": {
+    "run_id": "70a691f60d4925b3416d86c5",
+    "inode": 419396,
+    "offset": 15673
+  },
+  "output": "2026-10-17 13:32:49    INFO  CONSOLE: 'middleware_command 7b226964223a223438333331313739323961333837343634373235653563326430633639303135222c22636f6d6d616e64223a22636c69656e745f6c75615f72756e222c2261726773223a5b227072696e742827573543303134524541445932313739323233363736392729225d7d'.\n2026-10-17 13:32:49  SCRIPT  [middleware] COMMAND_BEGIN 4833117929a387464725e5c2d0c69015 client_lua_run\n2026-10-17 13:32:49  SCRIPT  [middleware] ClientLuaResult 4833117929a387464725e5c2d0c69015 player=1 ok=true {\"output\":\"OK (No return value)\"}\n2026-10-17 13:32:49  SCRIPT  [middleware] COMMAND_END 4833117929a387464725e5c2d0c69015 {\"clients\":[{\"ok\":true,\"output\":\"OK (No return value)\",\"player\":1}],\"command\":\"client_lua_run\",\"id\":\"4833117929a387464725e5c2d0c69015\",\"ok\":true,\"output\":\"\",\"status\":\"completed\",\"truncated\":false}\n2026-10-17 13:32:50  SCRIPT  [clogs-bridge] 2026-10-17 13:32:49  Scripting  [alex 1 76561197972837186] 2026-10-17 13:32:49  SCRIPT  [middleware] W5C014READY21792236769\t\n",
+  "status": "completed",
+  "report": {
+    "clients": [
+      {
+        "ok": true,
+        "output": "OK (No return value)",
+        "player": 1,
+        "truncated": false,
+        "truncation_evidence": "within_bridge_entry_limit",
+        "truncation_detail": "The entry is below the bridge bound.",
+        "retained_bytes": 20,
+        "remainder": "complete"
+      }
+    ],
+    "command": "client_lua_run",
+    "id": "4833117929a387464725e5c2d0c69015",
+    "ok": true,
+    "output": "",
+    "status": "completed",
+    "truncated": false,
+    "client_output": {
+      "kind": "probe",
+      "request_id": "4833117929a387464725e5c2d0c69015",
+      "artifact": "probe-4833117929a387464725e5c2d0c69015.log",
+      "entries": [
+        {
+          "origin": "command_output",
+          "client": null,
+          "ok": null,
+          "code": null,
+          "byte_start": 0,
+          "byte_end": 0,
+          "retained_bytes": 0,
+          "digest": "e3b0c44298fc1c14",
+          "truncated": false,
+          "truncation_evidence": "within_bridge_entry_limit",
+          "detail": "The entry is below the bridge bound.",
+          "remainder": "complete"
+        },
+        {
+          "origin": "evaluation_return",
+          "client": {
+            "player": 1,
+            "player_name": null,
+            "process_attribution": "unavailable"
+          },
+          "ok": true,
+          "code": null,
+          "byte_start": 0,
+          "byte_end": 20,
+          "retained_bytes": 20,
+          "digest": "93340f5367cb006f",
+          "truncated": false,
+          "truncation_evidence": "within_bridge_entry_limit",
+          "detail": "The entry is below the bridge bound.",
+          "remainder": "complete"
+        }
+      ],
+      "truncation": {
+        "any": false,
+        "proven": false,
+        "possible": false,
+        "detail": "Every retained client entry is below the bridge bound."
+      },
+      "attribution": {
+        "session": "70a691f60d4925b3416d86c5",
+        "request_id": "4833117929a387464725e5c2d0c69015",
+        "command": "client_lua_run",
+        "target": "all",
+        "client": {
+          "player": 1,
+          "player_name": null,
+          "process_attribution": "unavailable"
+        },
+        "clients": [
+          1
+        ],
+        "process_attribution": "unavailable",
+        "per_client_evidence": true,
+        "source": "correlated_command_report"
+      },
+      "not_captured": [
+        "Raw client Console.Log lines are not forwarded by the middleware bridge; only error-level client output is echoed into the server log.",
+        "Native Windows client logs are host files, are not attributed to a player and are read separately (scripts/read_logs.py --target client)."
+      ]
+    }
+  },
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 120709120,
+      "backend": "rss-watchdog",
+      "run_id": "70a691f60d4925b3416d86c5",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-17 13:32:50  SCRIPT  [clogs-bridge] 2026-10-17 13:32:49  Scripting  [alex 1 76561197972837186] 2026-10-17 13:32:49  SCRIPT  [middleware] W5C014READY21792236769\t",
+    "matched_line_index": 4,
+    "matched_line_count": 1,
+    "scanned_lines": 5,
+    "excluded_echo_lines": 2,
+    "wait_semantics": "case-insensitive literal substring, not a regular expression",
+    "wait_window": "post-dispatch",
+    "checkpoint": {
+      "run_id": "70a691f60d4925b3416d86c5",
+      "inode": 419396,
+      "offset": 15673
+    },
+    "run_id": "70a691f60d4925b3416d86c5"
+  },
+  "completion": {
+    "protocol": "COMMAND_END <id> <json>",
+    "id": "4833117929a387464725e5c2d0c69015",
+    "command": "client_lua_run",
+    "matched_line": "2026-10-17 13:32:49  SCRIPT  [middleware] COMMAND_END 4833117929a387464725e5c2d0c69015 {\"clients\":[{\"ok\":true,\"output\":\"OK (No return value)\",\"player\":1}],\"command\":\"client_lua_run\",\"id\":\"4833117929a387464725e5c2d0c69015\",\"ok\":true,\"output\":\"\",\"status\":\"completed\",\"truncated\":false}",
+    "checkpoint": {
+      "run_id": "70a691f60d4925b3416d86c5",
+      "inode": 419396,
+      "offset": 15673
+    },
+    "run_id": "70a691f60d4925b3416d86c5"
+  },
+  "client_output": {
+    "kind": "probe",
+    "run_id": "70a691f60d4925b3416d86c5",
+    "request_id": "4833117929a387464725e5c2d0c69015",
+    "artifact": "probe-4833117929a387464725e5c2d0c69015.log",
+    "entries": [
+      {
+        "origin": "command_output",
+        "client": null,
+        "ok": null,
+        "code": null,
+        "byte_start": 0,
+        "byte_end": 0,
+        "retained_bytes": 0,
+        "digest": "e3b0c44298fc1c14",
+        "truncated": false,
+        "truncation_evidence": "within_bridge_entry_limit",
+        "detail": "The entry is below the bridge bound.",
+        "remainder": "complete"
+      },
+      {
+        "origin": "evaluation_return",
+        "client": {
+          "player": 1,
+          "player_name": null,
+          "process_attribution": "unavailable"
+        },
+        "ok": true,
+        "code": null,
+        "byte_start": 0,
+        "byte_end": 20,
+        "retained_bytes": 20,
+        "digest": "93340f5367cb006f",
+        "truncated": false,
+        "truncation_evidence": "within_bridge_entry_limit",
+        "detail": "The entry is below the bridge bound.",
+        "remainder": "complete"
+      }
+    ],
+    "truncation": {
+      "any": false,
+      "proven": false,
+      "possible": false,
+      "detail": "Every retained client entry is below the bridge bound."
+    },
+    "attribution": {
+      "session": "70a691f60d4925b3416d86c5",
+      "request_id": "4833117929a387464725e5c2d0c69015",
+      "command": "client_lua_run",
+      "target": "all",
+      "client": {
+        "player": 1,
+        "player_name": null,
+        "process_attribution": "unavailable"
+      },
+      "clients": [
+        1
+      ],
+      "process_attribution": "unavailable",
+      "per_client_evidence": true,
+      "source": "correlated_command_report"
+    },
+    "not_captured": [
+      "Raw client Console.Log lines are not forwarded by the middleware bridge; only error-level client output is echoed into the server log.",
+      "Native Windows client logs are host files, are not attributed to a player and are read separately (scripts/read_logs.py --target client)."
+    ],
+    "retained_bytes": 20,
+    "output": "OK (No return value)\n",
+    "cursor": {
+      "run_id": "70a691f60d4925b3416d86c5",
+      "artifact": "probe-4833117929a387464725e5c2d0c69015.log",
+      "inode": 419428,
+      "offset": 21
+    },
+    "truncated_before": false,
+    "has_more": false
+  }
+}

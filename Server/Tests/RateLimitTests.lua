@@ -50,6 +50,7 @@ local function NewRateLimitFixture()
     fixture.runtime = ClogsBridge.NewRateLimitRuntime({
         timer_api = timer_api,
         get_setting = fixture.settings.GetSetting,
+        get_provenance = fixture.settings.GetProvenance,
         get_time = function() return fixture.now_ms end,
         console_api = {
             Warn = function(message) table.insert(fixture.warnings, tostring(message)) end,
@@ -201,7 +202,8 @@ Collider.describe("ClogsBridge rate limit", function()
 
         Collider.expect(#fixture.logs).to.equal(1)
         Collider.expect(fixture.logs[1]).to.match(
-            "Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3%.")
+            "Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3 "
+            .. "limit=5 window=1000ms generation=%d+ reason=%S+%.")
     end)
 
     Collider.it("reports the global cap scope when the global limit is exceeded", function()
@@ -216,7 +218,9 @@ Collider.describe("ClogsBridge rate limit", function()
         fixture.runtime.Allow(player_a)
 
         Collider.expect(#fixture.logs).to.equal(1)
-        Collider.expect(fixture.logs[1]).to.match("Rate limit window: global processed=%d+ dropped=%d+%.")
+        Collider.expect(fixture.logs[1]).to.match(
+            "Rate limit window: global processed=%d+ dropped=%d+ limit=5 window=1000ms "
+            .. "generation=%d+ reason=%S+%.")
     end)
 
     Collider.it("with RateLimitReport off only the throttled warning is emitted", function()
@@ -254,5 +258,84 @@ Collider.describe("ClogsBridge rate limit", function()
         timer.callback()
         Collider.expect(#fixture.warnings).to.equal(0)
         Collider.expect(#fixture.logs).to.equal(0)
+    end)
+
+    Collider.it("drop summary reports the window limit, length and settings provenance", function()
+        ResetLimiter(fixture, 5)
+        fixture.settings.SetSetting("RateLimitReport", true, "console-override")
+        local provenance = fixture.settings.GetProvenance()
+        local player = MockPlayer("P")
+        for _ = 1, 5 do fixture.runtime.Allow(player) end
+        for _ = 1, 25 do Collider.expect(fixture.runtime.Allow(player)).to.equal(false) end
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+
+        Collider.expect(#fixture.logs).to.equal(1)
+        Collider.expect(fixture.logs[1]).to.match(
+            "Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=25 "
+            .. "limit=5 window=1000ms generation=" .. provenance.Generation
+            .. " reason=console%-override%.")
+    end)
+
+    Collider.it("summary keeps the limit that was active when its window opened", function()
+        ResetLimiter(fixture, 5)
+        fixture.settings.SetSetting("RateLimitReport", true, "console-override")
+        local window_provenance = fixture.settings.GetProvenance()
+        local player = MockPlayer("P")
+        for _ = 1, 5 do fixture.runtime.Allow(player) end
+        for _ = 1, 3 do fixture.runtime.Allow(player) end
+        fixture.settings.SetSetting("MaxLogsPerSecond", 100, "console-override")
+        fixture.now_ms = fixture.now_ms + 1000
+        fixture.runtime.Allow(player)
+
+        Collider.expect(#fixture.logs).to.equal(1)
+        Collider.expect(fixture.logs[1]).to.match(
+            "dropped=3 limit=5 window=1000ms generation=" .. window_provenance.Generation
+            .. " reason=console%-override%.")
+    end)
+
+    Collider.it("a reloaded generation reports defaults and a re-applied override reproduces the control", function()
+        -- A fresh owned settings/limiter pair represents the code reloaded by the package.
+        local reloaded_now = 2000000
+        local reloaded_logs = {}
+        local reloaded = ClogsBridge.NewSettingsRuntime({})
+        local reloaded_runtime = ClogsBridge.NewRateLimitRuntime({
+            timer_api = {
+                SetTimeout = function() return 0 end,
+                ClearTimeout = function() end,
+            },
+            get_setting = reloaded.GetSetting,
+            get_provenance = reloaded.GetProvenance,
+            console_api = {
+                Warn = function() end,
+                Log = function(message) table.insert(reloaded_logs, tostring(message)) end,
+            },
+        })
+        reloaded_runtime.SetClock(function() return reloaded_now end)
+
+        local defaults = reloaded.GetProvenance()
+        Collider.expect(defaults.Generation).to.equal(1)
+        Collider.expect(defaults.Reason).to.equal("package-defaults")
+        Collider.expect(reloaded.GetSetting("MaxLogsPerSecond")).to.equal(200)
+        Collider.expect(ClogsBridge.RateLimitWindowMs).to.equal(1000)
+
+        reloaded.SetSetting("MaxLogsPerSecond", 5, "console-override")
+        reloaded.SetSetting("RateLimitReport", true, "console-override")
+        local applied = reloaded.GetProvenance()
+        local player = MockPlayer("P")
+        for _ = 1, 5 do reloaded_runtime.Allow(player) end
+        for _ = 1, 2 do Collider.expect(reloaded_runtime.Allow(player)).to.equal(false) end
+        reloaded_now = reloaded_now + 1000
+        reloaded_runtime.Allow(player)
+
+        Collider.expect(#reloaded_logs).to.equal(1)
+        Collider.expect(reloaded_logs[1]).to.match(
+            "limit=5 window=1000ms generation=" .. applied.Generation
+            .. " reason=console%-override%.")
+
+        local restored = reloaded.ResetSettings()
+        Collider.expect(restored.MaxLogsPerSecond).to.equal(200)
+        Collider.expect(reloaded.GetProvenance().Reason).to.equal("reset")
+        Collider.expect(reloaded.GetProvenance().Generation).to.equal(applied.Generation + 1)
     end)
 end)

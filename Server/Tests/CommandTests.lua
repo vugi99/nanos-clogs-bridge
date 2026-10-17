@@ -34,6 +34,7 @@ local function NewFixture()
             table.insert(new_fixture.broadcasts, call)
         end,
         get_session_id = function() return "fixture-session" end,
+        get_provenance = new_fixture.settings.GetProvenance,
     })
     return new_fixture
 end
@@ -228,6 +229,34 @@ Collider.describe("ClogsBridge commands", function()
     Collider.it("status prints settings without crashing", function()
         fixture.command.Handle("status")
         Collider.expect(#fixture.logs > 0).to.equal(true)
+    end)
+
+    Collider.it("status reports the rate-limit window and settings provenance", function()
+        fixture.settings.SetSetting("MaxLogsPerSecond", 5, "console-override")
+        local provenance = fixture.settings.GetProvenance()
+        local joined = table.concat(CaptureLogs(function() fixture.command.Handle("status") end), "\n")
+        Collider.expect(joined).to.match("MaxLogsPerSecond=5 %[server%-only%]")
+        Collider.expect(joined).to.match("RateLimitWindowMs=1000")
+        Collider.expect(joined).to.match("SettingsGeneration=" .. provenance.Generation)
+        Collider.expect(joined).to.match("SettingsReason=console%-override")
+    end)
+
+    Collider.it("console set records a console-override settings generation", function()
+        local before = fixture.settings.GetProvenance()
+        fixture.command.Handle("set", "MaxLogsPerSecond", "50")
+        local after = fixture.settings.GetProvenance()
+        Collider.expect(after.Generation).to.equal(before.Generation + 1)
+        Collider.expect(after.Reason).to.equal("console-override")
+    end)
+
+    Collider.it("ResetSettings restores defaults and status reports the reset provenance", function()
+        fixture.command.Handle("set", "MaxLogsPerSecond", "50")
+        fixture.settings.ResetSettings()
+        local provenance = fixture.settings.GetProvenance()
+        local joined = table.concat(CaptureLogs(function() fixture.command.Handle("status") end), "\n")
+        Collider.expect(joined).to.match("MaxLogsPerSecond=200 %[server%-only%]")
+        Collider.expect(joined).to.match("SettingsReason=reset")
+        Collider.expect(joined).to.match("SettingsGeneration=" .. provenance.Generation)
     end)
 
     Collider.it("no-arg command prints help without crashing", function()

@@ -87,20 +87,29 @@ function ClogsBridge.IsClientSetting(name)
 end
 
 ---🟨 Shared
+---Provenance of the current in-memory settings generation.
+---@class ClogsSettingsProvenance
+---@field Generation integer Settings-generation counter since package load
+---@field Reason string Origin of the current generation
+
+---🟨 Shared
 ---Creates an independent settings model for fixtures and owned runtimes.
 ---When hooks are omitted, transitions use the live ClogsBridge lifecycle hooks.
 ---@class ClogsSettingsRuntime
----@field SetSetting fun(name: string, value: any): boolean
----@field SetSettings fun(partial: table<string, any>|nil): table
+---@field SetSetting fun(name: string, value: any, reason: string|nil): boolean
+---@field SetSettings fun(partial: table<string, any>|nil, reason: string|nil): table
 ---@field GetSettings fun(): ClogsBridgeSettings
 ---@field GetSetting fun(name: string): any
----@field ResetSettings fun(): ClogsBridgeSettings
----@field SetEnabled fun(enabled: boolean): boolean
+---@field GetProvenance fun(): ClogsSettingsProvenance
+---@field ResetSettings fun(reason: string|nil): ClogsBridgeSettings
+---@field SetEnabled fun(enabled: boolean, reason: string|nil): boolean
 ---@field IsEnabled fun(): boolean
 ---@param hooks? table<string, function> Optional warning and lifecycle callbacks
 ---@return ClogsSettingsRuntime runtime Settings operations bound to an independent value table
 function ClogsBridge.NewSettingsRuntime(hooks)
     local settings = ClogsBridge.BuildDefaultSettings()
+    local settings_generation = 1
+    local settings_reason = "package-defaults"
     local runtime = {}
 
     ---🟨 Shared
@@ -147,11 +156,19 @@ function ClogsBridge.NewSettingsRuntime(hooks)
     end
 
     ---🟨 Shared
-    ---Overrides a setting after validating its name and value.
+    ---Advances the settings generation and records the change origin.
+    ---@param reason string|nil Change origin; defaults to a generic settings change
+    local function BumpGeneration(reason)
+        settings_generation = settings_generation + 1
+        settings_reason = reason or "settings-change"
+    end
+
+    ---🟨 Shared
+    ---Validates and applies one setting without advancing the generation.
     ---@param name string Setting name
     ---@param value any New value
     ---@return boolean success
-    function runtime.SetSetting(name, value)
+    local function ApplySetting(name, value)
         if not IsKnownSetting(name) then
             Warn(string.format("clogs: unknown setting '%s'", name))
             return false
@@ -209,20 +226,37 @@ function ClogsBridge.NewSettingsRuntime(hooks)
     end
 
     ---🟨 Shared
+    ---Overrides a setting after validating its name and value.
+    ---@param name string Setting name
+    ---@param value any New value
+    ---@param reason string|nil Change origin (for example "console-override")
+    ---@return boolean success
+    function runtime.SetSetting(name, value, reason)
+        if not ApplySetting(name, value) then return false end
+        BumpGeneration(reason)
+        return true
+    end
+
+    ---🟨 Shared
     ---Bulk-sets values and reports rejected keys.
     ---@param partial table<string, any>|nil Partial settings table
+    ---@param reason string|nil Change origin for the applied batch
     ---@return table result { success = boolean, rejected = string[] }
-    function runtime.SetSettings(partial)
+    function runtime.SetSettings(partial, reason)
         if type(partial) ~= "table" then
             Warn("clogs: SetSettings expects a table")
             return { success = false, rejected = {} }
         end
         local rejected = {}
+        local applied = 0
         for name, value in pairs(partial) do
-            if not runtime.SetSetting(name, value) then
+            if ApplySetting(name, value) then
+                applied = applied + 1
+            else
                 table.insert(rejected, name)
             end
         end
+        if applied > 0 then BumpGeneration(reason) end
         return { success = (#rejected == 0), rejected = rejected }
     end
 
@@ -246,12 +280,21 @@ function ClogsBridge.NewSettingsRuntime(hooks)
     end
 
     ---🟨 Shared
+    ---Returns the current in-memory settings generation and its change origin.
+    ---@return ClogsSettingsProvenance provenance
+    function runtime.GetProvenance()
+        return { Generation = settings_generation, Reason = settings_reason }
+    end
+
+    ---🟨 Shared
     ---Restores this model's default settings and notifies owned lifecycle hooks.
+    ---@param reason string|nil Reset origin; defaults to "reset"
     ---@return ClogsBridgeSettings settings
-    function runtime.ResetSettings()
+    function runtime.ResetSettings(reason)
         local old_buffer_enabled = settings.BufferEnabled
         local old_flush_interval = settings.FlushIntervalMs
         settings = ClogsBridge.BuildDefaultSettings()
+        BumpGeneration(reason or "reset")
 
         if old_buffer_enabled ~= settings.BufferEnabled then
             NotifyChange("BufferEnabled", settings.BufferEnabled)
@@ -264,9 +307,10 @@ function ClogsBridge.NewSettingsRuntime(hooks)
     ---🟨 Shared
     ---Sets whether this model's bridge is enabled.
     ---@param enabled boolean
+    ---@param reason string|nil Change origin
     ---@return boolean success
-    function runtime.SetEnabled(enabled)
-        return runtime.SetSetting("Enabled", enabled)
+    function runtime.SetEnabled(enabled, reason)
+        return runtime.SetSetting("Enabled", enabled, reason)
     end
 
     ---🟨 Shared
@@ -285,17 +329,19 @@ local settings_runtime = ClogsBridge.NewSettingsRuntime()
 ---Overrides a single setting by name.
 ---@param name string Setting name
 ---@param value any New value
+---@param reason string|nil Change origin (for example "console-override")
 ---@return boolean success
-function ClogsBridge.SetSetting(name, value)
-    return settings_runtime.SetSetting(name, value)
+function ClogsBridge.SetSetting(name, value, reason)
+    return settings_runtime.SetSetting(name, value, reason)
 end
 
 ---🟨 Shared
 ---Bulk-set multiple settings. Returns which keys failed validation.
 ---@param partial table<string, any>|nil Partial settings table
+---@param reason string|nil Change origin for the applied batch
 ---@return table result { success = boolean, rejected = string[] }
-function ClogsBridge.SetSettings(partial)
-    return settings_runtime.SetSettings(partial)
+function ClogsBridge.SetSettings(partial, reason)
+    return settings_runtime.SetSettings(partial, reason)
 end
 
 ---🟨 Shared
@@ -306,10 +352,18 @@ function ClogsBridge.GetSettings()
 end
 
 ---🟨 Shared
+---Returns the current settings generation and its change origin.
+---@return ClogsSettingsProvenance provenance
+function ClogsBridge.GetSettingsProvenance()
+    return settings_runtime.GetProvenance()
+end
+
+---🟨 Shared
 ---Resets runtime settings back to their default values.
+---@param reason string|nil Reset origin; defaults to "reset"
 ---@return ClogsBridgeSettings settings
-function ClogsBridge.ResetSettings()
-    return settings_runtime.ResetSettings()
+function ClogsBridge.ResetSettings(reason)
+    return settings_runtime.ResetSettings(reason)
 end
 
 ---🟨 Shared
@@ -323,9 +377,10 @@ end
 ---🟨 Shared
 ---Shortcut to enable or disable the whole bridge.
 ---@param enabled boolean
+---@param reason string|nil Change origin
 ---@return boolean success
-function ClogsBridge.SetEnabled(enabled)
-    return settings_runtime.SetEnabled(enabled)
+function ClogsBridge.SetEnabled(enabled, reason)
+    return settings_runtime.SetEnabled(enabled, reason)
 end
 
 ---🟨 Shared

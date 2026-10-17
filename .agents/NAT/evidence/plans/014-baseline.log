@@ -1,0 +1,22 @@
+# clogs-bridge task 014 evidence
+Nanos World 1.160.1 / Unreal 5.7.4, offline managed session.
+Manager session: 34c75828e58446bfb73949fec42a64f1 (workspace w5-clogs-bridge-tasks).
+Source: worktree branch nat/w5-clogs-bridge-tasks/014-tasks, baseline 0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3.
+Dependencies pinned by nat-test-inputs: collider 31c300632b6c689510149cb201919ecb32f749f1, middleware 9949939f501b2342be31e87225e91e4d6fde3d5e.
+
+# Pre-change baseline (unchanged source)
+
+## collider testfile Packages/clogs-bridge/Server/Tests/RateLimitTests.lua
+2026-10-17 13:32:56  SCRIPT  [collider] Summary: 12 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 12/0/0)
+
+## collider testfile Packages/clogs-bridge/Server/Tests/CommandTests.lua
+2026-10-17 13:33:02  SCRIPT  [collider] Summary: 21 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 21/0/0)
+
+## collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua
+2026-10-17 13:33:03  SCRIPT  [collider] Summary: 11 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 11/0/0)
+
+## collider ptest clogs-bridge --session-id clogs-bridge-014-baseline
+2026-10-17 13:33:05  SCRIPT  [collider] Summary: 129 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 83/0/0 - Client 1: 46/0/0)
+2026-10-17 13:33:05  SCRIPT  [collider] PTEST_SESSION_FINISH id=clogs-bridge-014-baseline selector=clogs-bridge outcome=complete
+
+Managed lint baseline: 0 problems across 28 files (014-lint-baseline.json).

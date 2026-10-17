@@ -1,0 +1,876 @@
+{
+  "server_reload": "observed",
+  "client_readiness": "observed",
+  "build_verification": "unattributed",
+  "process_attribution": "unavailable",
+  "managed_clients": {
+    "count": 1,
+    "light": 1,
+    "full": 0
+  },
+  "readiness": {
+    "process_liveness": "not_observed",
+    "host_health": "not_observed",
+    "player_readiness": "ready",
+    "command_readiness": "not_verified",
+    "command_readiness_detail": "A package-loaded line or ready-player event is not an authenticated client command round trip.",
+    "build_attribution": "unavailable",
+    "build_attribution_detail": "Build replies cannot be attributed to a managed light-client process: the manager has no process-to-player identity bridge.",
+    "detail": "Reload evidence is scoped to one server run and one timeout budget."
+  },
+  "cursor": {
+    "run_id": "70a691f60d4925b3416d86c5",
+    "inode": 419396,
+    "offset": 234846
+  },
+  "release": 4,
+  "synchronized": [
+    "clogs-bridge"
+  ],
+  "file_changes": {
+    "clogs-bridge": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "Server/Tests/RateLimitTests.lua"
+      ]
+    }
+  },
+  "package_selection": {
+    "declared_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-beta",
+      "events-fixture-native",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-beta",
+      "vclass-fixture-factory",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "implicit_packages": [],
+    "startup_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-beta",
+      "events-fixture-native",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-beta",
+      "vclass-fixture-factory",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "loaded_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "nclasses",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-native",
+      "events-fixture-beta",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-factory",
+      "vclass-fixture-beta",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "staged_only": {},
+    "provenance": "recorded",
+    "manual_loads_survived": false,
+    "reload_scope": "package reload all restores the configured startup package set; packages loaded manually (for example with Package.Require) are not part of this selection and are not loaded again"
+  },
+  "build_player_ids": [
+    1
+  ],
+  "player_builds": "observed",
+  "build_verification_reason": "Player build replies were observed, but process-to-player attribution is unavailable; managed light-client verification cannot be claimed",
+  "client_loaded_generation": "observed",
+  "server_loaded_generation": "observed",
+  "reload_required": false,
+  "source_sync": {
+    "generation": 4,
+    "reload_required": false,
+    "packages_requiring_reload": [],
+    "unsynchronized_packages": [],
+    "unknown_server_load": [],
+    "recovery_recipe": [
+      "call synchronize_sources to copy edited worktrees into the private runtime",
+      "call reload_packages to make the server and its clients load them"
+    ],
+    "notice": "synchronize_sources only replaces staged bytes; files stay unloaded until reload_packages observes a load, and client load state stays unknown until a client-ready observation",
+    "packages": {
+      "clogs-bridge": {
+        "mode": "editable",
+        "revision": "0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "a4f48b667464f96cbdc4961ee9acc2af599e8ac8e7af54a99132aa9d91681a39",
+          "staged": "a4f48b667464f96cbdc4961ee9acc2af599e8ac8e7af54a99132aa9d91681a39",
+          "loaded": {
+            "server": {
+              "release": 4,
+              "digest": "a4f48b667464f96cbdc4961ee9acc2af599e8ac8e7af54a99132aa9d91681a39"
+            },
+            "client": {
+              "release": 4,
+              "digest": "a4f48b667464f96cbdc4961ee9acc2af599e8ac8e7af54a99132aa9d91681a39"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "Server/Tests/RateLimitTests.lua"
+          ]
+        },
+        "file_change_counts": {
+          "changed": 1
+        }
+      },
+      "table-benchmark": {
+        "mode": "snapshot",
+        "revision": "0117a93dd916f1e7b9c09c5496ceab20b00c5ea8",
+        "version": "1.0.0",
+        "release": 4,
+        "digests": {
+          "source": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36",
+          "staged": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36"
+            },
+            "client": {
+              "release": 1,
+              "digest": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vconfig": {
+        "mode": "snapshot",
+        "revision": "842ea0c7d193bbbca013809155e039d3ede75fac",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3",
+          "staged": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3"
+            },
+            "client": {
+              "release": 1,
+              "digest": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vperms": {
+        "mode": "snapshot",
+        "revision": "af8767627adf98fb79c5b1704facde5002913237",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656",
+          "staged": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656"
+            },
+            "client": {
+              "release": 1,
+              "digest": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vnetworking": {
+        "mode": "snapshot",
+        "revision": "bfc16a99b18743c29e657f3ef4ffad87d7a15d9e",
+        "version": "0.1.0-dev",
+        "release": 4,
+        "digests": {
+          "source": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4",
+          "staged": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4"
+            },
+            "client": {
+              "release": 1,
+              "digest": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events": {
+        "mode": "snapshot",
+        "revision": "65d18ca07a8ec6c6452333f69a13c2dd4e32cc99",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b",
+          "staged": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b"
+            },
+            "client": {
+              "release": 1,
+              "digest": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "nclasses": {
+        "mode": "snapshot",
+        "revision": "8865f05ca9f194b91ecd57e40390ce08d550819c",
+        "version": "0.1.0-dev",
+        "release": 4,
+        "digests": {
+          "source": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e",
+          "staged": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e"
+            },
+            "client": {
+              "release": 1,
+              "digest": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-factory": {
+        "mode": "snapshot",
+        "revision": "d099a0bfb326ae58b3ec10e33f6ca5b5c378151f",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439",
+          "staged": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439"
+            },
+            "client": {
+              "release": 1,
+              "digest": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass": {
+        "mode": "snapshot",
+        "revision": "f751a135e1e64b978900be76c1080edceac393df",
+        "version": "0.1.0-dev",
+        "release": 4,
+        "digests": {
+          "source": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a",
+          "staged": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a"
+            },
+            "client": {
+              "release": 1,
+              "digest": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-beta": {
+        "mode": "snapshot",
+        "revision": "722da9574f76ec891a733c7e3262a68091736807",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41",
+          "staged": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41"
+            },
+            "client": {
+              "release": 1,
+              "digest": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-alpha": {
+        "mode": "snapshot",
+        "revision": "e7f9842fa9a43075013335a1d53459e25c827503",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9",
+          "staged": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9"
+            },
+            "client": {
+              "release": 1,
+              "digest": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vnetworking-benchmark": {
+        "mode": "snapshot",
+        "revision": "c766477cfd90cd6e065793c24c6f162163d6ba7f",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231",
+          "staged": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231"
+            },
+            "client": {
+              "release": 1,
+              "digest": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-native": {
+        "mode": "snapshot",
+        "revision": "f6eaabc60f3acd305b82691428f97641af7a4019",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388",
+          "staged": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388"
+            },
+            "client": {
+              "release": 1,
+              "digest": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-beta": {
+        "mode": "snapshot",
+        "revision": "1c06331b119606a3367b0c0cf4c1098512b0b864",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a",
+          "staged": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a"
+            },
+            "client": {
+              "release": 1,
+              "digest": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-alpha": {
+        "mode": "snapshot",
+        "revision": "0110711a891fe9637ef58a3bc079a272f2e3c660",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849",
+          "staged": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849"
+            },
+            "client": {
+              "release": 1,
+              "digest": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "passage-0": {
+        "mode": "snapshot",
+        "revision": "623bc1e635cc29f31446db8f1e67f6a579b9858d",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1",
+          "staged": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1"
+            },
+            "client": {
+              "release": 1,
+              "digest": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "collider-external": {
+        "mode": "snapshot",
+        "revision": "bd53508023990be0f762e806982d9a6537aafae4",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2",
+          "staged": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2"
+            },
+            "client": {
+              "release": 1,
+              "digest": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "collider": {
+        "mode": "snapshot",
+        "revision": "31c300632b6c689510149cb201919ecb32f749f1",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0",
+          "staged": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0"
+            },
+            "client": {
+              "release": 1,
+              "digest": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "middleware": {
+        "mode": "snapshot",
+        "revision": "9949939f501b2342be31e87225e91e4d6fde3d5e",
+        "version": "0.1.0",
+        "release": 4,
+        "digests": {
+          "source": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1",
+          "staged": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1"
+            },
+            "client": {
+              "release": 1,
+              "digest": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "api-lib": {
+        "mode": "snapshot",
+        "revision": "0d94fd791b97cc029252f9158605e563392f0e31",
+        "version": "0.1.1",
+        "release": 4,
+        "digests": {
+          "source": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b",
+          "staged": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b"
+            },
+            "client": {
+              "release": 1,
+              "digest": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      }
+    }
+  }
+}

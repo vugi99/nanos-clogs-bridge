@@ -16,7 +16,7 @@
 | [010-plan](010-regression-tests-storage-reentrancy-plan.md) | [010](../tasks/010-regression-tests-storage-reentrancy.md) | Done | Medium |  |  |
 | [011-plan](011-rate-limit-report-dev-mode-plan.md) | [011](../tasks/011-rate-limit-report-dev-mode.md) | Done | Medium |  |  |
 | [013](013-adapt-tests-without-collider-isolation-plan.md) | [013](../tasks/013-adapt-tests-without-collider-isolation.md) | Done |  | Adapt Logging Fixtures to Shared State | 2026-10-14T21:10:15+00:00 |
-| [014](014-expose-rate-limit-reset-provenance-plan.md) | [014](../tasks/014-expose-rate-limit-reset-provenance.md) | Pending | Medium | Expose Rate Limit Reset Provenance | 2026-10-17T08:30:53+00:00 |
+| [014](014-expose-rate-limit-reset-provenance-plan.md) | [014](../tasks/014-expose-rate-limit-reset-provenance.md) | Implemented | Medium | Expose Rate Limit Reset Provenance | 2026-10-17T08:30:53+00:00 |
 
 ## Plans Index
 

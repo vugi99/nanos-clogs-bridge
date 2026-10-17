@@ -1,0 +1,35 @@
+{
+  "packages": [
+    "clogs-bridge",
+    "collider",
+    "middleware"
+  ],
+  "package_sources": {
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/Packages/middleware",
+      "mode": "snapshot"
+    },
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/w5-clogs-bridge-tasks/clogs-bridge",
+      "mode": "editable"
+    }
+  },
+  "provenance": {
+    "collider": {
+      "content": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0",
+      "revision": "31c300632b6c689510149cb201919ecb32f749f1"
+    },
+    "middleware": {
+      "content": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1",
+      "revision": "9949939f501b2342be31e87225e91e4d6fde3d5e"
+    },
+    "clogs-bridge": {
+      "content": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456",
+      "revision": "0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3"
+    }
+  }
+}

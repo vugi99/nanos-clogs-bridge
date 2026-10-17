@@ -52,6 +52,48 @@ Any known setting may be overridden this way (e.g. `Enabled`, `MinLogType`,
 Raised caps (e.g. `10000` / `50000`) are recommended when running noisy client
 test suites (such as `collider`), so forwarded client logs are not dropped.
 
+### Temporary overrides are generation-local
+
+`clogs set`, `clogs start` and `clogs stop` change only the current **in-memory
+settings generation**. They are not persisted. A package reload (`package reload
+clogs-bridge`, `package reload all`) or a server restart re-executes the package
+modules and restores package defaults, or the persisted `[custom_settings]`
+values, so any console override is silently lost.
+
+Reapply every override **after** a reload and confirm it before a measured run:
+
+```text
+package reload clogs-bridge
+clogs set MaxLogsPerSecond 20
+clogs set RateLimitReport true
+clogs status
+```
+
+`clogs status` reports the active generation next to the effective rate-limit
+values, for example:
+
+```text
+RateLimitEnabled=true [server-only] MaxLogsPerSecond=20 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=true [server-only]
+RateLimitWindowMs=1000 [server-only] SettingsGeneration=2 SettingsReason=console-override [server-only]
+```
+
+After a reload the same line reads `SettingsGeneration=1` with
+`SettingsReason=package-defaults`, which proves the override was reset and must
+be reapplied. Explicitly resetting with `ClogsBridge.ResetSettings()` advances the
+generation and reports `SettingsReason=reset`.
+
+When `RateLimitReport` is `true`, each non-empty window emits one bounded summary
+that labels the limit, window length and settings generation that were active
+when that window opened:
+
+```text
+Rate limit window: Alex (76561198000000000, ID: 1) processed=5 dropped=25 limit=5 window=1000ms generation=2 reason=console-override.
+```
+
+The summary is emitted server-side by the limiter after it has already dropped
+the entries, so it never re-enters the client forwarding path. A later settings
+change does not relabel a window that opened under the previous limit.
+
 ### Settings Lifecycle & Reset API
 
 ```lua

@@ -17,6 +17,12 @@ function ClogsBridge.NewCommandRuntime(settings_api, dependencies)
     local get_session_id = dependencies.get_session_id or function()
         return ClogsBridge.GetSessionId and ClogsBridge.GetSessionId() or "N/A"
     end
+    local get_provenance = dependencies.get_provenance or function()
+        return ClogsBridge.GetSettingsProvenance()
+    end
+    local get_rate_limit_window_ms = dependencies.get_rate_limit_window_ms or function()
+        return ClogsBridge.RateLimitWindowMs or 1000
+    end
     local runtime = {}
 
     ---🟦 Server
@@ -93,7 +99,7 @@ function ClogsBridge.NewCommandRuntime(settings_api, dependencies)
             parsed_value = nil
         end
 
-        if settings_api.SetSetting(setting, parsed_value) then
+        if settings_api.SetSetting(setting, parsed_value, "console-override") then
             console_api.Log(string.format("clogs: set %s = %s", setting, tostring(parsed_value)))
             if ClogsBridge.IsClientSetting(setting) then
                 sync_setting(setting, parsed_value)
@@ -115,6 +121,7 @@ function ClogsBridge.NewCommandRuntime(settings_api, dependencies)
     local function HandleStatus()
         local settings = settings_api.GetSettings()
         local session_id = get_session_id()
+        local provenance = get_provenance()
         console_api.Log(string.format(
             "Enabled=%s PrintToConsole=%s [server-only] StoreToFile=%s [server-only] BaseDirectory=%s [server-only] MinLogType=%s LogTypes=%s",
             tostring(settings.Enabled), tostring(settings.PrintToConsole),
@@ -128,9 +135,13 @@ function ClogsBridge.NewCommandRuntime(settings_api, dependencies)
             "RateLimitEnabled=%s [server-only] MaxLogsPerSecond=%s [server-only] GlobalMaxLogsPerSecond=%s [server-only] RateLimitReport=%s [server-only]",
             tostring(settings.RateLimitEnabled), tostring(settings.MaxLogsPerSecond),
             tostring(settings.GlobalMaxLogsPerSecond), tostring(settings.RateLimitReport)))
+        console_api.Log(string.format(
+            "RateLimitWindowMs=%d [server-only] SettingsGeneration=%d SettingsReason=%s [server-only]",
+            get_rate_limit_window_ms(), provenance.Generation, tostring(provenance.Reason)))
         console_api.Log(string.format("Session=%s OutputDir=%s/%s",
             session_id, settings.BaseDirectory, session_id))
         console_api.Log("Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.")
+        console_api.Log("Console overrides apply to the current settings generation only; reapply them after a package reload.")
     end
 
     ---🟦 Server
@@ -140,11 +151,11 @@ function ClogsBridge.NewCommandRuntime(settings_api, dependencies)
         local args = { ... }
         local subcommand = args[1]
         if subcommand == "start" then
-            settings_api.SetEnabled(true)
+            settings_api.SetEnabled(true, "console-override")
             sync_setting("Enabled", true)
             console_api.Log("clogs: bridge started")
         elseif subcommand == "stop" then
-            settings_api.SetEnabled(false)
+            settings_api.SetEnabled(false, "console-override")
             sync_setting("Enabled", false)
             console_api.Log("clogs: bridge stopped")
         elseif subcommand == "set" then

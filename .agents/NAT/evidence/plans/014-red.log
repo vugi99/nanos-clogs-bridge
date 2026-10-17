@@ -1,0 +1,266 @@
+# 014 RED - pre-implementation focused runs (Nanos 1.160.1 / Unreal 5.7.4, offline)
+
+Engine session: 34c75828e58446bfb73949fec42a64f1; source revision 0ced522 + test-only edits; staged generation 2.
+
+
+## collider testfile Packages/clogs-bridge/Server/Tests/RateLimitTests.lua
+
+2026-10-17 13:35:17    INFO  CONSOLE: 'collider testfile Packages/clogs-bridge/Server/Tests/RateLimitTests.lua'.
+2026-10-17 13:35:17  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-17 13:35:17  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/RateLimitTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1091: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:3009: in function <[string "collider/Server/Runner.lua"]:3004>
+	- [5] [collider/Shared/Command.lua]:262: in field 'HandlePathCommand'
+	- [6] [collider/Shared/Command.lua]:295: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:51: in function <[string "collider/Server/Index.lua"]:50>
+2026-10-17 13:35:17  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RateLimitTests.lua
+2026-10-17 13:35:17  SCRIPT  [collider] ClogsBridge rate limit	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m under the limit all logs are allowed	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m over the limit logs are dropped and counted once	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m window rollover resets the counters	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m RateLimitEnabled=false bypasses limiting	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m global cap drops logs regardless of per-player headroom	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m warning fires at most once per window	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m HandleRemoteLog uses the injected limiter without touching live records	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[31mFAIL[0m reports processed and dropped counts when RateLimitReport is on	
+2026-10-17 13:35:17  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:204: expected Rate limit window: P (76561198000000000, ID: 1) processed=5 dropped=3. to match pattern [[Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3 limit=5 window=1000ms generation=%d+ reason=%S+%.]] | expected: "Rate limit window: P %(76561198000000000%, ID: 1%) processed=5 dropped=3 limit=5 window=100...", actual: "Rate limit window: P (76561198000000000, ID: 1) processed=5 dropped=3."
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in function <[string "collider/Shared/lust_extended.lua"]:90>
+	[C]: in function 'error'
+	[string "collider/Shared/lust_extended.lua"]:471: in field 'match'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:204: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:194>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:194: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:97: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[31mFAIL[0m reports the global cap scope when the global limit is exceeded	
+2026-10-17 13:35:17  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:221: expected Rate limit window: global processed=5 dropped=1. to match pattern [[Rate limit window: global processed=%d+ dropped=%d+ limit=5 window=1000ms generation=%d+ reason=%S+%.]] | expected: "Rate limit window: global processed=%d+ dropped=%d+ limit=5 window=1000ms generation=%d+ re...", actual: "Rate limit window: global processed=5 dropped=1."
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in function <[string "collider/Shared/lust_extended.lua"]:90>
+	[C]: in function 'error'
+	[string "collider/Shared/lust_extended.lua"]:471: in field 'match'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:221: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:209>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:209: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:97: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m with RateLimitReport off only the throttled warning is emitted	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m under the limit no report is emitted when reporting is on	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[32mPASS[0m ResetState cancels only owned summary timers and fences late callbacks	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[31mFAIL[0m drop summary reports the window limit, length and settings provenance	
+2026-10-17 13:35:17  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:266: attempt to call a nil value (field 'GetProvenance')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in field 'GetProvenance'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:266: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:263>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:263: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:97: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[31mFAIL[0m summary keeps the limit that was active when its window opened	
+2026-10-17 13:35:17  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:291: expected Rate limit window: P (76561198000000000, ID: 1) processed=5 dropped=3. to match pattern [[dropped=3 limit=5 window=1000ms]] | expected: "dropped=3 limit=5 window=1000ms", actual: "Rate limit window: P (76561198000000000, ID: 1) processed=5 dropped=3."
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in function <[string "collider/Shared/lust_extended.lua"]:90>
+	[C]: in function 'error'
+	[string "collider/Shared/lust_extended.lua"]:471: in field 'match'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:291: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:280>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:280: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:97: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:17  SCRIPT  [collider] 	[31mFAIL[0m a reloaded generation reports defaults and a re-applied override reproduces the control	
+2026-10-17 13:35:17  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:313: attempt to call a nil value (field 'GetProvenance')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in field 'GetProvenance'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:313: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:294>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:294: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:97: in function <[string "clogs-bridge/Server/Tests/RateLimitTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:17  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-17_13-35-17_testfile-1792236917-1.json
+2026-10-17 13:35:17  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-17 13:35:17  SCRIPT  [collider] Summary: 10 passes, 5 errors, 0 skips [Clients Connected: 1] (Server: 10/5/0)
+2026-10-17 13:35:17  SCRIPT  [collider] Failure details retained in: Collider/reports/report_2026-10-17_13-35-17_testfile-1792236917-1.json
+2026-10-17 13:35:17  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {"command":"testfile","outcome":"failed","selector":"Packages/clogs-bridge/Server/Tests/RateLimitTests.lua","session_id":"testfile-1792236917-1","version":1,"report_file":"Collider/reports/report_2026-10-17_13-35-17_testfile-1792236917-1.json"}
+
+
+## collider testfile Packages/clogs-bridge/Server/Tests/CommandTests.lua
+
+2026-10-17 13:35:18    INFO  CONSOLE: 'collider testfile Packages/clogs-bridge/Server/Tests/CommandTests.lua'.
+2026-10-17 13:35:18  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-17 13:35:18  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/CommandTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1091: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:3009: in function <[string "collider/Server/Runner.lua"]:3004>
+	- [5] [collider/Shared/Command.lua]:262: in field 'HandlePathCommand'
+	- [6] [collider/Shared/Command.lua]:295: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:51: in function <[string "collider/Server/Index.lua"]:50>
+2026-10-17 13:35:18  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/CommandTests.lua
+2026-10-17 13:35:18  SCRIPT  [collider] ClogsBridge commands	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m start and stop toggle Enabled	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set parses booleans	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set applies string settings	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set parses comma-separated LogTypes	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set parses numeric rate-limit settings	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set rejects empty LogTypes without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set MinLogType nil resets to nil	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set LogTypes nil resets to nil	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set rejects unknown setting without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set rejects invalid boolean value without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set without value prints usage without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set parses RateLimitReport and rejects non-booleans	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m status reports RateLimitReport as a server-only setting	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set does not broadcast the server-only RateLimitReport setting	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m status prints settings without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[31mFAIL[0m status reports the rate-limit window and settings provenance	
+2026-10-17 13:35:18  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/CommandTests.lua"]:236: attempt to call a nil value (field 'GetProvenance')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in field 'GetProvenance'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:236: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:234>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:234: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:104: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[31mFAIL[0m console set records a console-override settings generation	
+2026-10-17 13:35:18  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/CommandTests.lua"]:245: attempt to call a nil value (field 'GetProvenance')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in field 'GetProvenance'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:245: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:244>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:244: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:104: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[31mFAIL[0m ResetSettings restores defaults and status reports the reset provenance	
+2026-10-17 13:35:18  SCRIPT  [collider] 		[31m[string "clogs-bridge/Server/Tests/CommandTests.lua"]:255: attempt to call a nil value (field 'GetProvenance')
+stack traceback:
+	[string "collider/Shared/lust_extended.lua"]:94: in field 'GetProvenance'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:255: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:252>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/lust_extended.lua"]:121: in field 'it'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:252: in local 'fn'
+	[string "collider/Shared/ThirdParty/lust.lua"]:47: in function <[string "collider/Shared/ThirdParty/lust.lua"]:44>
+	[C]: in function 'pcall'
+	[string "collider/Shared/lust_extended.lua"]:193: in field 'describe'
+	[string "clogs-bridge/Server/Tests/CommandTests.lua"]:104: in function <[string "clogs-bridge/Server/Tests/CommandTests.lua"]:1>
+	(...tail calls...)
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:988: in field 'Run'
+	[string "collider/Shared/Sandbox.lua"]:1147: in function <[string "collider/Shared/Sandbox.lua"]:1146>
+	[C]: in function 'xpcall'
+	[string "collider/Shared/Sandbox.lua"]:1146: in function <[string "collider/Shared/Sandbox.lua"]:1010>
+	(...tail calls...)
+	[string "collider/Server/Runner.lua"]:996: in function <[string "collider/Server/Runner.lua"]:920>
+	[C]: in function 'xpcall'
+	[string "collider/Server/Runner.lua"]:920: in upvalue 'body'
+	[string "collider/Shared/Async.lua"]:167: in function <[string "collider/Shared/Async.lua"]:166>[0m	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m no-arg command prints help without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m unknown subcommand prints help without crashing	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set broadcasts a client-consumed setting	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set does not broadcast server-only settings	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m set with an invalid value does not broadcast	
+2026-10-17 13:35:18  SCRIPT  [collider] 	[32mPASS[0m SyncSettingsToPlayer replays the owned client-consumed snapshot	
+2026-10-17 13:35:18  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-17_13-35-18_testfile-1792236918-2.json
+2026-10-17 13:35:18  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-17 13:35:18  SCRIPT  [collider] Summary: 21 passes, 3 errors, 0 skips [Clients Connected: 1] (Server: 21/3/0)
+2026-10-17 13:35:18  SCRIPT  [collider] Failure details retained in: Collider/reports/report_2026-10-17_13-35-18_testfile-1792236918-2.json
+2026-10-17 13:35:18  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {"command":"testfile","outcome":"failed","selector":"Packages/clogs-bridge/Server/Tests/CommandTests.lua","session_id":"testfile-1792236918-2","version":1,"report_file":"Collider/reports/report_2026-10-17_13-35-18_testfile-1792236918-2.json"}

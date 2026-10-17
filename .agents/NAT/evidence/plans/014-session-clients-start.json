@@ -1,0 +1,1434 @@
+{
+  "id": "34c75828e58446bfb73949fec42a64f1",
+  "workspace_id": "w5-clogs-bridge-tasks",
+  "state": "running",
+  "created_at": 1792236716.7905433,
+  "updated_at": 1792236762.95729,
+  "expires_at": 1792243927.551507,
+  "config_source": "/home/alexa/nanos/paserver/Config.toml",
+  "sources": {
+    "clogs-bridge": {
+      "path": "/home/alexa/nanos/paserver/.worktrees/w5-clogs-bridge-tasks/clogs-bridge",
+      "mode": "editable",
+      "revision": "0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3",
+      "version": "0.1.0",
+      "content": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456",
+      "source_fingerprint": "d55bf056caa56cf86f434df29bb0dfce386515aec8395ee2bc2516158a4caa70"
+    },
+    "table-benchmark": {
+      "path": "/home/alexa/nanos/paserver/Packages/table-benchmark",
+      "mode": "snapshot",
+      "revision": "0117a93dd916f1e7b9c09c5496ceab20b00c5ea8",
+      "version": "1.0.0",
+      "content": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36"
+    },
+    "vconfig": {
+      "path": "/home/alexa/nanos/paserver/Packages/vconfig",
+      "mode": "snapshot",
+      "revision": "842ea0c7d193bbbca013809155e039d3ede75fac",
+      "version": "0.1.0",
+      "content": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3"
+    },
+    "vperms": {
+      "path": "/home/alexa/nanos/paserver/Packages/vperms",
+      "mode": "snapshot",
+      "revision": "af8767627adf98fb79c5b1704facde5002913237",
+      "version": "0.1.0",
+      "content": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656"
+    },
+    "vnetworking": {
+      "path": "/home/alexa/nanos/paserver/Packages/vnetworking",
+      "mode": "snapshot",
+      "revision": "bfc16a99b18743c29e657f3ef4ffad87d7a15d9e",
+      "version": "0.1.0-dev",
+      "content": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4"
+    },
+    "events": {
+      "path": "/home/alexa/nanos/paserver/Packages/events",
+      "mode": "snapshot",
+      "revision": "65d18ca07a8ec6c6452333f69a13c2dd4e32cc99",
+      "version": "0.1.0",
+      "content": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b"
+    },
+    "nclasses": {
+      "path": "/home/alexa/nanos/paserver/Packages/nclasses",
+      "mode": "snapshot",
+      "revision": "8865f05ca9f194b91ecd57e40390ce08d550819c",
+      "version": "0.1.0-dev",
+      "content": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e"
+    },
+    "vclass-fixture-factory": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-factory",
+      "mode": "snapshot",
+      "revision": "d099a0bfb326ae58b3ec10e33f6ca5b5c378151f",
+      "version": "0.1.0",
+      "content": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439"
+    },
+    "vclass": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass",
+      "mode": "snapshot",
+      "revision": "f751a135e1e64b978900be76c1080edceac393df",
+      "version": "0.1.0-dev",
+      "content": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a"
+    },
+    "vclass-fixture-beta": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-beta",
+      "mode": "snapshot",
+      "revision": "722da9574f76ec891a733c7e3262a68091736807",
+      "version": "0.1.0",
+      "content": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41"
+    },
+    "vclass-fixture-alpha": {
+      "path": "/home/alexa/nanos/paserver/Packages/vclass-fixture-alpha",
+      "mode": "snapshot",
+      "revision": "e7f9842fa9a43075013335a1d53459e25c827503",
+      "version": "0.1.0",
+      "content": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9"
+    },
+    "vnetworking-benchmark": {
+      "path": "/home/alexa/nanos/paserver/Packages/vnetworking-benchmark",
+      "mode": "snapshot",
+      "revision": "c766477cfd90cd6e065793c24c6f162163d6ba7f",
+      "version": "0.1.0",
+      "content": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231"
+    },
+    "events-fixture-native": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-native",
+      "mode": "snapshot",
+      "revision": "f6eaabc60f3acd305b82691428f97641af7a4019",
+      "version": "0.1.0",
+      "content": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388"
+    },
+    "events-fixture-beta": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-beta",
+      "mode": "snapshot",
+      "revision": "1c06331b119606a3367b0c0cf4c1098512b0b864",
+      "version": "0.1.0",
+      "content": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a"
+    },
+    "events-fixture-alpha": {
+      "path": "/home/alexa/nanos/paserver/Packages/events-fixture-alpha",
+      "mode": "snapshot",
+      "revision": "0110711a891fe9637ef58a3bc079a272f2e3c660",
+      "version": "0.1.0",
+      "content": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849"
+    },
+    "passage-0": {
+      "path": "/home/alexa/nanos/paserver/Packages/passage-0",
+      "mode": "snapshot",
+      "revision": "623bc1e635cc29f31446db8f1e67f6a579b9858d",
+      "version": "0.1.0",
+      "content": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1"
+    },
+    "collider-external": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider-external",
+      "mode": "snapshot",
+      "revision": "bd53508023990be0f762e806982d9a6537aafae4",
+      "version": "0.1.0",
+      "content": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2"
+    },
+    "collider": {
+      "path": "/home/alexa/nanos/paserver/Packages/collider",
+      "mode": "snapshot",
+      "revision": "31c300632b6c689510149cb201919ecb32f749f1",
+      "version": "0.1.0",
+      "content": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0"
+    },
+    "middleware": {
+      "path": "/home/alexa/nanos/paserver/Packages/middleware",
+      "mode": "snapshot",
+      "revision": "9949939f501b2342be31e87225e91e4d6fde3d5e",
+      "version": "0.1.0",
+      "content": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1"
+    },
+    "api-lib": {
+      "path": "/home/alexa/nanos/paserver/Packages/api-lib",
+      "mode": "snapshot",
+      "revision": "0d94fd791b97cc029252f9158605e563392f0e31",
+      "version": "0.1.1",
+      "content": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b"
+    }
+  },
+  "package_selection": {
+    "declared_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-beta",
+      "events-fixture-native",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-beta",
+      "vclass-fixture-factory",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "implicit_packages": [],
+    "startup_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-beta",
+      "events-fixture-native",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-beta",
+      "vclass-fixture-factory",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "loaded_packages": [
+      "api-lib",
+      "clogs-bridge",
+      "middleware",
+      "collider",
+      "collider-external",
+      "events",
+      "nclasses",
+      "passage-0",
+      "events-fixture-alpha",
+      "events-fixture-native",
+      "events-fixture-beta",
+      "vnetworking",
+      "vnetworking-benchmark",
+      "vclass",
+      "vclass-fixture-alpha",
+      "vclass-fixture-factory",
+      "vclass-fixture-beta",
+      "vperms",
+      "vconfig",
+      "table-benchmark"
+    ],
+    "staged_only": {}
+  },
+  "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1",
+  "server": {
+    "request_ids": true,
+    "installation": {
+      "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/NanosWorldServer",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792236721.7715507,
+      "identity": {
+        "inode": 413096,
+        "size": 32215984,
+        "mtime_ns": 1792155129462818956,
+        "ctime_ns": 1792236716804296026
+      }
+    },
+    "kind": "server",
+    "platform": "linux",
+    "pid": 10658,
+    "identity": "20d18a9f-198f-43d1-9f51-79b7eec51ab7:9704287",
+    "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/.runtime",
+    "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1",
+    "run_id": "70a691f60d4925b3416d86c5",
+    "transport": "unix",
+    "log": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/.runtime/server-70a691f60d4925b3416d86c5.log",
+    "offline": true,
+    "timeout": 0,
+    "port": 18002,
+    "owner": {
+      "launcher_pid": 2,
+      "pid_namespace": "pid:[4026532218]",
+      "network_namespace": "net:[4026531833]",
+      "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+    },
+    "spawn_time": 1792236721.9378188,
+    "max_memory_mb": 1024,
+    "memory_cgroup_root": null,
+    "require_cgroup": false,
+    "memory_diagnostic": null,
+    "memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 21798912,
+      "backend": "rss-watchdog",
+      "run_id": "70a691f60d4925b3416d86c5",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "host": {
+      "kind": "server_host",
+      "platform": "linux",
+      "pid": 10656,
+      "identity": "20d18a9f-198f-43d1-9f51-79b7eec51ab7:9704283",
+      "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/.runtime",
+      "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1",
+      "owner": {
+        "launcher_pid": 2,
+        "pid_namespace": "pid:[4026532218]",
+        "network_namespace": "net:[4026531833]",
+        "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+      },
+      "run_id": "70a691f60d4925b3416d86c5",
+      "process_group": 10656
+    }
+  },
+  "clients": [
+    {
+      "kind": "client",
+      "owner": {
+        "launcher_pid": 2,
+        "pid_namespace": "pid:[4026532218]",
+        "network_namespace": "net:[4026531833]",
+        "boot_id": "20d18a9f-198f-43d1-9f51-79b7eec51ab7"
+      },
+      "platform": "windows",
+      "context": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/.runtime",
+      "root": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1",
+      "run_id": "c4e42775a5bc5cb6014cd7ef",
+      "ownership_uncertain": false,
+      "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+      "timeout": 0,
+      "spawn_time": 1792236735.6497486,
+      "light": true,
+      "windows_host_dir": "/home/alexa/nanos/paserver/.logs/windows-host",
+      "server_run_id": "70a691f60d4925b3416d86c5",
+      "installation_preflight": {
+        "server": {
+          "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/NanosWorldServer",
+          "status": "known",
+          "version": "1.160.1",
+          "source": "engine_build_literal",
+          "checked_at": 1792236733.5272157,
+          "identity": {
+            "inode": 413096,
+            "size": 32215984,
+            "mtime_ns": 1792155129462818956,
+            "ctime_ns": 1792236716804296026
+          }
+        },
+        "client": {
+          "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+          "status": "known",
+          "version": "1.160.1",
+          "source": "engine_build_literal",
+          "checked_at": 1792236733.6873071,
+          "identity": {
+            "inode": 5910974511203653,
+            "size": 182309888,
+            "mtime_ns": 1792152380904626400,
+            "ctime_ns": 1792152385116635000
+          },
+          "launcher": {
+            "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+            "status": "unknown",
+            "version": null,
+            "source": "engine_build_literal",
+            "checked_at": 1792236735.5834491,
+            "identity": {
+              "inode": 1970324837049646,
+              "size": 286208,
+              "mtime_ns": 1775130560776077800,
+              "ctime_ns": 1791974598342602300
+            },
+            "detail": "Unrecognized or ambiguous engine build metadata"
+          }
+        },
+        "status": "compatible",
+        "policy": "allow_unknown",
+        "comparison": "conservative_exact_engine_build",
+        "allowed": true
+      },
+      "pid": 13488,
+      "launcher": {
+        "name": "NanosWorld.exe",
+        "identity": "2026-10-17T11:32:15.7351100Z",
+        "pid": 14300,
+        "parent": 13088,
+        "rss_bytes": 6901760,
+        "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe"
+      },
+      "processes": [
+        {
+          "name": "NanosWorld.exe",
+          "identity": "2026-10-17T11:32:15.7351100Z",
+          "pid": 14300,
+          "parent": 13088,
+          "rss_bytes": 6901760,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+          "verified_at": 1792236736.3691065
+        },
+        {
+          "name": "NanosWorld-Win64-Shipping.exe",
+          "identity": "2026-10-17T11:32:15.7551030Z",
+          "pid": 13488,
+          "parent": 14300,
+          "rss_bytes": 427204608,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+          "verified_at": 1792236736.3691065
+        },
+        {
+          "name": "conhost.exe",
+          "identity": "2026-10-17T11:32:15.9464800Z",
+          "pid": 23080,
+          "parent": 13488,
+          "rss_bytes": 13852672,
+          "executable": "C:\\windows\\system32\\conhost.exe",
+          "parent_identity": "2026-10-17T11:32:15.7551030Z",
+          "verified_at": 1792236736.3691065
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-17T11:32:17.1750420Z",
+          "pid": 15564,
+          "parent": 13488,
+          "rss_bytes": 26759168,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-17T11:32:15.7551030Z"
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-17T11:32:17.1859180Z",
+          "pid": 12164,
+          "parent": 13488,
+          "rss_bytes": 31916032,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-17T11:32:15.7551030Z"
+        },
+        {
+          "name": "NanosWorldWebUIHelper.exe",
+          "identity": "2026-10-17T11:32:17.2048100Z",
+          "pid": 3728,
+          "parent": 13488,
+          "rss_bytes": 15646720,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorldWebUIHelper.exe",
+          "parent_identity": "2026-10-17T11:32:15.7551030Z"
+        },
+        {
+          "name": "crashpad_handler.exe",
+          "identity": "2026-10-17T11:32:17.4381390Z",
+          "pid": 4820,
+          "parent": 13488,
+          "rss_bytes": 33718272,
+          "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Plugins\\Sentry\\Binaries\\Win64\\crashpad_handler.exe",
+          "parent_identity": "2026-10-17T11:32:15.7551030Z"
+        }
+      ],
+      "identity": "2026-10-17T11:32:15.7551030Z",
+      "verified_tree": true,
+      "tree_uncertain": false,
+      "launch_options": {
+        "offline": true,
+        "light": true,
+        "arguments": [
+          "-offline"
+        ],
+        "extra_args": "-offline",
+        "manager_controlled": [
+          "-playtest (always added by the middleware runtime)",
+          "+connect <session game port> (the connection target is derived by the manager)",
+          "-nanos-session-<run_id> (process identity and ownership tag)",
+          "-nullrhi -log (selected by the light parameter, never by the caller)"
+        ],
+        "steam_auth_bypass_verified": false
+      }
+    }
+  ],
+  "client_reservations": 0,
+  "offline": true,
+  "max_memory_mb": 1024,
+  "runtime_status": {
+    "checked_at": 1792236762.9571888,
+    "server": {
+      "pid": 10658,
+      "run_id": "70a691f60d4925b3416d86c5",
+      "status": "alive",
+      "state": "live",
+      "light": false
+    },
+    "clients": [
+      {
+        "pid": 13488,
+        "run_id": "c4e42775a5bc5cb6014cd7ef",
+        "status": "alive",
+        "state": "live",
+        "light": true
+      }
+    ],
+    "client_reservations": 0,
+    "reservation_mode": "light",
+    "port_bindings": {
+      "game": {
+        "bind_available": false
+      },
+      "query": {
+        "bind_available": false
+      }
+    }
+  },
+  "roster": {
+    "checked_at": 1792236762.9571888,
+    "source": "live_inspection",
+    "server": {
+      "kind": "server",
+      "state": "live",
+      "status": "alive",
+      "ownership": "verified",
+      "identity": "20d18a9f-198f-43d1-9f51-79b7eec51ab7:9704287",
+      "pid": 10658,
+      "capacity": "counted"
+    },
+    "clients": {
+      "live": [
+        {
+          "run_id": "c4e42775a5bc5cb6014cd7ef",
+          "kind": "client",
+          "state": "live",
+          "status": "alive",
+          "ownership": "verified",
+          "identity": "2026-10-17T11:32:15.7551030Z",
+          "pid": 13488,
+          "light": true,
+          "mode": "light",
+          "capacity": "counted",
+          "reservation": false,
+          "attribution": "verified_tree",
+          "processes": {
+            "launcher": [
+              {
+                "pid": 3728,
+                "identity": "2026-10-17T11:32:17.2048100Z",
+                "executable": "nanosworldwebuihelper.exe",
+                "parent_pid": 13488
+              },
+              {
+                "pid": 12164,
+                "identity": "2026-10-17T11:32:17.1859180Z",
+                "executable": "nanosworldwebuihelper.exe",
+                "parent_pid": 13488
+              },
+              {
+                "pid": 14300,
+                "identity": "2026-10-17T11:32:15.7351100Z",
+                "executable": "nanosworld.exe",
+                "observed_alive": true,
+                "parent_pid": 13088
+              },
+              {
+                "pid": 15564,
+                "identity": "2026-10-17T11:32:17.1750420Z",
+                "executable": "nanosworldwebuihelper.exe",
+                "parent_pid": 13488
+              }
+            ],
+            "shipping": [
+              {
+                "pid": 13488,
+                "identity": "2026-10-17T11:32:15.7551030Z",
+                "executable": "nanosworld-win64-shipping.exe",
+                "observed_alive": true,
+                "parent_pid": 14300
+              }
+            ],
+            "descendants": [
+              {
+                "pid": 4820,
+                "identity": "2026-10-17T11:32:17.4381390Z",
+                "executable": "crashpad_handler.exe",
+                "parent_pid": 13488
+              },
+              {
+                "pid": 23080,
+                "identity": "2026-10-17T11:32:15.9464800Z",
+                "executable": "conhost.exe",
+                "observed_alive": true,
+                "parent_pid": 13488
+              }
+            ],
+            "omitted": 0
+          }
+        }
+      ],
+      "stopped": [],
+      "failed_start": [],
+      "uncertain": []
+    },
+    "counts": {
+      "live": 1,
+      "stopped": 0,
+      "failed_start": 0,
+      "uncertain": 0,
+      "counted_slots": 1,
+      "reserved_slots": 0
+    },
+    "port_bindings": {
+      "game": {
+        "bind_available": false
+      },
+      "query": {
+        "bind_available": false
+      }
+    },
+    "age_seconds": 0.002914905548095703,
+    "fresh": true
+  },
+  "client_preflight": {
+    "server": {
+      "path": "/home/alexa/nanos/paserver/.parallel-runtime/manager-state/sessions/34c75828e58446bfb73949fec42a64f1/NanosWorldServer",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792236727.5528545,
+      "identity": {
+        "inode": 413096,
+        "size": 32215984,
+        "mtime_ns": 1792155129462818956,
+        "ctime_ns": 1792236716804296026
+      }
+    },
+    "client": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld\\Binaries\\Win64\\NanosWorld-Win64-Shipping.exe",
+      "status": "known",
+      "version": "1.160.1",
+      "source": "engine_build_literal",
+      "checked_at": 1792236727.7148001,
+      "identity": {
+        "inode": 5910974511203653,
+        "size": 182309888,
+        "mtime_ns": 1792152380904626400,
+        "ctime_ns": 1792152385116635000
+      },
+      "launcher": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\nanos-world\\NanosWorld.exe",
+        "status": "unknown",
+        "version": null,
+        "source": "engine_build_literal",
+        "checked_at": 1792236729.5225852,
+        "identity": {
+          "inode": 1970324837049646,
+          "size": 286208,
+          "mtime_ns": 1775130560776077800,
+          "ctime_ns": 1791974598342602300
+        },
+        "detail": "Unrecognized or ambiguous engine build metadata"
+      }
+    },
+    "status": "compatible",
+    "policy": "allow_unknown",
+    "comparison": "conservative_exact_engine_build",
+    "allowed": true
+  },
+  "client_reservation_light": true,
+  "client_launch_options": {
+    "c4e42775a5bc5cb6014cd7ef": {
+      "offline": true,
+      "light": true,
+      "arguments": [
+        "-offline"
+      ],
+      "extra_args": "-offline",
+      "manager_controlled": [
+        "-playtest (always added by the middleware runtime)",
+        "+connect <session game port> (the connection target is derived by the manager)",
+        "-nanos-session-<run_id> (process identity and ownership tag)",
+        "-nullrhi -log (selected by the light parameter, never by the caller)"
+      ],
+      "steam_auth_bypass_verified": false
+    }
+  },
+  "source_sync": {
+    "generation": 1,
+    "reload_required": false,
+    "packages_requiring_reload": [],
+    "unsynchronized_packages": [],
+    "unknown_server_load": [],
+    "recovery_recipe": [
+      "call synchronize_sources to copy edited worktrees into the private runtime",
+      "call reload_packages to make the server and its clients load them"
+    ],
+    "notice": "synchronize_sources only replaces staged bytes; files stay unloaded until reload_packages observes a load, and client load state stays unknown until a client-ready observation",
+    "packages": {
+      "clogs-bridge": {
+        "mode": "editable",
+        "revision": "0ced522cfcedbcf3724b6fdf4fb5eff7686d03a3",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456",
+          "staged": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456"
+            },
+            "client": {
+              "release": 1,
+              "digest": "1d9cff4e0ec87eede7c04e07e026d211e1149a9c195bce2d47254975e3ab1456"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        }
+      },
+      "table-benchmark": {
+        "mode": "snapshot",
+        "revision": "0117a93dd916f1e7b9c09c5496ceab20b00c5ea8",
+        "version": "1.0.0",
+        "release": 1,
+        "digests": {
+          "source": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36",
+          "staged": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36"
+            },
+            "client": {
+              "release": 1,
+              "digest": "52239bef74900a63c772ee098cd7fa7bcc1c12313850c8e8c2ce63b9f7f82e36"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vconfig": {
+        "mode": "snapshot",
+        "revision": "842ea0c7d193bbbca013809155e039d3ede75fac",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3",
+          "staged": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3"
+            },
+            "client": {
+              "release": 1,
+              "digest": "e3b0795db05d4efe07c63401be9fc4fd64cf0b250aedee3e6605eb22d964caf3"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vperms": {
+        "mode": "snapshot",
+        "revision": "af8767627adf98fb79c5b1704facde5002913237",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656",
+          "staged": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656"
+            },
+            "client": {
+              "release": 1,
+              "digest": "c84f0cb4c05a293ff5b1de8c649de7bbebda53ca254f0afef5f94fae35e2a656"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vnetworking": {
+        "mode": "snapshot",
+        "revision": "bfc16a99b18743c29e657f3ef4ffad87d7a15d9e",
+        "version": "0.1.0-dev",
+        "release": 1,
+        "digests": {
+          "source": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4",
+          "staged": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4"
+            },
+            "client": {
+              "release": 1,
+              "digest": "00168e2b853f44fc7625aebf10fad60460e1870b766e211ab38190f1e27b60f4"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events": {
+        "mode": "snapshot",
+        "revision": "65d18ca07a8ec6c6452333f69a13c2dd4e32cc99",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b",
+          "staged": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b"
+            },
+            "client": {
+              "release": 1,
+              "digest": "65399fd4b5255434576537e6f3f35b96c9cd13847132741709b0f22e4d808a8b"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "nclasses": {
+        "mode": "snapshot",
+        "revision": "8865f05ca9f194b91ecd57e40390ce08d550819c",
+        "version": "0.1.0-dev",
+        "release": 1,
+        "digests": {
+          "source": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e",
+          "staged": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e"
+            },
+            "client": {
+              "release": 1,
+              "digest": "e3b65ccb6f3204f1cc58f70f7ce67f26d436e21823a4f94144f2755bac5cac7e"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-factory": {
+        "mode": "snapshot",
+        "revision": "d099a0bfb326ae58b3ec10e33f6ca5b5c378151f",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439",
+          "staged": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439"
+            },
+            "client": {
+              "release": 1,
+              "digest": "d2bcf241aed73d64f86ececfdd0f6c5941a18657a5552288f79f04661636a439"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass": {
+        "mode": "snapshot",
+        "revision": "f751a135e1e64b978900be76c1080edceac393df",
+        "version": "0.1.0-dev",
+        "release": 1,
+        "digests": {
+          "source": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a",
+          "staged": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a"
+            },
+            "client": {
+              "release": 1,
+              "digest": "be7f18b4aaa4e2800c98c0ce0ca832ab251922a3722afa018fc53fb39f68008a"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-beta": {
+        "mode": "snapshot",
+        "revision": "722da9574f76ec891a733c7e3262a68091736807",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41",
+          "staged": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41"
+            },
+            "client": {
+              "release": 1,
+              "digest": "4ff935e3cab639ccdedd94e160cc7bdc87399d9d949cdde469369151c5770a41"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vclass-fixture-alpha": {
+        "mode": "snapshot",
+        "revision": "e7f9842fa9a43075013335a1d53459e25c827503",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9",
+          "staged": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9"
+            },
+            "client": {
+              "release": 1,
+              "digest": "4890edeec11c115199598f767e2ab5e25093cbf8e942e07426e3068782d492a9"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "vnetworking-benchmark": {
+        "mode": "snapshot",
+        "revision": "c766477cfd90cd6e065793c24c6f162163d6ba7f",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231",
+          "staged": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231"
+            },
+            "client": {
+              "release": 1,
+              "digest": "9add80b9c81d9c982e007ce2dd06a46ba5d5ca99f38326a12aadd91907214231"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-native": {
+        "mode": "snapshot",
+        "revision": "f6eaabc60f3acd305b82691428f97641af7a4019",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388",
+          "staged": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388"
+            },
+            "client": {
+              "release": 1,
+              "digest": "0d942fb1d0e90bdca1e0f928a81c94b29ce66cae08f430ba141b2740c9d4e388"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-beta": {
+        "mode": "snapshot",
+        "revision": "1c06331b119606a3367b0c0cf4c1098512b0b864",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a",
+          "staged": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a"
+            },
+            "client": {
+              "release": 1,
+              "digest": "fcb4cf18c7be8ddaecf8a25574fd1788a83028b9fcef8793020bd8aa5144337a"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "events-fixture-alpha": {
+        "mode": "snapshot",
+        "revision": "0110711a891fe9637ef58a3bc079a272f2e3c660",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849",
+          "staged": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849"
+            },
+            "client": {
+              "release": 1,
+              "digest": "08453eb2708e7c7ac895e0dce02ba63c88f4ed54fd99809ee06946d3ff289849"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "passage-0": {
+        "mode": "snapshot",
+        "revision": "623bc1e635cc29f31446db8f1e67f6a579b9858d",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1",
+          "staged": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1"
+            },
+            "client": {
+              "release": 1,
+              "digest": "3c149a03bc78137a532c57419b8d89bc4bdab266c1240eb2929376a16c2f5ec1"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "collider-external": {
+        "mode": "snapshot",
+        "revision": "bd53508023990be0f762e806982d9a6537aafae4",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2",
+          "staged": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2"
+            },
+            "client": {
+              "release": 1,
+              "digest": "cf96ae0029f12480e00d5b5441f2f26c9b38d771813bd9f8b1cffa09dbf436f2"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "collider": {
+        "mode": "snapshot",
+        "revision": "31c300632b6c689510149cb201919ecb32f749f1",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0",
+          "staged": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0"
+            },
+            "client": {
+              "release": 1,
+              "digest": "9a89b5ca0886dbda8ec9a71fc3be50bbc9d296521131234887e7ece2c221edf0"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "middleware": {
+        "mode": "snapshot",
+        "revision": "9949939f501b2342be31e87225e91e4d6fde3d5e",
+        "version": "0.1.0",
+        "release": 1,
+        "digests": {
+          "source": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1",
+          "staged": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1"
+            },
+            "client": {
+              "release": 1,
+              "digest": "a255be570c7435d5f636cd0736dc64144b91d6785b21eef1b71e3925949185e1"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      },
+      "api-lib": {
+        "mode": "snapshot",
+        "revision": "0d94fd791b97cc029252f9158605e563392f0e31",
+        "version": "0.1.1",
+        "release": 1,
+        "digests": {
+          "source": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b",
+          "staged": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b",
+          "loaded": {
+            "server": {
+              "release": 1,
+              "digest": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b"
+            },
+            "client": {
+              "release": 1,
+              "digest": "73046823c00cd1bdeb6eaa3dd9404561fce7e3053f61c0640c798c2bbff5de6b"
+            }
+          }
+        },
+        "reload_required": false,
+        "loaded_generation_stale": {
+          "server": false,
+          "client": false
+        },
+        "unknown": {
+          "server": false,
+          "client": false
+        },
+        "client_relaunch_required": false,
+        "sync_required": false,
+        "file_changes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "note": "frozen creation-time snapshot; synchronization never changes it"
+      }
+    }
+  },
+  "capacity": {
+    "servers": {
+      "used": 4,
+      "limit": 4
+    },
+    "clients": {
+      "used": 2,
+      "limit": 8,
+      "reserved": 0,
+      "light": {
+        "used": 2,
+        "limit": -1
+      },
+      "full": {
+        "used": 0,
+        "limit": 2
+      }
+    },
+    "session": {
+      "used": 1,
+      "reserved": 0
+    }
+  },
+  "readiness": {
+    "process_liveness": "live",
+    "host_health": "not_observed",
+    "player_readiness": "ready",
+    "command_readiness": "not_verified",
+    "command_readiness_detail": "Authenticated client command readiness requires a client command round trip; log-derived player readiness is reported separately.",
+    "build_attribution": "unavailable",
+    "build_attribution_detail": "Build replies cannot be attributed to a managed light-client process: the manager has no process-to-player identity bridge.",
+    "detail": "A fresh client-ready event was observed after this launch."
+  }
+}

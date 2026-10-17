@@ -2,11 +2,19 @@
 -- Fixed-window per-player (and optional global) rate limiting for forwarded logs.
 
 ---🟦 Server
+---Fixed rate-limit window duration in milliseconds.
+---@type integer
+ClogsBridge.RateLimitWindowMs = 1000
+
+---🟦 Server
 ---@class ClogsRateState
 ---@field WindowStart integer Window start time in milliseconds
 ---@field Count integer Processed logs in the current window
 ---@field Dropped integer Dropped logs in the current window
 ---@field Warned boolean Whether the current window has emitted its warning
+---@field Limit integer Rate cap active when the window opened
+---@field Generation integer Settings generation active when the window opened
+---@field Reason string Settings provenance reason active when the window opened
 
 ---🟦 Server
 ---Creates an owned rate limiter with independent state and summary timers.
@@ -23,6 +31,8 @@ function ClogsBridge.NewRateLimitRuntime(dependencies)
     local timer_api = dependencies.timer_api or Timer
     local console_api = dependencies.console_api or Console
     local get_setting = dependencies.get_setting or ClogsBridge.GetSetting
+    local get_provenance = dependencies.get_provenance or ClogsBridge.GetSettingsProvenance
+    local window_ms = ClogsBridge.RateLimitWindowMs
     ---@type table<Player, ClogsRateState>
     local rate_states = {}
     ---@type ClogsRateState|nil
@@ -63,13 +73,28 @@ function ClogsBridge.NewRateLimitRuntime(dependencies)
     end
 
     ---🟦 Server
-    ---Emits a drop summary when dev reporting is enabled.
+    ---Builds a window record that snapshots the cap and settings provenance it opened under.
+    ---@param now integer Window start time in milliseconds
+    ---@param limit integer Rate cap that applies to this window
+    ---@return ClogsRateState state
+    local function NewWindow(now, limit)
+        local provenance = get_provenance()
+        return {
+            WindowStart = now, Count = 0, Dropped = 0, Warned = false,
+            Limit = limit, Generation = provenance.Generation, Reason = provenance.Reason,
+        }
+    end
+
+    ---🟦 Server
+    ---Emits one bounded drop summary when dev reporting is enabled.
     ---@param scope string Player identity label or "global"
     ---@param state ClogsRateState
     local function ReportWindow(scope, state)
         if get_setting("RateLimitReport") ~= true or not state or state.Dropped == 0 then return end
-        console_api.Log(string.format("Rate limit window: %s processed=%d dropped=%d.",
-            scope, state.Count, state.Dropped))
+        console_api.Log(string.format(
+            "Rate limit window: %s processed=%d dropped=%d limit=%d window=%dms generation=%s reason=%s.",
+            scope, state.Count, state.Dropped, state.Limit, window_ms,
+            tostring(state.Generation), tostring(state.Reason)))
     end
 
     ---🟦 Server
@@ -101,7 +126,7 @@ function ClogsBridge.NewRateLimitRuntime(dependencies)
                     PlayerLabel(player), state.Dropped))
                 ReportWindow(scope, state)
             end
-        end, 1000)
+        end, window_ms)
     end
 
     ---🟦 Server
@@ -142,19 +167,19 @@ function ClogsBridge.NewRateLimitRuntime(dependencies)
         if get_setting("RateLimitEnabled") == false then return true end
         local now = Now()
         local state = rate_states[player]
-        if not state or now - state.WindowStart >= 1000 then
+        if not state or now - state.WindowStart >= window_ms then
             SummarizeWindow(player, state, PlayerLabel(player))
-            state = { WindowStart = now, Count = 0, Dropped = 0, Warned = false }
+            state = NewWindow(now, get_setting("MaxLogsPerSecond"))
             rate_states[player] = state
         end
 
         local global_max = get_setting("GlobalMaxLogsPerSecond")
         if global_max then
-            if not global_state or now - global_state.WindowStart >= 1000 then
+            if not global_state or now - global_state.WindowStart >= window_ms then
                 SummarizeWindow(player, global_state, "global")
-                global_state = { WindowStart = now, Count = 0, Dropped = 0, Warned = false }
+                global_state = NewWindow(now, global_max)
             end
-            if global_state.Count >= global_max then
+            if global_state.Count >= global_state.Limit then
                 global_state.Dropped = global_state.Dropped + 1
                 ScheduleSummary(player, global_state, "global")
                 return false
@@ -162,8 +187,7 @@ function ClogsBridge.NewRateLimitRuntime(dependencies)
             global_state.Count = global_state.Count + 1
         end
 
-        local max = get_setting("MaxLogsPerSecond")
-        if state.Count >= max then
+        if state.Count >= state.Limit then
             state.Dropped = state.Dropped + 1
             ScheduleSummary(player, state, PlayerLabel(player))
             return false

@@ -1,0 +1,52 @@
+{
+  "cursor": {
+    "run_id": "70a691f60d4925b3416d86c5",
+    "inode": 419396,
+    "offset": 198894
+  },
+  "output": "2026-10-17 13:44:14    INFO  CONSOLE: 'collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua'.\n2026-10-17 13:44:14  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===\n2026-10-17 13:44:14  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/ConfigTests.lua' in global-only scope.\n\t- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'\n\t- [2] [collider/Shared/Async.lua]:152: in function <[string \"collider/Shared/Async.lua\"]:142>\n\t- [3] [collider/Server/Runner.lua]:1091: in field 'RunFiles'\n\t- [4] [collider/Server/Runner.lua]:3009: in function <[string \"collider/Server/Runner.lua\"]:3004>\n\t- [5] [collider/Shared/Command.lua]:262: in field 'HandlePathCommand'\n\t- [6] [collider/Shared/Command.lua]:295: in field 'Handle'\n\t- [7] [collider/Server/Index.lua]:51: in function <[string \"collider/Server/Index.lua\"]:50>\n2026-10-17 13:44:14  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/ConfigTests.lua\n2026-10-17 13:44:14  SCRIPT  [collider] ClogsBridge Config\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m returns default settings\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m set/get and boolean false handling\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m rejects unknown and mistyped settings\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m validates MinLogType and LogTypes values\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m validates buffering settings types\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m validates rate-limit settings types\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m bulk setter reports rejected keys\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m bulk setter rejects non-table input\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m applies persisted custom settings from the clogs table\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m ignores a missing or invalid clogs custom settings table\t\n2026-10-17 13:44:14  SCRIPT  [collider] \t\u001b[32mPASS\u001b[0m ResetSettings restores default values and returns a fresh snapshot\t\n2026-10-17 13:44:14  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-17_13-44-14_testfile-1792237454-1.json\n2026-10-17 13:44:14  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===\n2026-10-17 13:44:14  SCRIPT  [collider] Summary: 11 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 11/0/0)\n2026-10-17 13:44:14  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {\"command\":\"testfile\",\"outcome\":\"complete\",\"selector\":\"Packages/clogs-bridge/Server/Tests/ConfigTests.lua\",\"session_id\":\"testfile-1792237454-1\",\"version\":1,\"report_file\":\"Collider/reports/report_2026-10-17_13-44-14_testfile-1792237454-1.json\"}\n",
+  "status": "observed",
+  "command": "collider testfile Packages/clogs-bridge/Server/Tests/ConfigTests.lua",
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 140787712,
+      "backend": "rss-watchdog",
+      "run_id": "70a691f60d4925b3416d86c5",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-17 13:44:14  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {\"command\":\"testfile\",\"outcome\":\"complete\",\"selector\":\"Packages/clogs-bridge/Server/Tests/ConfigTests.lua\",\"session_id\":\"testfile-1792237454-1\",\"version\":1,\"report_file\":\"Collider/reports/report_2026-10-17_13-44-14_testfile-1792237454-1.json\"}",
+    "matched_line_index": 26,
+    "matched_line_count": 1,
+    "scanned_lines": 27,
+    "excluded_echo_lines": 1,
+    "wait_semantics": "case-insensitive literal substring, not a regular expression",
+    "wait_window": "post-dispatch",
+    "checkpoint": {
+      "run_id": "70a691f60d4925b3416d86c5",
+      "inode": 419396,
+      "offset": 198894
+    },
+    "run_id": "70a691f60d4925b3416d86c5"
+  },
+  "completion": null
+}
