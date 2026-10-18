@@ -1,0 +1,52 @@
+{
+  "cursor": {
+    "run_id": "f19c0f720322857db54f013f",
+    "inode": 508434,
+    "offset": 145342
+  },
+  "output": "2026-10-18 03:41:06    INFO  CONSOLE: 'collider clientfile Packages/clogs-bridge/Client/Tests/ReentrancyTests.lua --session-id clogs-review-005-reentrancy'.\n2026-10-18 03:41:06  SCRIPT  [collider] Dispatching client test file: clogs-bridge/Client/Tests/ReentrancyTests.lua\n2026-10-18 03:41:07  SCRIPT  [collider] Summary: 7 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 0/0/0 - Client 1: 7/0/0)\n2026-10-18 03:41:07  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-18_03-41-07_clogs-review-005-reentrancy.json\n2026-10-18 03:41:07  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {\"command\":\"clientfile\",\"outcome\":\"complete\",\"selector\":\"Packages/clogs-bridge/Client/Tests/ReentrancyTests.lua\",\"session_id\":\"clogs-review-005-reentrancy\",\"version\":1,\"report_file\":\"Collider/reports/report_2026-10-18_03-41-07_clogs-review-005-reentrancy.json\"}\n",
+  "status": "observed",
+  "command": "collider clientfile Packages/clogs-bridge/Client/Tests/ReentrancyTests.lua --session-id clogs-review-005-reentrancy",
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 114675712,
+      "backend": "rss-watchdog",
+      "run_id": "f19c0f720322857db54f013f",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-18 03:41:07  SCRIPT  [collider] Summary: 7 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 0/0/0 - Client 1: 7/0/0)",
+    "matched_line_index": 2,
+    "matched_line_count": 1,
+    "scanned_lines": 5,
+    "excluded_echo_lines": 1,
+    "wait_semantics": "case-insensitive literal substring, not a regular expression",
+    "wait_window": "post-dispatch",
+    "checkpoint": {
+      "run_id": "f19c0f720322857db54f013f",
+      "inode": 508434,
+      "offset": 145342
+    },
+    "run_id": "f19c0f720322857db54f013f"
+  },
+  "completion": null
+}

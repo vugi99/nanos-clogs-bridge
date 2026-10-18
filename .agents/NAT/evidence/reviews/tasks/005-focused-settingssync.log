@@ -1,0 +1,7 @@
+# Independent review 005 capture
+# Session 6542e8bdec41441083aac51a7a77cb91, source revision 3c11b9e, Nanos 1.160.1 / Unreal 5.7.4
+# Command: collider clientfile Packages/clogs-bridge/Client/Tests/SettingsSyncTests.lua --session-id clogs-review-005-settingssync
+
+2026-10-18 03:41:06    INFO  CONSOLE: 'collider clientfile Packages/clogs-bridge/Client/Tests/SettingsSyncTests.lua --session-id clogs-review-005-settingssync'.
+2026-10-18 03:41:06  SCRIPT  [collider] Summary: 5 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 0/0/0 - Client 1: 5/0/0)
+2026-10-18 03:41:06  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {"command":"clientfile","outcome":"complete","selector":"Packages/clogs-bridge/Client/Tests/SettingsSyncTests.lua","session_id":"clogs-review-005-settingssync","version":1,"report_file":"Collider/reports/report_2026-10-18_03-41-06_clogs-review-005-settingssync.json"}

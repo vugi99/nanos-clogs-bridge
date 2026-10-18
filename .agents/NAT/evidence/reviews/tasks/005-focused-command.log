@@ -1,0 +1,44 @@
+# Independent review 005 capture
+# Session 6542e8bdec41441083aac51a7a77cb91, source revision 3c11b9e, Nanos 1.160.1
+# Command: collider testfile Packages/clogs-bridge/Server/Tests/CommandTests.lua --session-id clogs-review-005-command
+
+2026-10-18 03:36:21    INFO  CONSOLE: 'collider testfile Packages/clogs-bridge/Server/Tests/CommandTests.lua --session-id clogs-review-005-command'.
+2026-10-18 03:36:21  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-18 03:36:21  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/CommandTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:3032: in function <[string "collider/Server/Runner.lua"]:3027>
+	- [5] [collider/Shared/Command.lua]:330: in field 'HandlePathCommand'
+	- [6] [collider/Shared/Command.lua]:363: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:21  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/CommandTests.lua
+2026-10-18 03:36:21  SCRIPT  [collider] ClogsBridge commands	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS start and stop toggle Enabled	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set parses booleans	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set applies string settings	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set parses comma-separated LogTypes	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set parses numeric rate-limit settings	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set rejects empty LogTypes without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set MinLogType nil resets to nil	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set LogTypes nil resets to nil	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set rejects unknown setting without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set rejects invalid boolean value without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set without value prints usage without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set parses RateLimitReport and rejects non-booleans	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS status reports RateLimitReport as a server-only setting	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set does not broadcast the server-only RateLimitReport setting	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS status prints settings without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS status reports the rate-limit window and settings provenance	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS console set records a console-override settings generation	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS ResetSettings restores defaults and status reports the reset provenance	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS no-arg command prints help without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS unknown subcommand prints help without crashing	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set broadcasts a client-consumed setting	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set does not broadcast server-only settings	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS set with an invalid value does not broadcast	
+2026-10-18 03:36:21  SCRIPT  [collider] 	PASS SyncSettingsToPlayer replays the owned client-consumed snapshot	
+2026-10-18 03:36:21  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-18_03-36-21_clogs-review-005-command.json
+2026-10-18 03:36:21  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-18 03:36:21  SCRIPT  [collider] Summary: 24 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 24/0/0)
+2026-10-18 03:36:21  SCRIPT  [collider] COLLIDER_FOCUSED_RESULT {"command":"testfile","outcome":"complete","selector":"Packages/clogs-bridge/Server/Tests/CommandTests.lua","session_id":"clogs-review-005-command","version":1,"report_file":"Collider/reports/report_2026-10-18_03-36-21_clogs-review-005-command.json"}

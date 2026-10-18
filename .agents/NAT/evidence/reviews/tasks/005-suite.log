@@ -1,0 +1,193 @@
+# Independent review 005 capture
+# Session 6542e8bdec41441083aac51a7a77cb91, source revision 3c11b9e, Nanos 1.160.1
+# Command: collider ptest clogs-bridge --session-id ptest-w6-clogs-review-005
+
+2026-10-18 03:36:24    INFO  CONSOLE: 'collider ptest clogs-bridge --session-id ptest-w6-clogs-review-005'.
+2026-10-18 03:36:24  SCRIPT  [collider] PTEST_SESSION_START id=ptest-w6-clogs-review-005 selector=clogs-bridge
+2026-10-18 03:36:24  SCRIPT  [collider] === Collider Testing Session Started: clogs-bridge ===
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Shared/Tests/BufferTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Shared/Tests/BufferTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge buffer	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS stacks consecutive identical entries by Count	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS does not stack non-identical entries	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS does not stack when stack_identical is false	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS defaults Count to 1 when absent	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS preserves the first occurrence ClientTime when stacking	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS BufferAtCapacity boundary	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Shared/Tests/FilterTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Shared/Tests/FilterTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge LogType filtering	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS maps names and severities	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ShouldForward respects Enabled	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ShouldForward uses LogTypes set	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ShouldForward threshold with resolved min type	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ShouldForward uses MinLogType over resolved type	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ShouldForward fail-open when no min type	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS LogTypeFromLevel maps levels	
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge filtering under a nondefault live pre-state	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS pure inputs ignore a seeded disabled live bridge	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Shared/Tests/FixtureTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Shared/Tests/FixtureTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge logging fixtures	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS restores exact settings and optional keys after an assertion	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS preserves the skip sentinel and restores settings	
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge live fixture pre-state	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS preserves a seeded disabled live state on every fixture exit	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/CommandTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/CommandTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge commands	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS start and stop toggle Enabled	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set parses booleans	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set applies string settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set parses comma-separated LogTypes	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set parses numeric rate-limit settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set rejects empty LogTypes without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set MinLogType nil resets to nil	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set LogTypes nil resets to nil	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set rejects unknown setting without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set rejects invalid boolean value without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set without value prints usage without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set parses RateLimitReport and rejects non-booleans	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS status reports RateLimitReport as a server-only setting	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set does not broadcast the server-only RateLimitReport setting	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS status prints settings without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS status reports the rate-limit window and settings provenance	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS console set records a console-override settings generation	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ResetSettings restores defaults and status reports the reset provenance	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS no-arg command prints help without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS unknown subcommand prints help without crashing	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set broadcasts a client-consumed setting	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set does not broadcast server-only settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set with an invalid value does not broadcast	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS SyncSettingsToPlayer replays the owned client-consumed snapshot	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/ConfigTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/ConfigTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge Config	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS returns default settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS set/get and boolean false handling	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS rejects unknown and mistyped settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS validates MinLogType and LogTypes values	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS validates buffering settings types	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS validates rate-limit settings types	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS bulk setter reports rejected keys	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS bulk setter rejects non-table input	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS applies persisted custom settings from the clogs table	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ignores a missing or invalid clogs custom settings table	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ResetSettings restores default values and returns a fresh snapshot	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/EntryTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/EntryTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge entry naming	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS LogTypeName covers all enum values	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/RateLimitTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RateLimitTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge rate limit	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS under the limit all logs are allowed	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS over the limit logs are dropped and counted once	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS window rollover resets the counters	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS RateLimitEnabled=false bypasses limiting	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS global cap drops logs regardless of per-player headroom	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS warning fires at most once per window	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS HandleRemoteLog uses the injected limiter without touching live records	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS reports processed and dropped counts when RateLimitReport is on	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS reports the global cap scope when the global limit is exceeded	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS with RateLimitReport off only the throttled warning is emitted	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS under the limit no report is emitted when reporting is on	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ResetState cancels only owned summary timers and fences late callbacks	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS drop summary reports the window limit, length and settings provenance	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS summary keeps the limit that was active when its window opened	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS a reloaded generation reports defaults and a re-applied override reproduces the control	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/RemoteHandlerTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/RemoteHandlerTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge remote handler	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS formats a log line	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS appends multiplier when Count > 1	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS omits multiplier when Count is nil (backward compatible)	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS omits multiplier when Count is 1	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ServerShouldAccept respects settings	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS ServerShouldAccept rejects when disabled	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS drops malformed entries without raising	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS drops entries with invalid ClientTime or Count	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS network entry point ignores extra client arguments	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS network entry point validates before the limiter	
+2026-10-18 03:36:24  S_WARN  [collider] Package 'clogs-bridge' has no exported test environment; running 'Packages/clogs-bridge/Server/Tests/StorageTests.lua' in global-only scope.
+	- [1] [collider/Shared/Async.lua]:109: in field 'ContinueSession'
+	- [2] [collider/Shared/Async.lua]:152: in function <[string "collider/Shared/Async.lua"]:142>
+	- [3] [collider/Server/Runner.lua]:1093: in field 'RunFiles'
+	- [4] [collider/Server/Runner.lua]:2590: in field 'RunPackageTests'
+	- [5] [collider/Server/Runner.lua]:2877: in function <[string "collider/Server/Runner.lua"]:2865>
+	- [6] [collider/Shared/Command.lua]:361: in field 'Handle'
+	- [7] [collider/Server/Index.lua]:53: in function <[string "collider/Server/Index.lua"]:52>
+2026-10-18 03:36:24  SCRIPT  [collider] Running test file: clogs-bridge/Server/Tests/StorageTests.lua
+2026-10-18 03:36:24  SCRIPT  [collider] ClogsBridge storage	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS session id contains a timestamp and port	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS a new InitSession produces a distinct same-second session id	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS builds a sanitized path with a player id token	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS distinct player ids produce distinct file paths	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS sync StoreLog writes a formatted line with header	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS async StoreLog queues and flushes only owned lines	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS sync StoreLog tolerates a removed owned session folder	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS async flush tolerates a removed owned session folder	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS shutdown is idempotent and does not touch the live session	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS assertion failure still disposes an owned storage tree	
+2026-10-18 03:36:24  SCRIPT  [collider] 	PASS skip exits preserve the sentinel and dispose an owned storage tree	
+2026-10-18 03:36:24  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=0.4
+2026-10-18 03:36:24  SCRIPT  [collider] Test report written to: Collider/reports/report_2026-10-18_03-36-24_ptest-w6-clogs-review-005.json
+2026-10-18 03:36:24  SCRIPT  [collider] === Collider Testing Session Finished: clogs-bridge ===
+2026-10-18 03:36:24  SCRIPT  [collider] Summary: 135 passes, 0 errors, 0 skips [Clients Connected: 1] (Server: 89/0/0 - Client 1: 46/0/0)
+2026-10-18 03:36:24  SCRIPT  [collider] PTEST_SESSION_FINISH id=ptest-w6-clogs-review-005 selector=clogs-bridge outcome=complete

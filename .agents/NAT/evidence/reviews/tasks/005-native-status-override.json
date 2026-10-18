@@ -1,0 +1,52 @@
+{
+  "cursor": {
+    "run_id": "f19c0f720322857db54f013f",
+    "inode": 508434,
+    "offset": 84804
+  },
+  "output": "2026-10-18 03:38:51    INFO  CONSOLE: 'clogs status'.\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] Enabled=true PrintToConsole=true [server-only] StoreToFile=true [server-only] BaseDirectory=clogs [server-only] MinLogType=nil LogTypes=nil\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] BufferEnabled=true FlushIntervalMs=250 StackIdentical=true BufferMaxEntries=256\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] RateLimitEnabled=true [server-only] MaxLogsPerSecond=5 [server-only] GlobalMaxLogsPerSecond=nil [server-only] RateLimitReport=true [server-only]\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=3 SettingsReason=console-override [server-only]\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] Session=20261018-033823-313-18000-1 OutputDir=clogs/20261018-033823-313-18000-1\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] Client-consumed settings (Enabled, MinLogType, LogTypes, BufferEnabled, FlushIntervalMs, StackIdentical, BufferMaxEntries) sync to clients automatically.\n2026-10-18 03:38:51  SCRIPT  [clogs-bridge] Console overrides apply to the current settings generation only; reapply them after a package reload.\n2026-10-18 03:38:51  SCRIPT  [middleware] Heartbeat: Voltaism (ID: 1) age=1.8\n",
+  "status": "observed",
+  "command": "clogs status",
+  "wait": {
+    "server_started": false,
+    "steam_connected": false,
+    "server_ready": false,
+    "clients_connected": 0,
+    "clients_ready": 0,
+    "connections_total": 0,
+    "client_ready_events": 0,
+    "disconnections_total": 0,
+    "client_disconnected": false,
+    "clients_connected_current": 1,
+    "connected_players": [],
+    "ready_players": [],
+    "ready_player_ids": [],
+    "process_status": "alive",
+    "server_memory": {
+      "limit_mb": 1024,
+      "rss_bytes": 135909376,
+      "backend": "rss-watchdog",
+      "run_id": "f19c0f720322857db54f013f",
+      "unlimited": false,
+      "cgroup_bytes": null,
+      "cgroup_peak_bytes": null
+    },
+    "server_memory_failure": null,
+    "client_connection_errors": [],
+    "client_errors": [],
+    "matched_line": "2026-10-18 03:38:51  SCRIPT  [clogs-bridge] RateLimitWindowMs=1000 [server-only] SettingsGeneration=3 SettingsReason=console-override [server-only]",
+    "matched_line_index": 4,
+    "matched_line_count": 1,
+    "scanned_lines": 9,
+    "excluded_echo_lines": 1,
+    "wait_semantics": "case-insensitive literal substring, not a regular expression",
+    "wait_window": "post-dispatch",
+    "checkpoint": {
+      "run_id": "f19c0f720322857db54f013f",
+      "inode": 508434,
+      "offset": 84804
+    },
+    "run_id": "f19c0f720322857db54f013f"
+  },
+  "completion": null
+}
